@@ -25,7 +25,7 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
       >
         <div>
           <div style={{ fontSize: '24px', fontWeight: 700, marginBottom: '12px' }}>
-            Mebel<span style={{ color: '#d39c57' }}>.</span>
+            Mebel
           </div>
           <p style={{ color: '#57607f', lineHeight: 1.6, maxWidth: '380px', margin: '0 auto 24px' }}>
             Сайт не смог загрузиться. Попробуйте обновить страницу — обычно

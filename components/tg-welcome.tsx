@@ -1,3 +1,4 @@
+import { Logo } from '@/components/logo'
 import { TgOpenOutside } from '@/components/tg-open-outside'
 import { TgSignIn } from '@/components/tg-signin'
 
@@ -41,9 +42,7 @@ export function TgWelcome({
   return (
     <div className="px-4 py-7">
       <div className="text-center">
-        <div className="display text-2xl text-text">
-          Mebel<span className="text-accent">.</span>
-        </div>
+        <Logo className="mx-auto h-8" />
         <div className="eyebrow mt-2">Кабинет мастера</div>
         <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-text-muted">
           Заявки, клиенты и цифры — не выходя из Telegram

@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
   if (!startArg) {
     await sendPhotoTelegram(
       chat,
-      `${SITE_URL}/logo-tg.png`,
+      `${SITE_URL}/bot.jpg`,
       [
         '<b>Mebel — мебель Ташкента</b>',
         '',

@@ -487,3 +487,99 @@ select {
   .stack-table td:last-child { padding-top: 0.75rem; }
   .stack-table td:last-child > div { justify-content: flex-start; }
 }
+
+.logo {
+  display: block;
+  aspect-ratio: 398.7 / 116;
+  background: url(./brand/logo.svg) center / contain no-repeat;
+}
+[data-theme="dark"] .logo { background-image: url(./brand/logo-light.svg); }
+
+/* Заставка. Двигаем только transform: телефон рисует это отдельно от скриптов,
+   и движение не дёргается, пока страница загружается */
+.intro { display: none; }
+[data-intro] .intro {
+  --m: min(30vw, 21vh, 190px); /* ширина половины буквы */
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: block;
+  overflow: hidden;
+  perspective: 1800px;
+  touch-action: none;
+}
+.intro::before { content: ""; position: absolute; inset: 0; background: #0a0f22; }
+.intro-door {
+  position: absolute;
+  inset: 0 50% 0 0;
+  overflow: hidden;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  background: url(/textures/front.webp) 0 0 / 300px, #2c4488;
+  box-shadow: inset -1px 0 0 rgb(0 0 0 / 0.55), inset -3px 0 0 rgb(255 255 255 / 0.08);
+}
+.intro-door-right {
+  inset: 0 0 0 50%;
+  transform-origin: right center;
+  background-position: 140px 90px, 0 0;
+  box-shadow: inset 1px 0 0 rgb(0 0 0 / 0.55), inset 3px 0 0 rgb(255 255 255 / 0.08);
+}
+/* Свет из окна: дверцы не плоские, к краям темнее */
+.intro-door::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(4 7 22 / 0.42), transparent 75%);
+}
+.intro-door-right::after { transform: scaleX(-1); }
+.intro-half {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: var(--m);
+  margin-top: calc(var(--m) * -0.8);
+  fill: #fcfbf8;
+  overflow: visible;
+  filter: drop-shadow(0 2px 2px rgb(5 9 28 / 0.45));
+}
+.intro-door-right .intro-half { right: auto; left: 0; scale: -1 1; }
+.intro-wedge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--m) * 0.85);
+  height: calc(var(--m) * 0.7333);
+  margin: calc(var(--m) * -0.95) 0 0 calc(var(--m) * -0.425);
+  filter: drop-shadow(0 3px 3px rgb(5 9 28 / 0.5));
+}
+.intro-wedge span {
+  display: block;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 58.8% 100%, 41.2% 100%);
+  background: linear-gradient(rgb(255 236 200 / 0.28), transparent 12%), url(/textures/oak.webp) 40px 20px / 420px, #d7a468;
+}
+
+[data-intro="play"] .intro-half { animation: intro-board 0.42s cubic-bezier(0.3, 0, 0.15, 1) backwards, intro-spread 0.3s 0.6s ease-out, intro-spread 0.34s 0.84s ease-out; }
+[data-intro="play"] .intro-wedge { animation: intro-wedge 0.62s 0.32s both; }
+/* Дверцы разделов на главной ждут, пока откроются большие */
+[data-intro="play"] .door { animation-play-state: paused; }
+
+[data-intro="open"] .intro-wedge { animation: intro-wedge-out 0.3s cubic-bezier(0.5, 0, 0.9, 0.5) forwards; }
+[data-intro="open"] .intro-door { animation: intro-open 0.72s 0.16s cubic-bezier(0.55, 0, 0.2, 1) forwards; }
+[data-intro="open"] .intro-door-right { animation-name: intro-open-right; }
+[data-intro="open"] .intro::before { opacity: 0; transition: opacity 0.4s 0.2s; }
+[data-intro="open"] .intro { pointer-events: none; }
+
+/* Доска приезжает со своей стороны (правая отражена, поэтому кадры общие) */
+@keyframes intro-board { from { transform: translateX(calc(-50vw - 20px)); } }
+/* Клин вошёл — доски на волос разошлись и сели обратно */
+@keyframes intro-spread { 30% { transform: translateX(-2.5px); } }
+/* Падает, застревает на полпути, второй удар добивает */
+@keyframes intro-wedge {
+  0% { transform: translateY(-70vh); animation-timing-function: cubic-bezier(0.6, 0, 1, 0.8); }
+  46%, 74% { transform: translateY(-22%); animation-timing-function: cubic-bezier(0.7, 0, 1, 1); }
+  84%, 100% { transform: none; }
+}
+@keyframes intro-wedge-out { to { transform: translateY(-75vh); } }
+@keyframes intro-open { to { transform: rotateY(-100deg); } }
+@keyframes intro-open-right { to { transform: rotateY(100deg); } }

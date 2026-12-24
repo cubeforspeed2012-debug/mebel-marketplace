@@ -90,9 +90,10 @@ export function AdminRail({ waiting }: { waiting: Waiting }) {
       <Link
         href="/"
         aria-label="На сайт"
-        className="mb-4 flex size-10 items-center justify-center rounded-xl bg-accent text-sm font-bold text-white"
+        className="mb-4"
       >
-        M
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/icon-192.png" alt="" className="size-10" />
       </Link>
 
       {SECTIONS.map((item) => (

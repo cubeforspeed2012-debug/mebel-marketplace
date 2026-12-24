@@ -11,6 +11,8 @@ import { LocaleProvider } from '@/components/locale-provider'
 import { RouteProgress } from '@/components/route-progress'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { TabBar } from '@/components/tab-bar'
+import { Intro } from '@/components/intro'
+import { Logo } from '@/components/logo'
 import type { Dict } from '@/lib/i18n'
 import { getLocale } from '@/lib/locale'
 import { clientDict, getDict } from '@/lib/i18n'
@@ -35,6 +37,12 @@ export const viewport = {
   themeColor: '#f8f7f3',
 }
 
+/** Экраны айфонов: ширина, высота, плотность */
+const SPLASH = [
+  [440, 956, 3], [420, 912, 3], [402, 874, 3], [430, 932, 3], [393, 852, 3], [428, 926, 3],
+  [390, 844, 3], [375, 812, 3], [414, 896, 3], [414, 896, 2], [375, 667, 2],
+] as const
+
 export const metadata: Metadata = {
   // Без этого ссылка, отправленная в Telegram, приходит без картинки:
   // относительные адреса мессенджеры не понимают.
@@ -47,7 +55,17 @@ export const metadata: Metadata = {
     'Каталог мебельных мастеров и фабрик Ташкента. Кухни, спальни, офисная и детская мебель — готовая и на заказ. Сравните работы и позвоните напрямую.',
   keywords: ['мебель Ташкент', 'мебель на заказ', 'кухни на заказ', 'mebel Toshkent'],
   applicationName: 'Mebel',
-  appleWebApp: { capable: true, title: 'Mebel', statusBarStyle: 'black-translucent' },
+  appleWebApp: {
+    capable: true,
+    title: 'Mebel',
+    statusBarStyle: 'black-translucent',
+    // Айфон до загрузки показывает эту картинку, иначе — белый экран.
+    // Нужна своя под каждый размер, вписывать он не умеет.
+    startupImage: SPLASH.map(([w, h, r]) => ({
+      url: `/splash/${w * r}x${h * r}.png`,
+      media: `(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${r}) and (orientation: portrait)`,
+    })),
+  },
   icons: {
     icon: [
       { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -64,7 +82,7 @@ export const metadata: Metadata = {
     title: 'Mebel — мебель на заказ и готовая мебель в Ташкенте',
     description:
       'Каталог мебельных мастеров и фабрик Ташкента. Кухни, спальни, офисная и детская мебель — готовая и на заказ.',
-    images: [{ url: '/icon-512.png', width: 512, height: 512, alt: 'Mebel' }],
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Mebel' }],
   },
   // «./» — адрес самой страницы. Стояло «/», и каждая работа и мастерская
   // говорила Google, что она копия главной: в поиск попадала одна главная.
@@ -83,8 +101,8 @@ function Header({
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-4">
-        <Link href="/" className="display text-xl text-text">
-          Mebel<span className="text-oak-deep">.</span>
+        <Link href="/" className="flex shrink-0 items-center">
+          <Logo className="h-6" />
         </Link>
 
         <Suspense fallback={null}>
@@ -130,9 +148,7 @@ function Footer({ dict }: { dict: Dict }) {
       <div className="mx-auto max-w-6xl px-4 py-14">
         <div className="grid gap-10 sm:grid-cols-[2fr_1fr_1fr]">
           <div>
-            <div className="display mb-3 text-lg text-text">
-              Mebel<span className="text-oak-deep">.</span>
-            </div>
+            <Logo className="mb-4 h-7" />
             <p className="max-w-xs text-sm leading-relaxed">
               {dict.footer.about}
             </p>
@@ -292,10 +308,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang={locale}
       data-theme={theme}
+      // Заставка до загрузки React ставит на html свою метку — это не ошибка
+      suppressHydrationWarning
       className={`${golos.variable} ${bitter.variable} h-full antialiased`}
     >
       {/* Отступ снизу — под нижнее меню: оно висит поверх и иначе закрыло бы подвал */}
       <body className="flex min-h-full flex-col font-sans pb-[calc(4rem+env(safe-area-inset-bottom))]">
+        <Intro />
         <LocaleProvider dict={clientDict(dict)}>
           <Suspense fallback={null}>
             <RouteProgress />

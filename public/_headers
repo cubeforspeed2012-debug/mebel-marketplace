@@ -6,5 +6,7 @@
 # Картинки оформления: имя не меняется, поэтому срок короче
 /textures/*
   Cache-Control: public, max-age=604800
+/splash/*
+  Cache-Control: public, max-age=604800
 /furniture/*
   Cache-Control: public, max-age=604800

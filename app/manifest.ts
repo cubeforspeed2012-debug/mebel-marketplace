@@ -14,8 +14,10 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',
-    background_color: '#ffffff',
-    theme_color: '#ffffff',
+    // Android показывает этот цвет и значок, пока сайт не ответил:
+    // дальше тот же синий подхватывает наша заставка
+    background_color: '#2c4488',
+    theme_color: '#f8f7f3',
     lang: 'ru',
     categories: ['shopping', 'business'],
     icons: [
