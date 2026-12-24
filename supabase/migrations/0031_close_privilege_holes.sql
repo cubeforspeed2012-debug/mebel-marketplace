@@ -263,7 +263,25 @@ end;
 $function$;
 
 -- -------------------------------------------------------------
--- 5. КТО СЕЙЧАС АДМИНИСТРАТОР
+-- 5. АДМИНИСТРАТОР НЕ ВИДЕЛ ФОТО РАБОТ НА ПРОВЕРКЕ
+--
+-- Фото работы видел только её хозяин, а остальные — после одобрения.
+-- Администратор тоже попадал в «остальные»: в разделе «Одобрение» работы
+-- приходили без фотографий, и решать приходилось вслепую. То же с
+-- портфолио мастерской, которая ещё ждёт проверки.
+-- -------------------------------------------------------------
+drop policy if exists "admin reads all product images" on public.product_images;
+create policy "admin reads all product images"
+  on public.product_images for select to authenticated
+  using (public.is_admin());
+
+drop policy if exists "admin reads all portfolio photos" on public.portfolio_photos;
+create policy "admin reads all portfolio photos"
+  on public.portfolio_photos for select to authenticated
+  using (public.is_admin());
+
+-- -------------------------------------------------------------
+-- 6. КТО СЕЙЧАС АДМИНИСТРАТОР
 --
 -- Дыра из пункта 1 была открыта с самого начала, поэтому после запуска
 -- посмотрите на список. Здесь должны быть только вы.

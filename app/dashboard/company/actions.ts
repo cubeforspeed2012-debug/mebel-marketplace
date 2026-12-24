@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { normalizePhone, WORK_TYPES } from '@/lib/constants'
-import { checkPhoto } from '@/lib/upload'
+import { checkPhoto, isOwnMedia } from '@/lib/upload'
 import { createClient } from '@/lib/supabase/server'
 
 export type FormState = { error?: string; message?: string }
@@ -25,6 +25,10 @@ function slugify(name: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 60)
+}
+
+function isOwnImage(url: string): string | null {
+  return url && isOwnMedia(url) && /\.(jpe?g|png|webp|heic|heif|avif|gif)$/i.test(url) ? url : null
 }
 
 export async function saveCompany(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -52,7 +56,9 @@ export async function saveCompany(_prev: FormState, formData: FormData): Promise
     work_type: workType in WORK_TYPES ? workType : 'both',
     instagram: String(formData.get('instagram') ?? '').trim().replace('@', '') || null,
     telegram: String(formData.get('telegram') ?? '').trim().replace('@', '') || null,
-    logo_url: String(formData.get('logo_url') ?? '').trim() || null,
+    // Ссылка на логотип приходит текстом из формы — вписать туда можно что угодно.
+    // Оставляем только картинку из нашего хранилища.
+    logo_url: isOwnImage(String(formData.get('logo_url') ?? '').trim()),
     updated_at: new Date().toISOString(),
   }
 
