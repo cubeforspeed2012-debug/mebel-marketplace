@@ -17,7 +17,15 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // Тестовые адреса веток не должны попадать в поиск
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '(?<preview>.+)-mebel-marketplace\\.cubeforspeed2012\\.workers\\.dev' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ]
   },
   experimental: {
     // Фото уходят на сервер вместе с формой товара: по умолчанию сюда

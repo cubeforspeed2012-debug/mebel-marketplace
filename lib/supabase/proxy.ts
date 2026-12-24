@@ -6,6 +6,12 @@ import { AUTH_COOKIE_OPTIONS } from './cookies'
 
 
 /**
+ * Тестовый адрес: перед именем воркера стоит ветка или номер версии.
+ * Само служебное имя без приставки сюда не подходит и переезжает как раньше.
+ */
+const PREVIEW_HOST = /^[a-z0-9-]+-mebel-marketplace\.cubeforspeed2012\.workers\.dev$/
+
+/**
  * Приводит адрес к единственному правильному.
  *
  * Сайт отвечает по нескольким именам сразу: рабочее top-mebel.uz,
@@ -19,7 +25,9 @@ import { AUTH_COOKIE_OPTIONS } from './cookies'
  * на служебный адрес, мы перенаправим ещё до разбора кода входа —
  * одноразовый код уедет вместе с адресом, и сессия ляжет куда надо.
  *
- * Локальную разработку не трогаем.
+ * Локальную разработку не трогаем. Тестовые адреса веток тоже: Cloudflare
+ * собирает каждую ветку отдельно, и новый вид сайта смотрят там до того,
+ * как он попадёт на top-mebel.uz. С перенаправлением посмотреть было негде.
  */
 function toCanonicalHost(request: NextRequest): URL | null {
   const host = request.headers.get('host') ?? ''
@@ -36,6 +44,8 @@ function toCanonicalHost(request: NextRequest): URL | null {
 
   const target = new URL(SITE_URL).host
   if (host === target) return null
+
+  if (PREVIEW_HOST.test(host)) return null
 
   const url = request.nextUrl.clone()
   url.host = target
