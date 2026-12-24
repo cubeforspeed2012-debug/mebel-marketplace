@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { CategoryIcon, FurnitureScene } from '@/components/furniture-icons'
+import { FurniturePicture } from '@/components/furniture-picture'
 import { ProductCard } from '@/components/product-card'
 import { CHOICE_GROUPS, SORTS, relevance, searchWords, type ChoiceKey, type SortKey } from '@/lib/attributes'
 import { DISTRICTS, FALLBACK_CATEGORIES, PRODUCT_TYPES } from '@/lib/constants'
@@ -270,15 +270,15 @@ export default async function CatalogPage({
             <div className="mb-2.5 text-sm font-semibold text-text-muted">
               {dict.catalog.category}
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
               {categoryList.map((category) => (
                 <FilterChip
                   key={category.slug}
                   href={filterHref(params, 'category', category.slug)}
                   active={params.category === category.slug}
                 >
-                  <span className="inline-flex items-center gap-2">
-                    <CategoryIcon slug={category.slug} className="size-4" />
+                  <span className="-mx-2 flex h-full items-center gap-2.5 leading-tight">
+                    <FurniturePicture slug={category.slug} priority className="h-9 w-12 shrink-0 object-contain" />
                     {category.name}
                   </span>
                 </FilterChip>
@@ -406,7 +406,7 @@ export default async function CatalogPage({
             </>
           ) : (
             <div className="rounded-[var(--radius)] border border-dashed border-line bg-paper p-14 text-center">
-              <FurnitureScene className="mx-auto h-28 w-auto text-text-muted opacity-70" />
+              <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-56" />
               <p className="mt-5 text-text-muted">{dict.catalog.empty}</p>
               <Link
                 href="/catalog"

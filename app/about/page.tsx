@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { IconArmchair, IconCrib, IconDesk, IconKitchen, IconSofa, IconWardrobe } from '@/components/furniture-icons'
+import { FurniturePicture } from '@/components/furniture-picture'
 import { Reveal } from '@/components/reveal'
 import { getDictionary } from '@/lib/locale'
 
@@ -9,24 +9,12 @@ export const metadata = {
     'Mebel — площадка мебельных мастеров Ташкента. Покупателю: живые работы и прямой телефон мастера. Мастеру: бесплатная страница, заявки в Telegram, честная статистика.',
 }
 
-/* Значки для сетки «почему мастера выбирают» — одной толщины, как весь набор */
-const WHY_ICONS = [
-  <path key="free" d="M12 3v18M7 7.5c0-1.7 2.2-3 5-3s5 1.3 5 3-2.2 3-5 3-5 1.3-5 3 2.2 3 5 3 5-1.3 5-3" />,
-  <path key="tg" d="M21 4 3 11.2l6.2 2.3L11.5 20l3-4.2 4.6 3.4L21 4Z" />,
-  <path key="chart" d="M4 19.5h16M7 16v-5M12 16V7M17 16v-3" />,
-  <path key="page" d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1ZM15 3.5v4h4M8.5 12h7M8.5 16h5" />,
-  <path key="star" d="M12 3.5 14.7 9l6 .8-4.4 4.2 1.1 6-5.4-2.9L6.6 20l1.1-6L3.3 9.8l6-.8L12 3.5Z" />,
-  <path key="hand" d="M4 12.5 9.5 18 20 6.5" />,
-]
-
-const CATEGORY_ICONS = [IconKitchen, IconWardrobe, IconSofa, IconCrib, IconDesk, IconArmchair]
-
 export default async function AboutPage() {
   const dict = await getDictionary()
   const t = dict.about
 
   // Бегущая строка — категории по кругу. Список удвоен, чтобы шов не был виден.
-  const ticker = [...Object.values(dict.categories), ...Object.values(dict.categories)]
+  const ticker = [...Object.entries(dict.categories), ...Object.entries(dict.categories)]
 
   return (
     <div className="overflow-x-clip">
@@ -79,15 +67,12 @@ export default async function AboutPage() {
         {/* Бегущая строка категорий — между первым экраном и остальным */}
         <div className="oak-inside overflow-hidden py-4">
           <div className="marquee gap-8">
-            {ticker.map((name, index) => {
-              const Icon = CATEGORY_ICONS[index % CATEGORY_ICONS.length]
-              return (
-                <span key={`${name}-${index}`} className="flex items-center gap-2 font-semibold">
-                  <Icon className="size-5" />
-                  {name}
-                </span>
-              )
-            })}
+            {ticker.map(([slug, name], index) => (
+              <span key={`${slug}-${index}`} className="flex items-center gap-3 font-semibold">
+                <FurniturePicture slug={slug} className="-my-2 h-12 w-16 object-contain" />
+                {name}
+              </span>
+            ))}
           </div>
         </div>
       </section>
@@ -200,14 +185,8 @@ export default async function AboutPage() {
           {t.why.map((item, index) => (
             <Reveal key={item.title} delay={(index % 3) * 90}>
               <div className="lift h-full rounded-3xl border border-line bg-paper p-6">
-                <div className="flex size-11 items-center justify-center rounded-2xl bg-accent-soft text-accent">
-                  <svg viewBox="0 0 24 24" className="size-5" fill="none" strokeWidth={1.8}
-                       stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    {WHY_ICONS[index]}
-                  </svg>
-                </div>
-                <h3 className="display mt-4 text-lg text-text">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-text-muted">{item.text}</p>
+                <h3 className="display text-xl text-text">{item.title}</h3>
+                <p className="mt-2 leading-relaxed text-text-muted">{item.text}</p>
               </div>
             </Reveal>
           ))}

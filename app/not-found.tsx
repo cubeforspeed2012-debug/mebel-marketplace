@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { FurnitureScene } from '@/components/furniture-icons'
+import { FurniturePicture } from '@/components/furniture-picture'
 
 /**
  * Страница не нашлась. Раньше здесь показывался голый системный экран
@@ -9,7 +9,7 @@ import { FurnitureScene } from '@/components/furniture-icons'
 export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-20 text-center">
-      <FurnitureScene className="h-28 w-auto opacity-70" />
+      <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-56" />
 
       <h1 className="display mt-8 text-2xl text-text">Такой страницы нет</h1>
 

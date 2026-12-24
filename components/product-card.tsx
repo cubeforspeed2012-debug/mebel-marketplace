@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { FavoriteButton } from '@/components/favorite-button'
-import { IconArmchair } from '@/components/furniture-icons'
 import { Stars } from '@/components/stars'
 import { useDict } from '@/components/locale-provider'
 import { label as attrLabel, sizeLine } from '@/lib/attributes'
@@ -48,8 +47,7 @@ export function ProductCard({
           />
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-text-muted">
-            <IconArmchair className="size-10 opacity-60" strokeWidth={1.3} />
-            <span className="text-xs">{dict.common.noPhoto}</span>
+            <span className="text-sm">{dict.common.noPhoto}</span>
           </div>
         )}
 

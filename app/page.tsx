@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { CabinetWall } from '@/components/cabinet-wall'
-import { FurnitureScene } from '@/components/furniture-icons'
+import { FurniturePicture } from '@/components/furniture-picture'
 import { ProductCard } from '@/components/product-card'
 import { FALLBACK_CATEGORIES } from '@/lib/constants'
 import { getDictionary } from '@/lib/locale'
@@ -96,7 +96,7 @@ export default async function HomePage() {
           </div>
         ) : (
           <div className="rounded-3xl border border-dashed border-line bg-paper p-12 text-center">
-            <FurnitureScene className="mx-auto h-28 w-auto text-text-muted opacity-70" />
+            <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-56" />
             <p className="mt-5 text-text-muted">{dict.home.empty}</p>
             <Link
               href="/dashboard"

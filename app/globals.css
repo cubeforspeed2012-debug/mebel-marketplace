@@ -184,7 +184,7 @@ select {
    Фасад — главный образ сайта.
    .wall  — корпус: видны только швы между деталями
    .front — глухой фасад
-   .niche — ячейка с дверцей: внутри дуб, на дверце название раздела
+   .niche — ячейка с дверцей: внутри дуб и мебель, название — на планке снизу
    --------------------------------------------------------------- */
 .wall {
   --text: #ffffff;
@@ -206,20 +206,39 @@ select {
     var(--oak);
   box-shadow: inset 0 0 0 5px var(--oak-deep);
 }
-.niche {
-  position: relative;
-  display: block;
-  perspective: 900px;
+/* Чем шире дверца, тем дальше точка взгляда: иначе открытая дверца
+   вырастает выше ниши и закрывает название соседнего раздела */
+.niche-room { perspective: 1500px; }
+@media (min-width: 40rem) { .niche-room { perspective: 5000px; } }
+/* Тень от распахнутой дверцы и мягкий свет от верхней подсветки */
+.niche-room::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background: radial-gradient(80% 60% at 50% 0, rgb(255 240 210 / 0.55), transparent 75%);
 }
-.niche:hover, .niche:focus-visible, .niche:active { z-index: 2; }
+/* Распахнутая дверца темнее к петлям: свет падает из шкафа */
+.door::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(5 10 50 / 0.55), rgb(5 10 50 / 0.12) 85%, rgb(255 255 255 / 0.25));
+}
+.door-right::before { transform: scaleX(-1); }
+.niche-item { transform-origin: 50% 90%; transition: transform 0.45s var(--ease-ios); }
 .door {
   position: absolute;
   inset: 0;
   transform-origin: left center;
-  transition: transform 0.6s var(--ease-ios);
-  animation: door-peek-left 1.5s var(--ease-ios) backwards;
+  transform: rotateY(-77deg);
+  transition: transform 0.45s var(--ease-ios);
+  animation: door-open-left 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
 }
-.door-right { transform-origin: right center; animation-name: door-peek-right; }
+.door-right {
+  transform-origin: right center;
+  transform: rotateY(77deg);
+  animation-name: door-open-right;
+}
 /* Ручка — дубовая планка у открывающегося края */
 .door::after {
   content: "";
@@ -234,25 +253,17 @@ select {
   box-shadow: 0 3px 6px rgb(0 0 0 / 0.35);
 }
 .door-right::after { right: auto; left: 12px; }
+/* Под курсором или пальцем дверца уходит до упора, мебель подаётся вперёд */
 @media (hover: hover) {
-  .niche:hover .door { transform: rotateY(-62deg); }
-  .niche:hover .door-right { transform: rotateY(62deg); }
+  .niche:hover .door { transform: rotateY(-83deg); }
+  .niche:hover .door-right { transform: rotateY(83deg); }
+  .niche:hover .niche-item { transform: scale(1.06); }
 }
-/* На телефоне дверца распахивается под пальцем, пока грузится раздел */
-.niche:is(:active, :focus) .door { transform: rotateY(-62deg); }
-.niche:is(:active, :focus) .door-right { transform: rotateY(62deg); }
+.niche:is(:active, :focus-visible) .niche-item { transform: scale(1.06); }
 
-/* При заходе дверцы по очереди приоткрываются: видно, что их можно открыть */
-@keyframes door-peek-left {
-  0% { transform: none; }
-  45% { transform: rotateY(-54deg); }
-  100% { transform: none; }
-}
-@keyframes door-peek-right {
-  0% { transform: none; }
-  45% { transform: rotateY(54deg); }
-  100% { transform: none; }
-}
+/* При заходе дверцы по очереди распахиваются и остаются открытыми */
+@keyframes door-open-left { from { transform: none; } }
+@keyframes door-open-right { from { transform: none; } }
 
 /* Ящик: выезжает на зрителя, из-под него видна дубовая кромка */
 .drawer {

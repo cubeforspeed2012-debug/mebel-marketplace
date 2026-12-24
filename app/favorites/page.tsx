@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { FurnitureScene } from '@/components/furniture-icons'
+import { FurniturePicture } from '@/components/furniture-picture'
 import { ProductCard } from '@/components/product-card'
 import { createClient } from '@/lib/supabase/server'
 import { requireUser } from '@/lib/session'
@@ -38,7 +38,7 @@ export default async function FavoritesPage() {
 
       {products.length === 0 ? (
         <div className="rounded-3xl bg-paper p-10 text-center">
-          <FurnitureScene className="mx-auto h-28 w-auto text-text-muted opacity-70" />
+          <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-56" />
           <p className="mt-5 text-text-muted">
             Здесь будет мебель, которую вы отметили сердечком.
           </p>

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { CompanyCard } from '@/components/company-card'
-import { FurnitureScene } from '@/components/furniture-icons'
+import { FurniturePicture } from '@/components/furniture-picture'
 import { DISTRICTS, PUBLIC_COMPANY_FIELDS, WORK_TYPES } from '@/lib/constants'
 import { districtIn } from '@/lib/i18n'
 import { getDictionary } from '@/lib/locale'
@@ -147,7 +147,7 @@ export default async function CompaniesPage({
             </div>
           ) : (
             <div className="rounded-[var(--radius)] border border-dashed border-line bg-paper p-14 text-center">
-              <FurnitureScene className="mx-auto h-28 w-auto text-text-muted opacity-70" />
+              <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-56" />
               <p className="mt-5 text-text-muted">{dict.companies.empty}</p>
               <Link
                 href="/dashboard"
