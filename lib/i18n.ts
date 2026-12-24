@@ -26,7 +26,7 @@ export function getDict(locale: Locale): Dict {
  * 26 КБ и ехал внутри каждой страницы, поэтому отдаём только эти разделы.
  */
 const CLIENT_SECTIONS = [
-  'code', 'common', 'nav', 'gallery', 'request', 'auth', 'welcome',
+  'code', 'common', 'nav', 'news', 'gallery', 'request', 'auth', 'welcome',
   'install', 'districts', 'workTypes', 'productTypes', 'categories', 'reviews',
 ] as const
 

@@ -6,6 +6,9 @@ import { useSearchParams } from 'next/navigation'
 const DONE: Record<string, string> = {
   block: 'Готово, доступ изменён.',
   delete: 'Аккаунт удалён вместе с его мастерской.',
+  news: 'Новость опубликована.',
+  telegram: 'Отправлено. Сколько дошло, видно у новости.',
+  'news-deleted': 'Новость удалена.',
 }
 
 export function AdminNotice() {

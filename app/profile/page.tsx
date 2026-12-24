@@ -143,6 +143,7 @@ export default async function ProfilePage() {
       </SettingsGroup>
 
       <SettingsGroup>
+        <SettingsRow href="/news" icon={<IconDoc />} label="Новости" />
         <SettingsRow href="/terms" icon={<IconDoc />} label="Условия" />
         <SettingsRow href="/privacy" icon={<IconShield />} label="Конфиденциальность" />
         <SettingsRow href="/profile/help" icon={<IconHelp />} label="Помощь и связь" />

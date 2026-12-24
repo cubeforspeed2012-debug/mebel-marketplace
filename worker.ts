@@ -31,7 +31,7 @@ const FRESH_MS = 60_000
  */
 const KEEP_MS = 6 * 60 * 60_000
 
-const PAGES = /^\/(?:$|(?:catalog|companies|about|terms|privacy)$|(?:product|company)\/[^/]+$)/
+const PAGES = /^\/(?:$|(?:catalog|companies|about|news|terms|privacy)$|(?:product|company)\/[^/]+$)/
 /** Здесь мастер и администратор меняют то, что видят гости */
 const EDITORS = /^\/(?:admin|dashboard|profile|welcome)(?:\/|$)/
 /** Метки рекламы: на страницу не влияют, а ссылку делают «новой» для каждого */

@@ -13,9 +13,11 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { TabBar } from '@/components/tab-bar'
 import { Intro } from '@/components/intro'
 import { Logo } from '@/components/logo'
+import { NewsBar } from '@/components/news-bar'
 import type { Dict } from '@/lib/i18n'
 import { getLocale } from '@/lib/locale'
 import { clientDict, getDict } from '@/lib/i18n'
+import { latestNews } from '@/lib/news'
 import { SITE_URL } from '@/lib/constants'
 import { createClient, currentUser } from '@/lib/supabase/server'
 import './globals.css'
@@ -178,6 +180,11 @@ function Footer({ dict }: { dict: Dict }) {
                 </Link>
               </li>
               <li>
+                <Link href="/news" className="transition-colors hover:text-text">
+                  {dict.news.title}
+                </Link>
+              </li>
+              <li>
                 <Link href="/support" className="transition-colors hover:text-text">
                   {dict.code === 'uz' ? 'Yordam' : 'Поддержка'}
                 </Link>
@@ -223,6 +230,8 @@ function Footer({ dict }: { dict: Dict }) {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale()
   const dict = getDict(locale)
+  // Спрашиваем заранее, ответ понадобится в конце: так запрос идёт вместе с остальными
+  const newsRequest = latestNews(locale)
 
   // Тема из куки — страница сразу приходит в нужном цвете, без мигания
   let theme: 'dark' | 'light' = 'light'
@@ -304,6 +313,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     pending = 0
   }
 
+  const news = await newsRequest
+
   return (
     <html
       lang={locale}
@@ -321,6 +332,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </Suspense>
           <HideOnTg>
             <Header dict={dict} signedIn={signedIn} theme={theme} />
+            {news && <NewsBar id={news.id} title={news.title} />}
             {/* Предложение поставить на домашний экран — там, где его видно сразу */}
             <InstallApp />
           </HideOnTg>

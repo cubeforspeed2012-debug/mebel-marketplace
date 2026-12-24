@@ -45,6 +45,16 @@ const SECTIONS = [
     ),
   },
   {
+    href: '/admin/news',
+    label: 'Новости',
+    icon: (
+      <>
+        <path d="M4 10v4h3l7 4V6l-7 4H4Z" />
+        <path d="M17.5 9a4 4 0 0 1 0 6" />
+      </>
+    ),
+  },
+  {
     href: '/profile',
     label: 'Мой профиль',
     icon: (
@@ -131,7 +141,7 @@ export function AdminTabs({ waiting }: { waiting: Waiting }) {
   return (
     <nav
       aria-label="Разделы управления"
-      className="-mx-4 mb-6 flex gap-3.5 overflow-x-auto border-b border-line px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:hidden"
+      className="-mx-4 mb-6 flex flex-wrap gap-x-3.5 border-b border-line px-4 sm:mx-0 sm:px-0 lg:hidden"
     >
       {SECTIONS.filter((item) => item.href.startsWith('/admin')).map((item) => (
         <Link

@@ -37,6 +37,15 @@ export const uz: typeof ru = {
     add: "Qo'shish",
   },
 
+  news: {
+    title: 'Yangiliklar',
+    lead: 'Platformadagi yangiliklar.',
+    empty: "Hozircha yangilik yo'q.",
+    read: "O'qish",
+    close: 'Yopish',
+    forMasters: 'Ustalar uchun',
+  },
+
   footer: {
     about: "Toshkent mebel ustalari va fabrikalari bitta katalogda. Ustaga o'zingiz qo'ng'iroq qilasiz, biz savdoga aralashmaymiz.",
     buyers: 'Xaridorlarga',

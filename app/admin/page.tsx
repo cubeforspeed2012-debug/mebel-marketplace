@@ -220,6 +220,16 @@ export default async function AdminPage({
               </p>
             </Link>
 
+            <Link
+              href="/admin/news"
+              className="rounded-3xl bg-paper p-5 transition-colors hover:bg-sand sm:col-span-2"
+            >
+              <div className="font-semibold text-text">Написать всем</div>
+              <p className="mt-1.5 text-sm leading-relaxed text-text-muted">
+                Новость увидят на сайте, мастерам можно отправить и в Telegram
+              </p>
+            </Link>
+
             {/* Видит ли сайт ключ помощника. Само значение не показываем и не пишем в логи */}
             <div className="rounded-3xl bg-paper p-5 sm:col-span-2">
               <div className="flex flex-wrap items-center gap-3">
