@@ -24,8 +24,8 @@ export const BOARD_STATUSES: OrderStatus[] = [
 
 /** Цвет метки этапа. Заявка кричит золотом, отказ — тихий серый. */
 export const STATUS_STYLES: Record<OrderStatus, string> = {
-  new: 'bg-gold text-white',
-  contacted: 'bg-gold-soft text-gold',
+  new: 'bg-accent text-white',
+  contacted: 'bg-accent-soft text-accent',
   measurement: 'bg-sand text-text',
   in_progress: 'bg-sand text-text',
   done: 'bg-status-done/15 text-status-done',

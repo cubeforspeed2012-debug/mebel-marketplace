@@ -24,7 +24,7 @@ export function ViewsChart({ days }: { days: Day[] }) {
             <span className="size-2.5 rounded-full bg-line" /> дни
           </span>
           <span className="flex items-center gap-2">
-            <span className="size-2.5 rounded-full bg-gold" /> сегодня
+            <span className="size-2.5 rounded-full bg-accent" /> сегодня
           </span>
         </div>
       </div>
@@ -58,7 +58,7 @@ export function ViewsChart({ days }: { days: Day[] }) {
                   <div className="relative flex w-full flex-1 items-end">
                     <div
                       className={`w-full rounded-md transition-all duration-500 ${
-                        last ? 'bg-gold' : 'bg-sand group-hover:bg-line'
+                        last ? 'bg-accent' : 'bg-sand group-hover:bg-line'
                       }`}
                       style={{ height: `${Math.max(height, 4)}%` }}
                     />

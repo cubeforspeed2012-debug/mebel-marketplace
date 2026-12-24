@@ -70,7 +70,7 @@ export function ContactButtons({
           labelShow={dict.company.showPhone}
           labelMissing={dict.company.noPhone}
           icon={<PhoneMark />}
-          className={`press inline-flex items-center gap-2 rounded-full bg-gold font-semibold text-white transition-colors hover:bg-gold-deep ${base}`}
+          className={`press inline-flex items-center gap-2 rounded-xl bg-accent font-semibold text-white transition-colors hover:bg-accent-deep ${base}`}
         />
       )}
 
@@ -79,7 +79,7 @@ export function ContactButtons({
           href={tg}
           target="_blank"
           rel="noopener noreferrer"
-          className={`press inline-flex items-center gap-2 rounded-full border border-line font-semibold text-[#4aa8e0] transition-colors hover:border-[#4aa8e0] ${base}`}
+          className={`press inline-flex items-center gap-2 rounded-xl border border-line font-semibold text-[#4aa8e0] transition-colors hover:border-[#4aa8e0] ${base}`}
         >
           <TelegramMark />
           Telegram
@@ -91,7 +91,7 @@ export function ContactButtons({
           href={ig}
           target="_blank"
           rel="noopener noreferrer"
-          className={`press inline-flex items-center gap-2 rounded-full border border-line font-semibold text-[#d8709a] transition-colors hover:border-[#d8709a] ${base}`}
+          className={`press inline-flex items-center gap-2 rounded-xl border border-line font-semibold text-[#d8709a] transition-colors hover:border-[#d8709a] ${base}`}
         >
           <InstagramMark />
           Instagram

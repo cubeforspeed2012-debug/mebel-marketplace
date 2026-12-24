@@ -33,23 +33,21 @@ export default async function AboutPage() {
       {/* ------------------------------------------------------------------
           Первый экран: крупный заголовок с маркером, две двери и вход
           ------------------------------------------------------------------ */}
-      <section className="relative bg-paper">
-        <div className="blob left-[-10%] top-[-20%] h-[28rem] w-[28rem] bg-lime" />
-        <div className="blob right-[-8%] top-[10%] h-[24rem] w-[24rem] bg-gold-soft" />
+      <section className="front wall relative">
 
         <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:pt-20">
           <div className="flex items-center justify-between gap-3">
-            <div className="eyebrow text-gold">{t.eyebrow}</div>
+            <div className="eyebrow hidden sm:block">{t.eyebrow}</div>
             <div className="flex shrink-0 gap-2">
               <Link
                 href="/auth"
-                className="press rounded-full border border-line bg-paper px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-gold"
+                className="press rounded-xl border border-line px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-white"
               >
                 {t.signIn}
               </Link>
               <Link
                 href="/auth?mode=signup"
-                className="press rounded-full bg-text px-4 py-2 text-sm font-semibold text-paper transition-opacity hover:opacity-85"
+                className="press rounded-xl bg-white px-4 py-2 text-sm font-semibold text-[#17289a] transition-opacity hover:opacity-85"
               >
                 {t.register}
               </Link>
@@ -65,13 +63,13 @@ export default async function AboutPage() {
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
               href="/catalog"
-              className="press rounded-full bg-gold px-8 py-4 font-semibold text-white transition-colors hover:bg-gold-deep"
+              className="press rounded-xl bg-white px-8 py-4 font-semibold text-[#17289a] transition-opacity hover:opacity-90"
             >
               {t.findMaster}
             </Link>
             <Link
               href="/auth"
-              className="press rounded-full bg-lime px-8 py-4 font-semibold text-lime-ink transition-colors hover:bg-lime-deep"
+              className="press rounded-xl bg-oak px-8 py-4 font-semibold text-oak-ink transition-colors hover:bg-oak-deep"
             >
               {t.becomeMaster}
             </Link>
@@ -79,13 +77,13 @@ export default async function AboutPage() {
         </div>
 
         {/* Бегущая строка категорий — между первым экраном и остальным */}
-        <div className="overflow-hidden border-y border-line bg-cream py-3">
+        <div className="oak-inside overflow-hidden py-4">
           <div className="marquee gap-8">
             {ticker.map((name, index) => {
               const Icon = CATEGORY_ICONS[index % CATEGORY_ICONS.length]
               return (
-                <span key={`${name}-${index}`} className="flex items-center gap-2 text-sm text-text-muted">
-                  <Icon className="size-4.5 text-gold" />
+                <span key={`${name}-${index}`} className="flex items-center gap-2 font-semibold">
+                  <Icon className="size-5" />
                   {name}
                 </span>
               )
@@ -100,30 +98,30 @@ export default async function AboutPage() {
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="grid gap-4 lg:grid-cols-2">
           <Reveal>
-            <div className="lift h-full rounded-[28px] border border-line bg-paper p-7 sm:p-9">
-              <div className="eyebrow text-gold">{t.forBuyer}</div>
+            <div className="lift h-full rounded-3xl border border-line bg-paper p-7 sm:p-9">
+              <div className="eyebrow text-accent">{t.forBuyer}</div>
               <h2 className="display mt-3 text-2xl leading-tight text-text sm:text-3xl">{t.buyerTitle}</h2>
               <ul className="mt-6 space-y-3">
                 {t.buyerPoints.map((point) => (
                   <li key={point} className="flex gap-3 text-text-muted">
-                    <Check className="mt-1 size-4 shrink-0 text-gold" />
+                    <Check className="mt-1 size-4 shrink-0 text-accent" />
                     {point}
                   </li>
                 ))}
               </ul>
-              <Link href="/catalog" className="arrow-out mt-8 inline-flex items-center gap-2 font-semibold text-gold">
+              <Link href="/catalog" className="arrow-out mt-8 inline-flex items-center gap-2 font-semibold text-accent">
                 {t.findMaster} <Arrow />
               </Link>
             </div>
           </Reveal>
 
           <Reveal delay={100}>
-            <div className="lift h-full rounded-[28px] bg-lime p-7 text-lime-ink sm:p-9">
-              <div className="eyebrow text-lime-ink/70">{t.forMaster}</div>
+            <div className="lift h-full rounded-3xl bg-oak p-7 text-oak-ink sm:p-9">
+              <div className="eyebrow text-oak-ink/70">{t.forMaster}</div>
               <h2 className="display mt-3 text-2xl leading-tight sm:text-3xl">{t.masterTitle}</h2>
               <ul className="mt-6 space-y-3">
                 {t.masterPoints.map((point) => (
-                  <li key={point} className="flex gap-3 text-lime-ink/85">
+                  <li key={point} className="flex gap-3 text-oak-ink/85">
                     <Check className="mt-1 size-4 shrink-0" />
                     {point}
                   </li>
@@ -131,7 +129,7 @@ export default async function AboutPage() {
               </ul>
               <Link
                 href="/auth"
-                className="press mt-8 inline-flex items-center gap-2 rounded-full bg-lime-ink px-6 py-3 font-semibold text-lime transition-opacity hover:opacity-90"
+                className="press mt-8 inline-flex items-center gap-2 rounded-xl bg-oak-ink px-6 py-3 font-semibold text-oak transition-opacity hover:opacity-90"
               >
                 {t.becomeMaster} <Arrow />
               </Link>
@@ -145,21 +143,19 @@ export default async function AboutPage() {
           ------------------------------------------------------------------ */}
       <section className="mx-auto max-w-6xl px-4 pb-16">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[32px] bg-sand px-7 py-12 sm:px-12 sm:py-14">
-            <div className="blob right-[-6%] top-[-30%] h-[20rem] w-[20rem] bg-lime" />
+          <div className="relative overflow-hidden rounded-3xl bg-sand px-7 py-12 sm:px-12 sm:py-14">
 
             <div className="relative">
-              <div className="eyebrow text-gold">{t.winEyebrow}</div>
+              <div className="eyebrow text-accent">{t.winEyebrow}</div>
               <h2 className="display mt-3 max-w-2xl text-3xl leading-tight text-text sm:text-4xl">
                 {t.winTitle}
               </h2>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-text-muted">{t.winLead}</p>
 
               <div className="mt-10 grid gap-6 sm:grid-cols-3">
-                {t.winPoints.map((point, index) => (
-                  <div key={point.title} className="border-t-2 border-gold pt-4">
-                    <div className="eyebrow text-text-muted">0{index + 1}</div>
-                    <h3 className="display mt-2 text-lg text-text">{point.title}</h3>
+                {t.winPoints.map((point) => (
+                  <div key={point.title} className="border-t-2 border-accent pt-4">
+                    <h3 className="display text-lg text-text">{point.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-text-muted">{point.text}</p>
                   </div>
                 ))}
@@ -175,14 +171,14 @@ export default async function AboutPage() {
       <section className="border-y border-line bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-16">
           <Reveal>
-            <h2 className="display gold-rule text-3xl text-text">{t.howTitle}</h2>
+            <h2 className="display text-3xl text-text">{t.howTitle}</h2>
           </Reveal>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {t.steps.map((step, index) => (
               <Reveal key={step.title} delay={index * 100}>
                 <div className="lift h-full rounded-3xl border border-line bg-paper p-6">
-                  <div className="display text-5xl text-gold-soft [-webkit-text-stroke:1.5px_var(--gold)]">
-                    0{index + 1}
+                  <div className="display text-5xl text-accent">
+                    {index + 1}
                   </div>
                   <h3 className="display mt-4 text-xl text-text">{step.title}</h3>
                   <p className="mt-2 leading-relaxed text-text-muted">{step.text}</p>
@@ -198,13 +194,13 @@ export default async function AboutPage() {
           ------------------------------------------------------------------ */}
       <section className="mx-auto max-w-6xl px-4 py-16">
         <Reveal>
-          <h2 className="display gold-rule text-3xl text-text">{t.whyTitle}</h2>
+          <h2 className="display text-3xl text-text">{t.whyTitle}</h2>
         </Reveal>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {t.why.map((item, index) => (
             <Reveal key={item.title} delay={(index % 3) * 90}>
               <div className="lift h-full rounded-3xl border border-line bg-paper p-6">
-                <div className="flex size-11 items-center justify-center rounded-2xl bg-gold-soft text-gold">
+                <div className="flex size-11 items-center justify-center rounded-2xl bg-accent-soft text-accent">
                   <svg viewBox="0 0 24 24" className="size-5" fill="none" strokeWidth={1.8}
                        stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     {WHY_ICONS[index]}
@@ -223,22 +219,20 @@ export default async function AboutPage() {
           ------------------------------------------------------------------ */}
       <section className="mx-auto max-w-6xl px-4 pb-20">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[32px] bg-text px-7 py-12 text-paper sm:px-12 sm:py-16">
-            <div className="blob right-[-10%] top-[-40%] h-[22rem] w-[22rem] bg-lime opacity-40" />
-            <div className="blob bottom-[-50%] left-[10%] h-[18rem] w-[18rem] bg-gold opacity-40" />
+          <div className="relative overflow-hidden front wall rounded-3xl px-7 py-12 sm:px-12 sm:py-16">
             <div className="relative max-w-2xl">
               <h2 className="display text-3xl leading-tight sm:text-4xl">{t.ctaTitle}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-paper/75">{t.ctaText}</p>
+              <p className="mt-4 text-lg leading-relaxed text-text-muted">{t.ctaText}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/auth"
-                  className="press rounded-full bg-lime px-8 py-4 font-semibold text-lime-ink transition-colors hover:bg-lime-deep"
+                  className="press rounded-xl bg-oak px-8 py-4 font-semibold text-oak-ink transition-colors hover:bg-oak-deep"
                 >
                   {t.ctaButton}
                 </Link>
                 <Link
                   href="/catalog"
-                  className="press rounded-full border border-paper/30 px-8 py-4 font-semibold text-paper transition-colors hover:border-paper"
+                  className="press rounded-xl border border-line px-8 py-4 font-semibold text-text transition-colors hover:border-white"
                 >
                   {t.ctaSecondary}
                 </Link>

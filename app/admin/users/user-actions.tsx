@@ -29,7 +29,7 @@ export function UserActions({
         <input type="hidden" name="blocked" value={blocked ? '0' : '1'} />
         <SubmitButton
           pendingLabel="Меняем…"
-          className={`rounded-full px-4 py-2 text-xs ${
+          className={`rounded-xl px-4 py-2 text-xs ${
             blocked
               ? 'bg-[#4b9d63] text-white hover:bg-[#3f8654]'
               : 'bg-sand text-text hover:bg-[#e8c14a] hover:text-[#3b2f10]'
@@ -51,7 +51,7 @@ export function UserActions({
         <input type="hidden" name="user_id" value={userId} />
         <SubmitButton
           pendingLabel="Удаляем…"
-          className="rounded-full bg-sand px-4 py-2 text-xs text-text-muted hover:bg-status-error hover:text-white"
+          className="rounded-xl bg-sand px-4 py-2 text-xs text-text-muted hover:bg-status-error hover:text-white"
         >
           Удалить
         </SubmitButton>

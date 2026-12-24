@@ -23,7 +23,7 @@ export function LanguageSwitcher({ tone = 'dark' }: { tone?: 'dark' | 'light' })
 
   return (
     <div
-      className={`flex items-center gap-0.5 rounded-full p-0.5 ${
+      className={`flex items-center gap-0.5 rounded-xl p-0.5 ${
         tone === 'dark' ? 'bg-sand' : 'bg-cream'
       } ${pending ? 'opacity-60' : ''}`}
     >
@@ -36,8 +36,8 @@ export function LanguageSwitcher({ tone = 'dark' }: { tone?: 'dark' | 'light' })
             type="button"
             onClick={() => choose(locale)}
             aria-pressed={active}
-            className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-200 ${
-              active ? 'bg-gold text-white' : 'text-text-muted hover:text-text'
+            className={`rounded-[6px] px-2.5 py-1 text-xs font-semibold transition-colors duration-200 ${
+              active ? 'bg-accent text-white' : 'text-text-muted hover:text-text'
             }`}
           >
             {LABELS[locale]}

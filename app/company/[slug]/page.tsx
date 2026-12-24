@@ -161,22 +161,23 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      {/* Шапка профиля — тёмная, как витрина салона */}
+      {/* Шапка мастерской: стена фасадов, на ней вывеска-логотип */}
+      <div className="facade h-24 sm:h-36" aria-hidden />
       <div className="border-b border-line bg-paper">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-start">
-          <div className="size-24 shrink-0 overflow-hidden rounded-[var(--radius)] border border-line bg-cream">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-10 sm:flex-row sm:items-start">
+          <div className="-mt-12 size-28 shrink-0 overflow-hidden rounded-[var(--radius)] border-4 border-paper bg-cream sm:-mt-14 sm:size-36">
             {company.logo_url ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={company.logo_url} alt={company.name} className="h-full w-full object-cover" />
             ) : (
-              <div className="display flex h-full items-center justify-center text-3xl text-gold">
+              <div className="front display flex h-full items-center justify-center text-5xl text-white">
                 {company.name.charAt(0)}
               </div>
             )}
           </div>
 
-          <div className="min-w-0 flex-1">
-            <h1 className="display text-3xl text-text">{company.name}</h1>
+          <div className="min-w-0 flex-1 sm:pt-6">
+            <h1 className="display text-3xl leading-tight text-text sm:text-4xl">{company.name}</h1>
 
             <div className="eyebrow mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
               {company.work_type && <span>{dict.workTypes[company.work_type]}</span>}
@@ -233,7 +234,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
       </div>
 
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <h2 className="display gold-rule mb-8 text-2xl">
+        <h2 className="display mb-8 text-2xl">
           {dict.company.works}{' '}
           {works.length > 0 && <span className="text-text-muted">({works.length})</span>}
         </h2>
@@ -241,7 +242,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
         {works.length > 0 ? (
           <WorksGallery works={works} />
         ) : products.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {products.map((product) => (
               <ProductCard key={product.id} product={product} favorite={favorites.has(product.id)} />
             ))}
@@ -254,8 +255,8 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
 
         {works.length > 0 && (
           <>
-            <h2 className="display gold-rule mb-8 mt-14 text-2xl">{dict.company.canOrder}</h2>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <h2 className="display mb-8 mt-14 text-2xl">{dict.company.canOrder}</h2>
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
               {products.map((product) => (
                 <ProductCard key={product.id} product={product} favorite={favorites.has(product.id)} />
               ))}
@@ -265,7 +266,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
 
         {/* Отзывы — то, на что покупатель смотрит перед звонком */}
         <section className="mt-14">
-          <h2 id="otzyvy" className="display gold-rule mb-8 scroll-mt-20 text-2xl">
+          <h2 id="otzyvy" className="display mb-8 scroll-mt-20 text-2xl">
             {dict.reviews.sectionTitle}{' '}
             {company.rating_count > 0 && (
               <span className="text-text-muted">({company.rating_count})</span>
@@ -312,7 +313,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
               ) : (
                 <Link
                   href={`/auth?role=buyer&next=/company/${company.slug ?? company.id}`}
-                  className="press block rounded-3xl bg-gold p-5 text-center font-semibold text-white transition-colors hover:bg-gold-deep"
+                  className="press block rounded-3xl bg-accent p-5 text-center font-semibold text-white transition-colors hover:bg-accent-deep"
                 >
                   {dict.reviews.signInToReview}
                 </Link>
@@ -322,7 +323,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
         </section>
 
         <div className="mt-12">
-          <Link href="/catalog" className="font-semibold text-gold-deep hover:underline">
+          <Link href="/catalog" className="font-semibold text-accent-deep hover:underline">
             {dict.company.backToCatalog}
           </Link>
         </div>

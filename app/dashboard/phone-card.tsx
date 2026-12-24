@@ -49,7 +49,7 @@ export function PhoneCard({
   if (verified || done) {
     return (
       <div className="flex items-center gap-3 rounded-3xl bg-paper p-5">
-        <span className="flex size-10 items-center justify-center rounded-2xl bg-[#e7f6ec] text-[#1f9d55]">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[#e7f6ec] text-[#1f9d55]">
           <ShieldMark done />
         </span>
         <div>
@@ -65,7 +65,7 @@ export function PhoneCard({
   return (
     <div className="rounded-3xl bg-paper p-5">
       <div className="flex items-center gap-3">
-        <span className="flex size-10 items-center justify-center rounded-2xl bg-sand text-gold">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-sand text-accent">
           <ShieldMark done={false} />
         </span>
         <div>
@@ -119,7 +119,7 @@ export function PhoneCard({
             <button
               type="submit"
               disabled={pending || code.length < 4}
-              className="press mt-3 w-full rounded-full bg-[#2aabee] px-6 py-3 font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+              className="press mt-3 w-full rounded-xl bg-[#2aabee] px-6 py-3 font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {pending ? 'Проверяем…' : 'Подтвердить'}
             </button>
@@ -140,7 +140,7 @@ export function PhoneCard({
                   } else setError(r.error ?? 'Не получилось')
                 })
               }
-              className="press mt-4 w-full rounded-full bg-[#2aabee] px-6 py-3 font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+              className="press mt-4 w-full rounded-xl bg-[#2aabee] px-6 py-3 font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {pending ? 'Отправляем…' : 'Получить код в Telegram'}
             </button>
@@ -155,7 +155,7 @@ export function PhoneCard({
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="press mt-4 block rounded-full bg-[#2aabee] px-6 py-3 text-center font-semibold text-white transition-opacity hover:opacity-90"
+            className="press mt-4 block rounded-xl bg-[#2aabee] px-6 py-3 text-center font-semibold text-white transition-opacity hover:opacity-90"
           >
             Открыть бота
           </a>
@@ -186,7 +186,7 @@ export function PhoneCard({
               else setError(result.error ?? 'Не получилось')
             })
           }
-          className="press mt-4 w-full rounded-full border border-line px-6 py-3 font-semibold text-text transition-colors hover:border-gold hover:text-gold disabled:opacity-60"
+          className="press mt-4 w-full rounded-xl border border-line px-6 py-3 font-semibold text-text transition-colors hover:border-accent hover:text-accent disabled:opacity-60"
         >
           {pending ? 'Готовим…' : 'Подтвердить номер'}
         </button>
@@ -201,7 +201,7 @@ export function PhoneCard({
             setViaBot(!viaBot)
             setError(null)
           }}
-          className="mt-3 w-full text-center text-sm text-text-muted underline underline-offset-4 hover:text-gold"
+          className="mt-3 w-full text-center text-sm text-text-muted underline underline-offset-4 hover:text-accent"
         >
           {viaBot ? 'Получить код в Telegram' : 'Код не приходит? Подтвердить через нашего бота'}
         </button>

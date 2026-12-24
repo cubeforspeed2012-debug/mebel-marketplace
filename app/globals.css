@@ -1,75 +1,94 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------
-   Дизайн-система Mebel — строгая B2B-палитра из брифа.
-   Холодный светлый интерфейс, тёмная навигация, приглушённый акцент.
+   Дизайн-система Mebel — «Фасад».
+
+   Сайт выглядит как шкаф, который делают наши мастера: кобальтовые
+   фасады, между ними тёмные швы, внутри и по кромке — дуб. Кобальтом
+   отмечено то, что нажимают. Дуб — только кромка и нутро, он не кнопка
+   (исключение — кнопка на самом фасаде: кобальт на кобальте не видно).
    --------------------------------------------------------------- */
-/*
- * Фирменные цвета Mebel. Светлая тема — основная: белые карточки на тёплом
- * песочном фоне, как в мебельном каталоге. Акцент один — тёплое дерево,
- * им отмечено только то, что можно нажать.
- */
 :root,
 [data-theme="light"] {
   color-scheme: light;
 
-  /*
-   * Светлая тема как в приложениях iOS: фон страницы — светло-серый,
-   * карточки и кнопки — белые с заметной рамкой. Раньше фон тоже был
-   * белым, и на телефоне карточки, списки и кнопки сливались в одно
-   * белое полотно. Серый фон отделяет их без тусклости песочного.
-   */
   --ink: #ffffff;          /* шапка */
-  --ink-deep: #ececef;     /* подложка подвала */
-  --cream: #f2f2f5;        /* фон страницы */
+  --ink-deep: #0d1440;     /* цоколь — подвал сайта */
+  --cream: #eef1f7;        /* фон страницы: холодный, чтобы белое отделялось */
   --paper: #ffffff;        /* карточки */
-  --sand: #ebebef;         /* второй слой: чипы, кнопки-пилюли на белом */
+  --sand: #e4e8f1;         /* второй слой */
 
-  --gold: #b4671f;         /* тёплое дерево, чуть ярче — на белом читается лучше */
-  --gold-deep: #8f4f16;    /* темнее: наведение */
-  --gold-soft: #fbf2e8;    /* мягкая заливка акцента */
+  --accent: #2238c4;
+  --accent-deep: #17289a;
+  --accent-soft: #e5e9fc;
 
-  --line: #dadade;         /* рамки — заметные, чтобы белое не сливалось */
-  --line-dark: #c9c9cf;
+  --front: #2a41d4;        /* фасад: верх чуть светлее, как под лампой */
+  --front-low: #2036be;
+  --seam: #0d1558;         /* шов между фасадами */
 
-  --text: #171717;
-  --text-muted: #6f6f6f;
-  --text-on-dark: #171717;
-  --text-on-dark-muted: #6f6f6f;
+  --oak: #e6b577;
+  --oak-deep: #d39c57;
+  --oak-ink: #2b1a08;
+
+  --line: #d2d8e6;
+  --line-dark: #b9c1d6;
+
+  --text: #10163a;
+  --text-muted: #57607f;
+  /* Те же цвета под запасным именем: карточка на фасаде возвращает их себе */
+  --base-text: #10163a;
+  --base-muted: #57607f;
+  --base-line: #d2d8e6;
+  --text-on-dark: #10163a;
+  --text-on-dark-muted: #57607f;
 
   --status-done: #15803d;
-  --status-process: #b45309;
-  --status-error: #c0392b;
+  --status-process: #a34c06;
+  --status-error: #c0312b;
 
-  --radius: 16px;
+  --radius: 10px;
 }
 
-/* Тёмная тема — по желанию, из настроек. Тот же графит, что в кабинете. */
+/* Тёмная тема: тот же шкаф вечером */
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --ink: #171717;
-  --ink-deep: #0f0f0f;
-  --cream: #131313;
-  --paper: #1f1f1f;
-  --sand: #262626;
+  --ink: #10152d;
+  --ink-deep: #080b1c;
+  --cream: #0b0f22;
+  --paper: #161c38;
+  --sand: #212949;
 
-  --gold: #c08040;
-  --gold-deep: #d59b60;
-  --gold-soft: #34261a;
+  --accent: #4a60ee;
+  --accent-deep: #93a4ff;
+  --accent-soft: #232d5e;
 
-  --line: #2c2c2c;
-  --line-dark: #3a3a3a;
+  --front: #2336a8;
+  --front-low: #1b2b8c;
+  --seam: #070b26;
 
-  --text: #ededed;
-  --text-muted: #8f8f8f;
-  --text-on-dark: #f5f5f5;
-  --text-on-dark-muted: #a8a8a8;
+  --oak: #d9a765;
+  --oak-deep: #c08c49;
+  --oak-ink: #241505;
+
+  --line: #2a335a;
+  --line-dark: #3b4676;
+
+  --text: #eef0fb;
+  --text-muted: #9ea8cc;
+  --base-text: #eef0fb;
+  --base-muted: #9ea8cc;
+  --base-line: #2a335a;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: #9ea8cc;
 
   --status-done: #7fd39a;
   --status-process: #e8c14a;
   --status-error: #f0908f;
 }
+/* Кобальт на тёмном: кнопка остаётся плотной, а текст-ссылка светлеет */
+[data-theme="dark"] :is(.text-accent, .hover\:text-accent:hover) { color: #a3b1ff; }
+[data-theme="dark"] .hover\:bg-accent-deep:hover { background-color: #3a4fd8; }
 
 @theme inline {
   --color-ink: var(--ink);
@@ -77,9 +96,12 @@
   --color-cream: var(--cream);
   --color-sand: var(--sand);
   --color-paper: var(--paper);
-  --color-gold: var(--gold);
-  --color-gold-deep: var(--gold-deep);
-  --color-gold-soft: var(--gold-soft);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-soft: var(--accent-soft);
+  --color-oak: var(--oak);
+  --color-oak-deep: var(--oak-deep);
+  --color-oak-ink: var(--oak-ink);
   --color-line: var(--line);
   --color-line-dark: var(--line-dark);
   --color-text: var(--text);
@@ -90,9 +112,13 @@
   --color-status-process: var(--status-process);
   --color-status-error: var(--status-error);
 
+  /* Мебель прямоугольная: углы чуть сняты, но не круглые */
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 14px;
   --radius-card: var(--radius);
-  --font-display: var(--font-manrope);
-  --font-sans: var(--font-inter);
+  --font-display: var(--font-geologica);
+  --font-sans: var(--font-golos);
 }
 
 body {
@@ -139,60 +165,153 @@ select {
   border: 1px solid var(--line-dark);
 }
 
-/* Заголовки — плотные и уверенные. Без верхнего регистра:
-   строгий корпоративный софт читается спокойнее. */
+/* Заголовки — плотные и широкие, как вывеска цеха */
 .display {
-  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-family: var(--font-geologica), system-ui, sans-serif;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-/* Мелкие подписи разделов — наоборот, капсом с разрядкой */
+/* Мелкие подписи: обычным письмом, так их читают, а не разглядывают */
 .eyebrow {
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
-/* Акцентная черта у заголовка раздела */
-.gold-rule::after {
-  content: "";
-  display: block;
-  width: 2.5rem;
-  height: 2px;
-  margin-top: 0.75rem;
-  background: var(--gold);
-}
-
 /* ---------------------------------------------------------------
-   Стеклянная панель — нижнее меню на телефоне и всплывающие блоки.
+   Фасад — главный образ сайта.
+   .wall  — корпус: видны только швы между деталями
+   .front — глухой фасад
+   .niche — ячейка с дверцей: внутри дуб, на дверце название раздела
    --------------------------------------------------------------- */
-.glass {
-  /* Плотнее, чем раньше: под нижним меню едут карточки, и полупрозрачное
-     меню сливалось с ними */
-  background: color-mix(in srgb, var(--paper) 90%, transparent);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--line-dark);
-  box-shadow:
-    0 1px 2px rgb(20 20 40 / 0.08),
-    0 10px 30px rgb(20 20 40 / 0.18);
+.wall {
+  --text: #ffffff;
+  --text-muted: #cdd5ff;
+  --line: rgb(255 255 255 / 0.28);
+  color: #ffffff;
 }
-[data-theme="dark"] .glass {
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.3),
-    0 8px 24px rgb(0 0 0 / 0.45);
+.wall:not(.front) { background: var(--seam); }
+.front {
+  background: linear-gradient(180deg, var(--front), var(--front-low));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -2px 0 rgb(0 0 0 / 0.18);
+}
+/* Открытая полка: дуб в тени, сверху подсветка */
+.oak-inside {
+  color: var(--oak-ink);
+  background:
+    linear-gradient(180deg, rgb(43 26 8 / 0.42), transparent 34%),
+    repeating-linear-gradient(91deg, transparent 0 9px, rgb(120 72 20 / 0.1) 9px 10px, transparent 10px 23px),
+    var(--oak);
+  box-shadow: inset 0 0 0 5px var(--oak-deep);
+}
+.niche {
+  position: relative;
+  display: block;
+  perspective: 900px;
+}
+.niche:hover, .niche:focus-visible, .niche:active { z-index: 2; }
+.door {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transition: transform 0.6s var(--ease-ios);
+  animation: door-peek-left 1.5s var(--ease-ios) backwards;
+}
+.door-right { transform-origin: right center; animation-name: door-peek-right; }
+/* Ручка — дубовая планка у открывающегося края */
+.door::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 6px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--oak), var(--oak-deep));
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.35);
+}
+.door-right::after { right: auto; left: 12px; }
+@media (hover: hover) {
+  .niche:hover .door { transform: rotateY(-62deg); }
+  .niche:hover .door-right { transform: rotateY(62deg); }
+}
+/* На телефоне дверца распахивается под пальцем, пока грузится раздел */
+.niche:is(:active, :focus) .door { transform: rotateY(-62deg); }
+.niche:is(:active, :focus) .door-right { transform: rotateY(62deg); }
+
+/* При заходе дверцы по очереди приоткрываются: видно, что их можно открыть */
+@keyframes door-peek-left {
+  0% { transform: none; }
+  45% { transform: rotateY(-54deg); }
+  100% { transform: none; }
+}
+@keyframes door-peek-right {
+  0% { transform: none; }
+  45% { transform: rotateY(54deg); }
+  100% { transform: none; }
 }
 
-/* Мягкое свечение фона на страницах входа — в цветах текущей темы */
+/* Ящик: выезжает на зрителя, из-под него видна дубовая кромка */
+.drawer {
+  position: relative;
+  transition: transform 0.35s var(--ease-ios), box-shadow 0.35s var(--ease-ios);
+}
+.drawer::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 64px;
+  height: 6px;
+  margin-left: -32px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--oak), var(--oak-deep));
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.35);
+}
+.drawer:is(:hover, :focus-visible, :active) {
+  z-index: 2;
+  transform: translateY(7px) scale(1.012);
+  box-shadow: 0 -7px 0 var(--oak), 0 18px 34px rgb(0 0 0 / 0.4);
+}
+
+/* Глухая стена из фасадов — шапка мастерской */
+.facade {
+  background:
+    linear-gradient(90deg, var(--seam) 3px, transparent 3px) 0 0 / clamp(110px, 25vw, 240px) 100%,
+    linear-gradient(180deg, var(--front), var(--front-low));
+}
+
+/* Нижнее меню: столешница по краю экрана, а не плавающая плашка */
+.dock {
+  background: var(--paper);
+  border-top: 1px solid var(--line-dark);
+  box-shadow: 0 -6px 24px rgb(13 20 64 / 0.1);
+}
+
+/* Страницы входа стоят на фоне фасада */
 .page-glow {
-  background: radial-gradient(120% 90% at 50% 0%, #fffdf9 0%, var(--cream) 45%, var(--sand) 100%);
+  --text: #ffffff;
+  --text-muted: #d5dcff;
+  /* Посередине фасад глухой: шов не должен проходить сквозь текст */
+  background:
+    linear-gradient(90deg, transparent calc(50% - 270px), var(--front-low) calc(50% - 270px) calc(50% + 270px), transparent calc(50% + 270px)),
+    linear-gradient(90deg, var(--seam) 3px, transparent 3px) calc(50% + 270px) 0 / 240px 100%,
+    var(--front-low);
 }
-[data-theme="dark"] .page-glow {
-  background: radial-gradient(120% 90% at 50% 0%, var(--sand) 0%, var(--cream) 45%, var(--ink-deep) 100%);
+
+.page-glow a.text-accent { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+.page-glow :is(.bg-paper, .bg-accent-soft) {
+  --text: var(--base-text);
+  --text-muted: var(--base-muted);
+  --line: var(--base-line);
 }
+.page-glow .bg-paper a.text-accent { color: var(--accent); text-decoration: none; }
+[data-theme="dark"] .page-glow .bg-paper a.text-accent { color: #a3b1ff; }
+/* Подпись на дубовой карточке — цветом самой карточки */
+.bg-oak .eyebrow { color: inherit; }
 
 .glass-dark {
   background: color-mix(in srgb, var(--ink) 72%, transparent);
@@ -256,11 +375,25 @@ select {
 }
 .lift:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgb(59 51 43 / 0.12);
+  box-shadow: 0 8px 24px rgb(13 20 64 / 0.16);
 }
 [data-theme="dark"] .lift:hover {
   box-shadow: 0 6px 22px rgb(0 0 0 / 0.45);
 }
+
+/* Дубовая кромка снизу карточки — проступает при наведении */
+.edged { position: relative; }
+.edged::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4px;
+  background: var(--oak);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-ios);
+}
+.edged:is(:hover, :focus-visible)::after { transform: none; }
 
 /* Полоса перехода: быстро бежит вперёд и притормаживает, ожидая страницу */
 @keyframes route-bar {
@@ -285,7 +418,7 @@ select {
 
 /* Поле, куда только что вставили текст, коротко подсвечивается */
 @keyframes flash-field {
-  from { box-shadow: 0 0 0 2px var(--gold); }
+  from { box-shadow: 0 0 0 2px var(--accent); }
   to { box-shadow: 0 0 0 2px transparent; }
 }
 .flash {
@@ -302,7 +435,7 @@ select {
 
 /* Видимый фокус для клавиатуры */
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -317,51 +450,18 @@ select {
   }
 }
 
-/* Нижнее меню перекрывает контент — оставляем под него место */
-@media (max-width: 767px) {
-  body {
-    padding-bottom: 5.5rem;
-  }
-}
-
 /* ---------------------------------------------------------------
-   Лендинг «О площадке». Яркий акцент поверх тёплой палитры —
-   лаймовый маркер, как на бумаге, чтобы страница не была однотонной.
+   Страница «О площадке»
    --------------------------------------------------------------- */
-:root,
-[data-theme="light"] {
-  --lime: #c9f35c;
-  --lime-deep: #a8d93a;
-  --lime-ink: #1d2a06;
-}
-[data-theme="dark"] {
-  --lime: #9fd23f;
-  --lime-deep: #7fb52b;
-  --lime-ink: #0f1603;
-}
-@theme inline {
-  --color-lime: var(--lime);
-  --color-lime-deep: var(--lime-deep);
-  --color-lime-ink: var(--lime-ink);
-}
-
-/* Слово, подчёркнутое маркером */
+/* Слово с дубовой кромкой снизу */
 .marker {
-  background-image: linear-gradient(transparent 58%, var(--lime) 58%, var(--lime) 92%, transparent 92%);
-  padding: 0 0.15em;
+  background-image: linear-gradient(var(--oak), var(--oak));
+  background-size: 100% 0.13em;
+  background-position: 0 96%;
+  background-repeat: no-repeat;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-
-/* Размытые цветные пятна на фоне — глубина без картинок */
-.blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(70px);
-  opacity: 0.55;
-  pointer-events: none;
-}
-[data-theme="dark"] .blob { opacity: 0.28; }
 
 /* Блок всплывает, когда доезжает до экрана */
 .reveal {

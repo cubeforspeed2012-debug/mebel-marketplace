@@ -17,7 +17,7 @@ export function ProfileForm({
   return (
     <form action={action} className="rounded-3xl bg-paper p-6">
       <label className="block">
-        <span className="mb-2 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+        <span className="mb-2 block text-sm font-semibold text-text-muted">
           Имя
         </span>
         <input
@@ -25,7 +25,7 @@ export function ProfileForm({
           defaultValue={fullName}
           required
           maxLength={60}
-          className="w-full rounded-2xl bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_var(--gold)]"
+          className="w-full rounded-2xl bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_var(--accent)]"
         />
         <span className="mt-1.5 block text-xs text-text-muted">
           Это имя видят люди, с которыми вы общаетесь на площадке
@@ -33,7 +33,7 @@ export function ProfileForm({
       </label>
 
       <label className="mt-5 block">
-        <span className="mb-2 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+        <span className="mb-2 block text-sm font-semibold text-text-muted">
           Телефон
         </span>
         <input
@@ -41,7 +41,7 @@ export function ProfileForm({
           type="tel"
           defaultValue={phone}
           inputMode="tel"
-          className="w-full rounded-2xl bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_var(--gold)]"
+          className="w-full rounded-2xl bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_var(--accent)]"
         />
       </label>
 
@@ -59,7 +59,7 @@ export function ProfileForm({
       <button
         type="submit"
         disabled={pending}
-        className="press mt-6 w-full rounded-full bg-gold py-3.5 text-sm font-semibold text-white transition-colors hover:bg-gold-deep disabled:opacity-60 sm:w-auto sm:px-8"
+        className="press mt-6 w-full rounded-xl bg-accent py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-deep disabled:opacity-60 sm:w-auto sm:px-8"
       >
         {pending ? 'Сохраняем…' : 'Сохранить'}
       </button>

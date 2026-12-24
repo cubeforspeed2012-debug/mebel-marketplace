@@ -73,10 +73,10 @@ export default async function ApprovalsPage() {
         </p>
 
         <div className="mt-4 flex flex-wrap gap-3 text-sm">
-          <span className="rounded-full bg-sand px-4 py-1.5 text-text">
+          <span className="rounded-xl bg-sand px-4 py-1.5 text-text">
             Мастерских: <b>{pending.length}</b>
           </span>
-          <span className="rounded-full bg-sand px-4 py-1.5 text-text">
+          <span className="rounded-xl bg-sand px-4 py-1.5 text-text">
             Работ: <b>{pendingProducts.length}</b>
           </span>
         </div>
@@ -90,7 +90,7 @@ export default async function ApprovalsPage() {
           </p>
           <Link
             href="/admin"
-            className="press mt-6 inline-block rounded-full bg-sand px-5 py-2.5 text-sm text-text transition-colors hover:bg-gold hover:text-white"
+            className="press mt-6 inline-block rounded-xl bg-sand px-5 py-2.5 text-sm text-text transition-colors hover:bg-accent hover:text-white"
           >
             К сводке
           </Link>
@@ -105,7 +105,7 @@ export default async function ApprovalsPage() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={company.logo_url} alt="" className="h-full w-full object-cover" />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-xl font-semibold text-gold">
+                    <div className="flex h-full items-center justify-center text-xl font-semibold text-accent">
                       {company.name.charAt(0)}
                     </div>
                   )}
@@ -122,7 +122,7 @@ export default async function ApprovalsPage() {
 
                   <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
                     {company.phone_public ? (
-                      <a href={telHref(company.phone_public)} className="text-gold hover:underline">
+                      <a href={telHref(company.phone_public)} className="text-accent hover:underline">
                         {formatPhone(company.phone_public)}
                       </a>
                     ) : (
@@ -151,7 +151,7 @@ export default async function ApprovalsPage() {
                   <input type="hidden" name="status" value="active" />
                   <SubmitButton
                     pendingLabel="Одобряем…"
-                    className="rounded-full bg-[#4b9d63] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#3f8654]"
+                    className="rounded-xl bg-[#4b9d63] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#3f8654]"
                   >
                     Одобрить
                   </SubmitButton>
@@ -163,11 +163,11 @@ export default async function ApprovalsPage() {
                   <input
                     name="note"
                     placeholder="Причина отказа"
-                    className="rounded-full bg-sand px-4 py-2.5 text-sm text-text outline-none placeholder:text-text-muted focus:ring-2 focus:ring-gold"
+                    className="rounded-xl bg-sand px-4 py-2.5 text-sm text-text outline-none placeholder:text-text-muted focus:ring-2 focus:ring-accent"
                   />
                   <SubmitButton
                     pendingLabel="Отклоняем…"
-                    className="rounded-full bg-sand px-5 py-2.5 text-sm text-text-muted hover:bg-status-error hover:text-white"
+                    className="rounded-xl bg-sand px-5 py-2.5 text-sm text-text-muted hover:bg-status-error hover:text-white"
                   >
                     Отклонить
                   </SubmitButton>
@@ -175,7 +175,7 @@ export default async function ApprovalsPage() {
 
                 <Link
                   href={`/admin/company/${company.id}`}
-                  className="press ml-auto rounded-full bg-sand px-5 py-2.5 text-sm text-text transition-colors hover:bg-gold hover:text-white"
+                  className="press ml-auto rounded-xl bg-sand px-5 py-2.5 text-sm text-text transition-colors hover:bg-accent hover:text-white"
                 >
                   Подробнее
                 </Link>
@@ -230,7 +230,7 @@ export default async function ApprovalsPage() {
                         {' · добавлено '}
                         {new Date(product.created_at).toLocaleDateString('ru-RU')}
                       </div>
-                      <div className="mt-1 text-sm text-gold">
+                      <div className="mt-1 text-sm text-accent">
                         {product.price
                           ? `${product.price_from ? 'от ' : ''}${Number(product.price).toLocaleString('ru-RU')} ${product.currency === 'UZS' ? 'сум' : product.currency}`
                           : 'Цена не указана'}
@@ -256,7 +256,7 @@ export default async function ApprovalsPage() {
                       <input type="hidden" name="status" value="active" />
                       <SubmitButton
                         pendingLabel="Открываем…"
-                        className="rounded-full bg-[#4b9d63] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#3f8654]"
+                        className="rounded-xl bg-[#4b9d63] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#3f8654]"
                       >
                         В каталог
                       </SubmitButton>
@@ -267,7 +267,7 @@ export default async function ApprovalsPage() {
                       <input type="hidden" name="status" value="hidden" />
                       <SubmitButton
                         pendingLabel="Отклоняем…"
-                        className="rounded-full bg-sand px-5 py-2.5 text-sm text-text-muted hover:bg-status-error hover:text-white"
+                        className="rounded-xl bg-sand px-5 py-2.5 text-sm text-text-muted hover:bg-status-error hover:text-white"
                       >
                         Отклонить
                       </SubmitButton>
@@ -276,7 +276,7 @@ export default async function ApprovalsPage() {
                     {product.companies?.slug && (
                       <Link
                         href={`/company/${product.companies.slug}`}
-                        className="press ml-auto rounded-full bg-sand px-5 py-2.5 text-sm text-text transition-colors hover:bg-gold hover:text-white"
+                        className="press ml-auto rounded-xl bg-sand px-5 py-2.5 text-sm text-text transition-colors hover:bg-accent hover:text-white"
                       >
                         Мастерская
                       </Link>

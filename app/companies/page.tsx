@@ -69,8 +69,8 @@ function Chip({
       href={href}
       className={`press rounded-[var(--radius)] border px-4 py-2 text-sm transition-colors duration-200 ${
         active
-          ? 'border-gold bg-gold font-semibold text-white'
-          : 'border-line bg-paper text-text-muted hover:border-gold hover:text-gold'
+          ? 'border-accent bg-accent font-semibold text-white'
+          : 'border-line bg-paper text-text-muted hover:border-accent hover:text-accent'
       }`}
     >
       {children}
@@ -89,9 +89,9 @@ export default async function CompaniesPage({
 
   return (
     <>
-      <div className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-4 py-10">
-          <h1 className="display gold-rule text-3xl text-text">{dict.companies.title}</h1>
+      <div className="front wall">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
+          <h1 className="display text-3xl text-text sm:text-5xl">{dict.companies.title}</h1>
           <p className="mt-6 max-w-xl leading-relaxed text-text-muted">
             {dict.companies.lead}
           </p>
@@ -101,7 +101,7 @@ export default async function CompaniesPage({
       <div className="mx-auto max-w-6xl px-4 py-10">
         <div className="space-y-5">
           <div>
-            <div className="mb-2.5 text-xs font-semibold uppercase tracking-widest text-text-muted">
+            <div className="mb-2.5 text-sm font-semibold text-text-muted">
               {dict.companies.filterWork}
             </div>
             <div className="flex flex-wrap gap-2">
@@ -118,10 +118,10 @@ export default async function CompaniesPage({
           </div>
 
           <details>
-            <summary className="cursor-pointer text-xs font-semibold uppercase tracking-widest text-text-muted hover:text-text">
+            <summary className="cursor-pointer text-sm font-semibold text-text-muted hover:text-text">
               {dict.catalog.district}{' '}
               {params.district && (
-                <span className="text-gold-deep">· {districtIn(dict, params.district)}</span>
+                <span className="text-accent-deep">· {districtIn(dict, params.district)}</span>
               )}
             </summary>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -151,7 +151,7 @@ export default async function CompaniesPage({
               <p className="mt-5 text-text-muted">{dict.companies.empty}</p>
               <Link
                 href="/dashboard"
-                className="mt-5 inline-block bg-gold px-6 py-3 font-semibold text-white transition-colors hover:bg-gold-deep"
+                className="rounded-xl mt-5 inline-block bg-accent px-6 py-3 font-semibold text-white transition-colors hover:bg-accent-deep"
               >
                 {dict.companies.emptyAction}
               </Link>

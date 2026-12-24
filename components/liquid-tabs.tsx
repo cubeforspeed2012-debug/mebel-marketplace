@@ -15,8 +15,8 @@ export type TabItem = {
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 /**
- * Стеклянная навигация: активная «таблетка» не перепрыгивает, а перетекает —
- * передний край уходит вперёд, задний отстаёт, капсула на лету растягивается.
+ * Навигация: кромка у активного раздела не перепрыгивает, а перетекает —
+ * передний край уходит вперёд, задний отстаёт, кромка на лету растягивается.
  *
  * Важно: капсула едет сразу по нажатию, не дожидаясь загрузки страницы.
  * Иначе меню «залипает» на секунду и кажется, что оно тормозит.
@@ -64,8 +64,9 @@ export function LiquidTabs({
     pill.style.opacity = '1'
     pill.style.left = `${box.left - listBox.left}px`
     pill.style.width = `${box.width}px`
-    pill.style.top = `${box.top - listBox.top}px`
-    pill.style.height = `${box.height}px`
+    // Внизу экрана — полоска по верхнему краю, в шапке — подложка на всю кнопку
+    pill.style.top = variant === 'bar' ? '0px' : `${box.top - listBox.top}px`
+    pill.style.height = variant === 'bar' ? '4px' : `${box.height}px`
 
     const from = previous.current
     previous.current = box
@@ -96,7 +97,7 @@ export function LiquidTabs({
         fill: 'none',
       },
     )
-  }, [shown, items.length])
+  }, [shown, items.length, variant])
 
   const bar = variant === 'bar'
 
@@ -109,8 +110,8 @@ export function LiquidTabs({
       <span
         ref={pillRef}
         aria-hidden
-        className={`pointer-events-none absolute left-0 top-0 rounded-full opacity-0 ${
-          bar ? 'bg-gold shadow-[0_6px_18px_rgba(156,90,34,0.35)]' : 'bg-gold-soft'
+        className={`pointer-events-none absolute left-0 top-0 opacity-0 ${
+          bar ? 'bg-accent' : 'rounded-xl bg-accent-soft'
         }`}
         style={{ transformOrigin: 'center', willChange: 'transform' }}
       />
@@ -140,11 +141,11 @@ export function LiquidTabs({
             aria-current={active ? 'page' : undefined}
             className={
               bar
-                ? `press relative z-10 flex min-w-0 flex-1 flex-col items-center gap-1 rounded-full py-2 font-medium transition-colors duration-200 ${
-                    tight ? 'px-0.5 text-[0.5625rem]' : 'px-1 text-[0.625rem]'
-                  } ${active ? 'text-white' : 'text-text-muted'}`
-                : `relative z-10 rounded-full px-4 py-2 text-sm transition-colors duration-200 ${
-                    active ? 'font-semibold text-gold' : 'text-text-muted hover:text-text'
+                ? `press relative z-10 flex min-w-0 flex-1 flex-col items-center gap-1 pb-2 pt-2.5 font-semibold transition-colors duration-200 ${
+                    tight ? 'px-0.5 text-[0.625rem]' : 'px-1 text-[0.6875rem]'
+                  } ${active ? 'text-accent' : 'text-text-muted'}`
+                : `relative z-10 rounded-xl px-4 py-2 text-sm transition-colors duration-200 ${
+                    active ? 'font-semibold text-accent' : 'text-text-muted hover:text-text'
                   }`
             }
           >
@@ -153,9 +154,7 @@ export function LiquidTabs({
                 {item.icon(active)}
                 {item.badge ? (
                   <span
-                    className={`absolute -right-2 -top-1 min-w-[1.05rem] rounded-full px-1 text-center text-[0.5625rem] font-semibold leading-[1.05rem] ${
-                      active ? 'bg-white text-gold' : 'bg-gold text-white'
-                    }`}
+                    className="absolute -right-2 -top-1 min-w-[1.05rem] rounded-full px-1 text-center text-[0.5625rem] font-semibold leading-[1.05rem] bg-accent text-white"
                   >
                     {item.badge > 99 ? '99+' : item.badge}
                   </span>

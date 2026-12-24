@@ -35,7 +35,7 @@ export default async function EditProductPage({
 
   return (
     <div>
-      <h2 className="display gold-rule mb-7 text-xl">Изменить мебель</h2>
+      <h2 className="display mb-7 text-xl">Изменить мебель</h2>
       <ProductForm
         product={product}
         images={product.product_images}

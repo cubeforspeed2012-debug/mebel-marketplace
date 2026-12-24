@@ -10,9 +10,9 @@ const CELLS = 6
 /** Замок в круге — как на макете: мягкая утопленная площадка, золотая скоба */
 function LockBadge() {
   return (
-    <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-cream shadow-[inset_2px_2px_6px_rgba(0,0,0,0.45)]">
+    <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-cream">
       <svg viewBox="0 0 24 24" className="size-7" fill="none" strokeWidth={1.8}
-           stroke="var(--gold)" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+           stroke="var(--accent)" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
         <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" />
       </svg>
@@ -50,7 +50,7 @@ function RequestStep({
         defaultValue={state.email ?? ''}
         placeholder=""
         aria-label="Почта"
-        className="mt-8 w-full rounded-2xl border border-line bg-cream px-5 py-4 text-center text-text outline-none transition-shadow duration-200 placeholder:text-text-muted focus:shadow-[0_0_0_2px_var(--gold)]"
+        className="mt-8 w-full rounded-2xl border border-line bg-cream px-5 py-4 text-center text-text outline-none transition-shadow duration-200 placeholder:text-text-muted focus:shadow-[0_0_0_2px_var(--accent)]"
       />
 
       {state.error && (
@@ -60,7 +60,7 @@ function RequestStep({
       <button
         type="submit"
         disabled={pending}
-        className="press mt-6 w-full rounded-2xl bg-gold py-4 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_22px_rgba(138,112,83,0.45)] hover:bg-gold-deep transition-opacity duration-200 disabled:opacity-60"
+        className="press mt-6 w-full rounded-2xl bg-accent py-4 text-sm font-semibold text-white hover:bg-accent-deep transition-opacity duration-200 disabled:opacity-60"
       >
         {pending ? 'Отправляем…' : 'Прислать код'}
       </button>
@@ -148,9 +148,9 @@ function VerifyStep({
             onKeyDown={(e) => onKeyDown(index, e)}
             className={`size-12 rounded-2xl text-center text-xl font-semibold outline-none transition-shadow duration-200 sm:size-14 ${
               digit
-                ? 'border border-gold bg-gold-soft text-text shadow-[inset_2px_2px_6px_rgba(0,0,0,0.5)]'
-                : 'border border-line bg-paper text-text shadow-[0_3px_10px_rgba(0,0,0,0.4)]'
-            } focus:shadow-[0_0_0_2px_var(--gold)]`}
+                ? 'border border-accent bg-accent-soft text-text'
+                : 'border border-line bg-paper text-text'
+            } focus:shadow-[0_0_0_2px_var(--accent)]`}
           />
         ))}
       </div>
@@ -162,7 +162,7 @@ function VerifyStep({
       <button
         type="submit"
         disabled={pending || code.length < 4}
-        className="press mt-8 w-full rounded-2xl bg-gold py-4 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_22px_rgba(138,112,83,0.45)] hover:bg-gold-deep transition-opacity duration-200 disabled:opacity-45"
+        className="press mt-8 w-full rounded-2xl bg-accent py-4 text-sm font-semibold text-white hover:bg-accent-deep transition-opacity duration-200 disabled:opacity-45"
       >
         {pending ? 'Проверяем…' : 'Подтвердить код'}
       </button>
@@ -170,13 +170,13 @@ function VerifyStep({
       <div className="mt-6 flex items-center justify-center gap-3 text-sm">
         {seconds > 0 ? (
           <>
-            <span className="size-4 animate-spin rounded-full border border-gold border-t-transparent" />
+            <span className="size-4 animate-spin rounded-full border border-accent border-t-transparent" />
             <span className="text-text-muted">
               Отправить снова через <span className="text-text">{seconds}с</span>
             </span>
           </>
         ) : (
-          <Link href="/auth/code" className="text-gold hover:underline">
+          <Link href="/auth/code" className="text-accent hover:underline">
             Отправить код заново
           </Link>
         )}
@@ -193,7 +193,7 @@ export function CodeForm({ role }: { role: 'seller' | 'buyer' }) {
   const email = verifyState.email ?? sendState.email ?? ''
 
   return (
-    <div className="rounded-[28px] border border-line bg-paper p-7 shadow-[0_18px_50px_rgba(0,0,0,0.45)] sm:p-9">
+    <div className="rounded-3xl border border-line bg-paper p-7 shadow-[0_24px_60px_rgba(8,12,50,0.35)] sm:p-9">
       {sent ? (
         <VerifyStep
           email={email}

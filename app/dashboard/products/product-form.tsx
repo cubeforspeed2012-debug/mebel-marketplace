@@ -23,7 +23,7 @@ function Rules({ editing }: { editing: boolean }) {
         Спорное уходит администратору, это до одного дня.
       </p>
 
-      <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-text-muted">
+      <div className="mt-4 text-sm font-semibold text-text-muted">
         Пройдёт сразу
       </div>
       <ul className="mt-2 space-y-1.5 text-sm text-text">
@@ -34,7 +34,7 @@ function Rules({ editing }: { editing: boolean }) {
         <li>· Заполненные характеристики: материал, стиль, цвет, размеры — по ним клиенты ищут</li>
       </ul>
 
-      <div className="mt-4 text-xs font-semibold uppercase tracking-widest text-status-error">
+      <div className="mt-4 text-sm font-semibold text-status-error">
         Не пройдёт
       </div>
       <ul className="mt-2 space-y-1.5 text-sm text-text">
@@ -91,7 +91,7 @@ export function ProductForm({
       )}
 
       <label className="block">
-        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+        <span className="mb-1.5 block text-sm font-semibold text-text-muted">
           Название
         </span>
         <input
@@ -99,19 +99,19 @@ export function ProductForm({
           required
           defaultValue={product?.title ?? ''}
           placeholder="Например: Кухня из массива дуба"
-          className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none transition-colors focus:border-gold"
+          className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none transition-colors focus:border-accent"
         />
       </label>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <span className="mb-1.5 block text-sm font-semibold text-text-muted">
             Категория
           </span>
           <select
             name="category_id"
             defaultValue={product?.category_id ?? ''}
-            className="w-full rounded-3xl bg-paper px-4 py-2.5 outline-none transition-colors focus:border-gold"
+            className="w-full rounded-3xl bg-paper px-4 py-2.5 outline-none transition-colors focus:border-accent"
           >
             <option value="">Не выбрана</option>
             {categories.map((category) => (
@@ -123,7 +123,7 @@ export function ProductForm({
         </label>
 
         <fieldset>
-          <legend className="mb-1.5 text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <legend className="mb-1.5 text-sm font-semibold text-text-muted">
             Тип
           </legend>
           <div className="flex gap-2">
@@ -136,7 +136,7 @@ export function ProductForm({
                   defaultChecked={(product?.type ?? 'ready_made') === value}
                   className="peer sr-only"
                 />
-                <span className="block border border-line px-4 py-2.5 text-center text-sm transition-colors peer-checked:border-gold peer-checked:bg-gold peer-checked:font-semibold peer-checked:text-white">
+                <span className="rounded-xl block border border-line px-4 py-2.5 text-center text-sm transition-colors peer-checked:border-accent peer-checked:bg-accent peer-checked:font-semibold peer-checked:text-white">
                   {label}
                 </span>
               </label>
@@ -145,7 +145,7 @@ export function ProductForm({
         </fieldset>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <span className="mb-1.5 block text-sm font-semibold text-text-muted">
             Цена, сум
           </span>
           <input
@@ -153,27 +153,27 @@ export function ProductForm({
             inputMode="numeric"
             defaultValue={product?.price ?? ''}
             placeholder="12000000"
-            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none transition-colors focus:border-gold"
+            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none transition-colors focus:border-accent"
           />
           <label className="mt-2 flex items-center gap-2 text-sm">
             <input
               type="checkbox"
               name="price_from"
               defaultChecked={product?.price_from ?? true}
-              className="size-4 accent-[var(--gold)]"
+              className="size-4 accent-[var(--accent)]"
             />
             Показывать как «от» — для мебели на заказ
           </label>
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <span className="mb-1.5 block text-sm font-semibold text-text-muted">
             Показ в каталоге
           </span>
           <select
             name="status"
             defaultValue={product?.status === 'pending' ? 'active' : (product?.status ?? 'active')}
-            className="w-full rounded-3xl bg-paper px-4 py-2.5 outline-none transition-colors focus:border-gold"
+            className="w-full rounded-3xl bg-paper px-4 py-2.5 outline-none transition-colors focus:border-accent"
           >
             <option value="active">Показывать</option>
             <option value="hidden">Спрятать</option>
@@ -195,7 +195,7 @@ export function ProductForm({
       <AttributesFields value={product?.attributes} />
 
       <label className="block">
-        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+        <span className="mb-1.5 block text-sm font-semibold text-text-muted">
           Описание
         </span>
         <textarea
@@ -203,12 +203,12 @@ export function ProductForm({
           rows={5}
           defaultValue={product?.description ?? ''}
           placeholder="Материалы, размеры, сроки изготовления, что входит в цену"
-          className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none transition-colors focus:border-gold"
+          className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none transition-colors focus:border-accent"
         />
       </label>
 
       {state.error && (
-        <p className="border border-[#b91c1c]/40 bg-[#b91c1c]/15 px-3 py-2 text-sm text-status-error">
+        <p className="rounded-xl border border-[#b91c1c]/40 bg-[#b91c1c]/15 px-3 py-2 text-sm text-status-error">
           {state.error}
         </p>
       )}
@@ -217,13 +217,13 @@ export function ProductForm({
         <button
           type="submit"
           disabled={pending}
-          className="bg-gold px-7 py-3 font-semibold text-white transition-colors hover:bg-gold-deep disabled:opacity-60"
+          className="rounded-xl bg-accent px-7 py-3 font-semibold text-white transition-colors hover:bg-accent-deep disabled:opacity-60"
         >
           {pending ? 'Сохраняем…' : 'Сохранить'}
         </button>
         <Link
           href="/dashboard/products"
-          className="border border-line px-7 py-3 font-semibold text-text-muted transition-colors hover:border-gold hover:text-text"
+          className="rounded-xl border border-line px-7 py-3 font-semibold text-text-muted transition-colors hover:border-accent hover:text-text"
         >
           Отмена
         </Link>

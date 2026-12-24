@@ -22,8 +22,8 @@ export default function Error({
 
   return (
     <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-20 text-center">
-      <div className="flex size-16 items-center justify-center rounded-full bg-gold-soft">
-        <svg viewBox="0 0 24 24" className="size-8 text-gold" fill="none" strokeWidth={1.8}
+      <div className="flex size-16 items-center justify-center rounded-full bg-accent-soft">
+        <svg viewBox="0 0 24 24" className="size-8 text-accent" fill="none" strokeWidth={1.8}
              stroke="currentColor" strokeLinecap="round" aria-hidden>
           <path d="M12 8v5M12 16.5v.01" />
           <circle cx="12" cy="12" r="9" />
@@ -41,13 +41,13 @@ export default function Error({
         <button
           type="button"
           onClick={reset}
-          className="press rounded-full bg-gold px-7 py-3 font-semibold text-white transition-colors hover:bg-gold-deep"
+          className="press rounded-xl bg-accent px-7 py-3 font-semibold text-white transition-colors hover:bg-accent-deep"
         >
           Попробовать снова
         </button>
         <Link
           href="/"
-          className="press rounded-full border border-line px-7 py-3 font-semibold text-text transition-colors hover:border-gold"
+          className="press rounded-xl border border-line px-7 py-3 font-semibold text-text transition-colors hover:border-accent"
         >
           На главную
         </Link>

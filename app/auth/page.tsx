@@ -40,7 +40,7 @@ export default async function AuthPage({
     >
       <div className="animate-page w-full max-w-md">
         <div className="mb-7 text-center">
-          <div className="text-[0.6875rem] font-semibold uppercase tracking-[0.35em] text-text-muted">
+          <div className="text-sm font-semibold text-text-muted">
             {dict.auth.brand}
           </div>
           <h1 className="mt-4 display text-2xl text-text">{heading}</h1>
@@ -48,7 +48,7 @@ export default async function AuthPage({
         </div>
 
         {error === 'link' && (
-          <p className="mb-5 rounded-2xl border border-gold bg-gold-soft px-4 py-3 text-center text-sm text-text">
+          <p className="mb-5 rounded-2xl border border-accent bg-accent-soft px-4 py-3 text-center text-sm text-text">
             {dict.auth.linkExpired}
           </p>
         )}
@@ -59,14 +59,14 @@ export default async function AuthPage({
           {role === 'buyer' ? (
             <>
               {dict.auth.orSeller}{' '}
-              <a href="/auth" className="text-gold hover:underline">
+              <a href="/auth" className="text-accent hover:underline">
                 {dict.auth.orSellerLink}
               </a>
             </>
           ) : (
             <>
               {dict.auth.orBuyer}{' '}
-              <a href="/auth?role=buyer" className="text-gold hover:underline">
+              <a href="/auth?role=buyer" className="text-accent hover:underline">
                 {dict.auth.orBuyerLink}
               </a>
             </>

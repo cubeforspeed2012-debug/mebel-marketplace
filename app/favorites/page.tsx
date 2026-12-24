@@ -44,7 +44,7 @@ export default async function FavoritesPage() {
           </p>
           <Link
             href="/catalog"
-            className="press mt-5 inline-block rounded-full bg-gold px-6 py-3 font-semibold text-white transition-colors hover:bg-gold-deep"
+            className="press mt-5 inline-block rounded-xl bg-accent px-6 py-3 font-semibold text-white transition-colors hover:bg-accent-deep"
           >
             Смотреть каталог
           </Link>

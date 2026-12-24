@@ -23,7 +23,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           {company?.status === 'active' && (
             <Link
               href={`/company/${company.slug ?? company.id}`}
-              className="mt-1 inline-block text-sm text-gold hover:underline"
+              className="mt-1 inline-block text-sm text-accent hover:underline"
             >
               Посмотреть мою страницу →
             </Link>

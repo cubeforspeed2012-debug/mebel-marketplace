@@ -175,8 +175,8 @@ const SETS: Record<'guest' | 'buyer' | 'seller' | 'admin', Tab[]> = {
 }
 
 /**
- * Нижнее меню — одно и то же на телефоне и на компьютере: стеклянная плашка,
- * перетекающая капсула и приподнятая кнопка главного действия посередине.
+ * Нижнее меню — одно и то же на телефоне и на компьютере: столешница у края экрана,
+ * кромка, которая переезжает к открытому разделу, и приподнятая кнопка главного действия посередине.
  * Оно есть на каждой странице, поэтому выход из любого раздела всегда рядом.
  */
 export function TabBar({
@@ -213,9 +213,9 @@ export function TabBar({
   return (
     <nav
       aria-label={dict.nav.home}
-      className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+      className="dock fixed inset-x-0 bottom-0 z-50 flex justify-center pb-[env(safe-area-inset-bottom)]"
     >
-      <div className="glass relative w-full max-w-md rounded-[26px] px-2 py-1.5">
+      <div className="relative w-full max-w-lg px-1">
         <LiquidTabs
           items={tabs.map((tab) => ({
             ...tab,
@@ -231,7 +231,7 @@ export function TabBar({
         <Link
           href="/dashboard/products/new"
           aria-label={dict.nav.add}
-          className="press absolute -top-7 left-1/2 flex size-14 -translate-x-1/2 items-center justify-center rounded-[20px] bg-gold text-white shadow-[0_10px_24px_rgba(138,112,83,0.45)] transition-colors duration-200 hover:bg-gold-deep"
+          className="press absolute -top-7 left-1/2 flex size-14 -translate-x-1/2 items-center justify-center rounded-2xl bg-accent text-white transition-colors duration-200 hover:bg-accent-deep"
         >
           <svg viewBox="0 0 24 24" className="size-7" fill="none" strokeWidth={2.2}
                stroke="currentColor" strokeLinecap="round" aria-hidden>

@@ -35,9 +35,9 @@ export function ProductCard({
   return (
     <Link
       href={`/product/${product.id}`}
-      className="lift group flex flex-col overflow-hidden rounded-[var(--radius)] border border-line bg-paper hover:border-gold"
+      className="lift edged group flex flex-col overflow-hidden rounded-[var(--radius)] border border-line bg-paper"
     >
-      <div className="relative aspect-4/3 overflow-hidden bg-cream">
+      <div className="relative aspect-square overflow-hidden bg-sand sm:aspect-4/3">
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -59,22 +59,25 @@ export function ProductCard({
         </span>
 
         {isBoosted && (
-          <span className="absolute left-3 top-3 rounded-[var(--radius)] bg-gold px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-widest text-white">
+          <span className="absolute left-0 top-3 rounded-r-[4px] bg-oak px-2.5 py-1 text-xs font-bold text-oak-ink">
             TOP
           </span>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col border-t border-line p-4">
-        {product.type && <div className="eyebrow">{dict.productTypes[product.type]}</div>}
+      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+        {/* Цена первой: по ней сравнивают, пробегая каталог глазами */}
+        <div className="display text-[1.0625rem] leading-tight text-text sm:text-xl">
+          {priceIn(dict, product.price, product.price_from)}
+        </div>
 
-        <h3 className="mt-1.5 line-clamp-2 font-semibold leading-snug text-text">
+        <h3 className="mt-1.5 line-clamp-2 font-medium leading-snug text-text">
           {product.title}
         </h3>
 
-        <div className="display mt-2 text-lg text-gold">
-          {priceIn(dict, product.price, product.price_from)}
-        </div>
+        {product.type && (
+          <div className="mt-1 text-xs text-text-muted">{dict.productTypes[product.type]}</div>
+        )}
 
         {specs.length > 0 && (
           <div className="mt-1.5 truncate text-xs text-text-muted">{specs.join(' · ')}</div>

@@ -88,7 +88,7 @@ export function PhotoPicker({
 
   return (
     <div>
-      <span className="mb-2 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+      <span className="mb-2 block text-sm font-semibold text-text-muted">
         Фото работы
       </span>
 
@@ -102,7 +102,7 @@ export function PhotoPicker({
               </div>
 
               {index === 0 && (
-                <span className="absolute left-0 top-0 rounded-br-xl bg-gold px-2 py-0.5 text-xs font-semibold text-white">
+                <span className="absolute left-0 top-0 rounded-br-xl bg-accent px-2 py-0.5 text-xs font-semibold text-white">
                   Обложка
                 </span>
               )}
@@ -142,14 +142,14 @@ export function PhotoPicker({
             batch.previews.map((preview, index) => (
               <div
                 key={preview}
-                className="relative overflow-hidden rounded-2xl border border-gold bg-cream"
+                className="relative overflow-hidden rounded-2xl border border-accent bg-cream"
               >
                 <div className="aspect-square overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={preview} alt="" className="h-full w-full object-cover" />
                 </div>
 
-                <span className="absolute left-0 top-0 rounded-br-xl bg-gold px-2 py-0.5 text-xs font-semibold text-white">
+                <span className="absolute left-0 top-0 rounded-br-xl bg-accent px-2 py-0.5 text-xs font-semibold text-white">
                   Новое
                 </span>
 
@@ -178,10 +178,10 @@ export function PhotoPicker({
         return (
           <label
             key={slotId}
-            className={`press mr-2 inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors ${
+            className={`press mr-2 inline-flex cursor-pointer items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors ${
               filled
                 ? 'hidden'
-                : 'bg-gold text-white hover:bg-gold-deep'
+                : 'bg-accent text-white hover:bg-accent-deep'
             }`}
           >
             <IconPhotos className="size-5" />

@@ -25,7 +25,7 @@ export function TelegramCard({ connected }: { connected: boolean }) {
       <div className="rounded-3xl bg-paper p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-2xl bg-[#e8f4fc] text-[#2aabee]">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[#e8f4fc] text-[#2aabee]">
               <TelegramMark />
             </span>
             <div>
@@ -37,7 +37,7 @@ export function TelegramCard({ connected }: { connected: boolean }) {
             type="button"
             disabled={pending}
             onClick={() => startTransition(async () => { await disconnectTelegram() })}
-            className="press rounded-full border border-line px-5 py-2 text-sm text-text-muted transition-colors hover:border-status-error hover:text-status-error disabled:opacity-60"
+            className="press rounded-xl border border-line px-5 py-2 text-sm text-text-muted transition-colors hover:border-status-error hover:text-status-error disabled:opacity-60"
           >
             Отключить
           </button>
@@ -53,7 +53,7 @@ export function TelegramCard({ connected }: { connected: boolean }) {
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="press mt-4 block rounded-full bg-[#2aabee] px-6 py-3 text-center font-semibold text-white transition-opacity hover:opacity-90"
+            className="press mt-4 block rounded-xl bg-[#2aabee] px-6 py-3 text-center font-semibold text-white transition-opacity hover:opacity-90"
           >
             Открыть в Telegram
           </a>
@@ -68,7 +68,7 @@ export function TelegramCard({ connected }: { connected: boolean }) {
                 else setError(result.error ?? 'Не получилось')
               })
             }
-            className="press mt-4 w-full rounded-full border border-line px-6 py-3 text-sm font-semibold text-text transition-colors hover:border-[#2aabee] hover:text-[#2aabee] disabled:opacity-60"
+            className="press mt-4 w-full rounded-xl border border-line px-6 py-3 text-sm font-semibold text-text transition-colors hover:border-[#2aabee] hover:text-[#2aabee] disabled:opacity-60"
           >
             Открыть мини-приложение в Telegram
           </button>
@@ -82,7 +82,7 @@ export function TelegramCard({ connected }: { connected: boolean }) {
   return (
     <div className="rounded-3xl bg-paper p-5">
       <div className="flex items-center gap-3">
-        <span className="flex size-10 items-center justify-center rounded-2xl bg-[#e8f4fc] text-[#2aabee]">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-[#e8f4fc] text-[#2aabee]">
           <TelegramMark />
         </span>
         <div>
@@ -99,7 +99,7 @@ export function TelegramCard({ connected }: { connected: boolean }) {
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="press mt-4 block rounded-full bg-[#2aabee] px-6 py-3 text-center font-semibold text-white transition-opacity hover:opacity-90"
+            className="press mt-4 block rounded-xl bg-[#2aabee] px-6 py-3 text-center font-semibold text-white transition-opacity hover:opacity-90"
           >
             Открыть бота и нажать «Start»
           </a>
@@ -119,7 +119,7 @@ export function TelegramCard({ connected }: { connected: boolean }) {
               else setError(result.error ?? 'Не получилось')
             })
           }
-          className="press mt-4 w-full rounded-full bg-gold px-6 py-3 font-semibold text-white transition-colors hover:bg-gold-deep disabled:opacity-60"
+          className="press mt-4 w-full rounded-xl bg-accent px-6 py-3 font-semibold text-white transition-colors hover:bg-accent-deep disabled:opacity-60"
         >
           {pending ? 'Готовим ссылку…' : 'Подключить Telegram'}
         </button>

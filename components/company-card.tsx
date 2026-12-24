@@ -12,7 +12,7 @@ export function CompanyCard({ company }: { company: Company }) {
   return (
     <Link
       href={`/company/${company.slug ?? company.id}`}
-      className="lift flex gap-4 rounded-[var(--radius)] border border-line bg-paper p-5 hover:border-gold"
+      className="lift edged flex gap-4 overflow-hidden rounded-[var(--radius)] border border-line bg-paper p-5"
     >
       <div className="size-16 shrink-0 overflow-hidden rounded-[var(--radius)] bg-cream">
         {company.logo_url ? (
@@ -24,7 +24,7 @@ export function CompanyCard({ company }: { company: Company }) {
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="display flex h-full items-center justify-center text-xl text-gold">
+          <div className="front display flex h-full items-center justify-center text-2xl text-white">
             {company.name.charAt(0)}
           </div>
         )}

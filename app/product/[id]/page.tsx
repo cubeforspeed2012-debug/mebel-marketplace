@@ -149,8 +149,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   await bumpViews('product', product.id)
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+    <div className="mx-auto max-w-6xl px-4 py-5 sm:py-10">
+      <div className="grid gap-7 lg:gap-10 lg:grid-cols-[1.2fr_1fr]">
         {/* Фото работы */}
         <div className="space-y-3">
           <div className="aspect-4/3 overflow-hidden rounded-[var(--radius)] border border-line bg-paper">
@@ -183,11 +183,11 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
         {/* Спецификация: что это, сколько стоит, кому звонить */}
         <div>
-          <div className="flex flex-wrap items-center gap-x-3 text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <div className="flex flex-wrap items-center gap-x-1.5 text-sm font-semibold text-text-muted">
             {product.categories && (
               <Link
                 href={`/catalog?category=${product.categories.slug}`}
-                className="hover:text-gold-deep"
+                className="hover:text-accent-deep"
               >
                 {product.categories.name}
               </Link>
@@ -196,7 +196,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           </div>
 
           <div className="mt-3 flex items-start justify-between gap-4">
-            <h1 className="display text-2xl leading-tight sm:text-3xl">{product.title}</h1>
+            <h1 className="display text-2xl leading-[1.1] sm:text-4xl">{product.title}</h1>
             <FavoriteButton
               productId={product.id}
               active={favorites.has(product.id)}
@@ -225,7 +225,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           )}
 
           <div className="mt-5 border-y border-line py-5">
-            <div className="display text-3xl text-gold-deep">
+            <div className="display text-3xl text-text sm:text-4xl">
               {priceIn(dict, product.price, product.price_from)}
             </div>
             {product.type === 'custom_order' && (
@@ -246,7 +246,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                 <div key={row.name} className="contents">
                   <dt className="text-text-muted">{row.name}</dt>
                   <dd className="font-semibold text-text">
-                    {row.href ? <Link href={row.href} className="hover:text-gold-deep">{row.value}</Link> : row.value}
+                    {row.href ? <Link href={row.href} className="hover:text-accent-deep">{row.value}</Link> : row.value}
                   </dd>
                 </div>
               ))}
@@ -259,7 +259,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
           {company && (
             <div className="mt-8 rounded-[var(--radius)] border border-line bg-paper p-6">
-              <div className="text-xs font-semibold uppercase tracking-widest text-text-muted">
+              <div className="text-sm font-semibold text-text-muted">
                 {dict.product.master}
               </div>
 
@@ -268,7 +268,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                 href={`/company/${company.slug ?? company.id}`}
                 className="mt-3 flex items-center gap-4"
               >
-                <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-cream text-xl font-semibold text-gold">
+                <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-accent text-xl font-bold text-white">
                   {master?.logo_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={master.logo_url} alt="" className="h-full w-full object-cover" />
@@ -277,7 +277,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                   )}
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-lg font-semibold hover:text-gold-deep">
+                  <span className="block truncate text-lg font-semibold hover:text-accent-deep">
                     {company.name}
                   </span>
                   <span className="block text-sm text-text-muted">
@@ -290,7 +290,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                     )}
                   </span>
                   {worksCount > 0 && (
-                    <span className="mt-0.5 block text-xs text-gold">
+                    <span className="mt-0.5 block text-xs text-accent">
                       {worksCount} {dict.product.worksCount}
                     </span>
                   )}
@@ -329,7 +329,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
               <Link
                 href={`/company/${company.slug ?? company.id}`}
-                className="press mt-4 block rounded-full bg-sand px-5 py-3 text-center text-sm font-semibold text-text transition-colors hover:bg-gold hover:text-white"
+                className="press mt-4 block rounded-xl bg-sand px-5 py-3 text-center text-sm font-semibold text-text transition-colors hover:bg-accent hover:text-white"
               >
                 {dict.product.portfolio} →
               </Link>
@@ -338,7 +338,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
           <p className="mt-6 text-xs leading-relaxed text-text-muted">
             {dict.product.disclaimer}{' '}
-            <Link href="/terms" className="underline hover:text-gold-deep">
+            <Link href="/terms" className="underline hover:text-accent-deep">
               {dict.product.terms}
             </Link>
           </p>
@@ -349,10 +349,10 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       {others.length > 0 && company && (
         <section className="mt-14">
           <div className="mb-6 flex items-end justify-between gap-3">
-            <h2 className="display gold-rule text-2xl text-text">{dict.product.similar}</h2>
+            <h2 className="display text-2xl text-text">{dict.product.similar}</h2>
             <Link
               href={`/company/${company.slug ?? company.id}`}
-              className="text-sm font-semibold text-gold hover:underline"
+              className="text-sm font-semibold text-accent hover:underline"
             >
               {dict.product.portfolio} →
             </Link>
@@ -372,7 +372,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       */}
       {company && (
         <section id="otzyvy" className="mt-14 scroll-mt-20">
-          <h2 className="display gold-rule mb-6 text-2xl text-text">
+          <h2 className="display mb-6 text-2xl text-text">
             {dict.reviews.sectionTitle}{' '}
             {company.rating_count > 0 && (
               <span className="text-text-muted">({company.rating_count})</span>
@@ -432,7 +432,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
               </p>
               <Link
                 href={`/company/${company.slug ?? company.id}#otzyvy`}
-                className="press mt-4 block rounded-full bg-sand px-5 py-3 text-center text-sm font-semibold text-text transition-colors hover:bg-gold hover:text-white"
+                className="press mt-4 block rounded-xl bg-sand px-5 py-3 text-center text-sm font-semibold text-text transition-colors hover:bg-accent hover:text-white"
               >
                 {reviews.length === 0 ? 'Оставить отзыв' : 'Все отзывы и оценка'}
               </Link>
@@ -442,7 +442,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       )}
 
       <div className="mt-12">
-        <Link href="/catalog" className="font-semibold text-gold-deep hover:underline">
+        <Link href="/catalog" className="font-semibold text-accent-deep hover:underline">
           {dict.company.backToCatalog}
         </Link>
       </div>

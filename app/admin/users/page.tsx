@@ -97,9 +97,9 @@ export default async function AdminUsersPage({
                 <Link
                   key={item.label}
                   href={item.value ? `/admin/users?role=${item.value}` : '/admin/users'}
-                  className={`press rounded-full px-4 py-2 text-sm transition-colors ${
+                  className={`press rounded-xl px-4 py-2 text-sm transition-colors ${
                     active
-                      ? 'bg-gold font-semibold text-white'
+                      ? 'bg-accent font-semibold text-white'
                       : 'bg-sand text-text-muted hover:text-text'
                   }`}
                 >
@@ -138,7 +138,7 @@ export default async function AdminUsersPage({
                     >
                       <td className="px-4 py-4">
                         <div className="flex items-center gap-3">
-                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gold text-sm font-semibold text-white">
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white">
                             {(user.full_name ?? user.email ?? '?').charAt(0).toUpperCase()}
                           </span>
                           <div className="min-w-0">
@@ -160,11 +160,11 @@ export default async function AdminUsersPage({
 
                       <td className="px-4 py-4">
                         <span
-                          className={`rounded-full px-3 py-1 text-xs font-medium ${
+                          className={`rounded-xl px-3 py-1 text-xs font-medium ${
                             user.role === 'admin'
-                              ? 'bg-[#3f6fd8]/15 text-[#2f56ad]'
+                              ? 'bg-accent-soft text-accent'
                               : user.role === 'seller'
-                                ? 'bg-gold/20 text-gold'
+                                ? 'bg-accent/20 text-accent'
                                 : 'bg-sand text-text-muted'
                           }`}
                         >
@@ -176,7 +176,7 @@ export default async function AdminUsersPage({
                         {user.company_id ? (
                           <Link
                             href={`/admin/company/${user.company_id}`}
-                            className="text-text hover:text-gold"
+                            className="text-text hover:text-accent"
                           >
                             {user.company_name}
                             <span className="block text-xs text-text-muted">

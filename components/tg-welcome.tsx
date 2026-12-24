@@ -27,7 +27,7 @@ export function TgWelcome({
         </p>
         <TgOpenOutside
           path="/profile/company"
-          className="press mt-6 block rounded-full bg-gold px-6 py-3.5 font-semibold text-white"
+          className="press mt-6 block rounded-xl bg-accent px-6 py-3.5 font-semibold text-white"
         >
           Заполнить на сайте
         </TgOpenOutside>
@@ -42,7 +42,7 @@ export function TgWelcome({
     <div className="px-4 py-7">
       <div className="text-center">
         <div className="display text-2xl text-text">
-          Mebel<span className="text-gold">.</span>
+          Mebel<span className="text-accent">.</span>
         </div>
         <div className="eyebrow mt-2">Кабинет мастера</div>
         <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-text-muted">

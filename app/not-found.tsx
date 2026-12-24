@@ -21,13 +21,13 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/catalog"
-          className="press rounded-full bg-gold px-7 py-3 font-semibold text-white transition-colors hover:bg-gold-deep"
+          className="press rounded-xl bg-accent px-7 py-3 font-semibold text-white transition-colors hover:bg-accent-deep"
         >
           В каталог
         </Link>
         <Link
           href="/"
-          className="press rounded-full border border-line px-7 py-3 font-semibold text-text transition-colors hover:border-gold"
+          className="press rounded-xl border border-line px-7 py-3 font-semibold text-text transition-colors hover:border-accent"
         >
           На главную
         </Link>

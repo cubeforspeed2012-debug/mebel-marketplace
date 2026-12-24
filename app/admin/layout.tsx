@@ -35,25 +35,25 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href="/"
-                className="press rounded-full bg-sand px-4 py-2 text-sm text-text transition-colors hover:bg-gold-soft"
+                className="press rounded-xl bg-sand px-4 py-2 text-sm text-text transition-colors hover:bg-accent-soft"
               >
                 На сайт
               </Link>
               <Link
                 href="/dashboard"
-                className="press rounded-full bg-sand px-4 py-2 text-sm text-text transition-colors hover:bg-gold-soft"
+                className="press rounded-xl bg-sand px-4 py-2 text-sm text-text transition-colors hover:bg-accent-soft"
               >
                 Кабинет мастера
               </Link>
               <form action={signOut}>
                 <button
                   type="submit"
-                  className="press rounded-full bg-sand px-4 py-2 text-sm text-text-muted transition-colors hover:bg-gold-soft hover:text-text"
+                  className="press rounded-xl bg-sand px-4 py-2 text-sm text-text-muted transition-colors hover:bg-accent-soft hover:text-text"
                 >
                   Выйти
                 </button>
               </form>
-              <span className="flex size-10 items-center justify-center rounded-full bg-gold text-sm font-semibold text-white">
+              <span className="flex size-10 items-center justify-center rounded-full bg-accent text-sm font-semibold text-white">
                 {(profile?.full_name ?? 'A').charAt(0)}
               </span>
             </div>

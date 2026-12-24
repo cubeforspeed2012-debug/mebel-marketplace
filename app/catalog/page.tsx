@@ -198,8 +198,8 @@ function FilterChip({
       href={href}
       className={`press rounded-[var(--radius)] border px-4 py-2 text-sm transition-colors duration-200 ${
         active
-          ? 'border-gold bg-gold font-semibold text-white'
-          : 'border-line bg-paper text-text-muted hover:border-gold hover:text-gold'
+          ? 'border-accent bg-accent font-semibold text-white'
+          : 'border-line bg-paper text-text-muted hover:border-accent hover:text-accent'
       }`}
     >
       {children}
@@ -228,20 +228,26 @@ export default async function CatalogPage({
         name: (dict.categories as Record<string, string>)[c.slug] ?? c.name,
       }))
 
+  // Что-то из скрытых фильтров уже выбрано — показываем их открытыми
+  const moreOpen = Boolean(
+    params.district || params.price_min || params.price_max || CHOICE_KEYS.some((k) => params[k]),
+  )
+
   return (
     <>
-      <div className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-4 py-10">
-          <h1 className="display gold-rule text-3xl text-text">{dict.catalog.title}</h1>
+      <div className="front wall">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
+          <h1 className="display text-3xl text-text sm:text-5xl">{dict.catalog.title}</h1>
 
-          <form action="/catalog" className="mt-7 flex max-w-lg gap-2">
+          <form action="/catalog" className="mt-6 flex max-w-xl gap-2">
             <input
               type="search"
               name="q"
               defaultValue={params.q ?? ''}
               placeholder={dict.catalog.searchPlaceholder}
               aria-label={dict.catalog.searchPlaceholder}
-              className="min-w-0 flex-1 rounded-[var(--radius)] border border-line bg-paper px-4 py-2.5 outline-none transition-colors focus:border-gold"
+              className="min-w-0 flex-1 rounded-xl bg-paper px-4 py-3 text-text outline-none placeholder:text-text-muted focus:shadow-[0_0_0_3px_var(--oak)]"
+              data-theme="light"
             />
             {params.category && <input type="hidden" name="category" value={params.category} />}
             {params.type && <input type="hidden" name="type" value={params.type} />}
@@ -249,7 +255,7 @@ export default async function CatalogPage({
             {CHOICE_KEYS.map((k) => params[k] && <input key={k} type="hidden" name={k} value={params[k]} />)}
             <button
               type="submit"
-              className="press rounded-[var(--radius)] bg-gold px-6 py-2.5 font-semibold text-white transition-colors hover:bg-gold-deep"
+              className="press rounded-xl bg-oak px-6 py-3 font-semibold text-oak-ink transition-colors hover:bg-oak-deep"
             >
               {dict.common.search}
             </button>
@@ -257,11 +263,11 @@ export default async function CatalogPage({
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 py-10">
+      <div className="mx-auto max-w-6xl px-4 py-7 sm:py-10">
         {/* Фильтры */}
         <div className="space-y-5">
           <div>
-            <div className="mb-2.5 text-xs font-semibold uppercase tracking-widest text-text-muted">
+            <div className="mb-2.5 text-sm font-semibold text-text-muted">
               {dict.catalog.category}
             </div>
             <div className="flex flex-wrap gap-2">
@@ -281,7 +287,7 @@ export default async function CatalogPage({
           </div>
 
           <div>
-            <div className="mb-2.5 text-xs font-semibold uppercase tracking-widest text-text-muted">
+            <div className="mb-2.5 text-sm font-semibold text-text-muted">
               {dict.catalog.type}
             </div>
             <div className="flex flex-wrap gap-2">
@@ -297,87 +303,98 @@ export default async function CatalogPage({
             </div>
           </div>
 
-          <details>
-            <summary className="cursor-pointer text-xs font-semibold uppercase tracking-widest text-text-muted hover:text-text">
-              {dict.catalog.district}{' '}
-              {params.district && (
-                <span className="text-gold-deep">· {districtIn(dict, params.district)}</span>
-              )}
+          {/*
+            Остальные фильтры убраны под одну строку: раньше на телефоне
+            они занимали весь экран, и до самой мебели надо было листать.
+          */}
+          <details open={moreOpen} className="rounded-2xl border border-line bg-paper">
+            <summary className="cursor-pointer px-4 py-3.5 font-semibold text-text">
+              {lang === 'uz' ? 'Barcha filtrlar va narx' : 'Все фильтры и цена'}
             </summary>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {DISTRICTS.map((district) => (
-                <FilterChip
-                  key={district}
-                  href={filterHref(params, 'district', district)}
-                  active={params.district === district}
-                >
-                  {districtIn(dict, district)}
-                </FilterChip>
-              ))}
+            <div className="space-y-5 border-t border-line p-4">
+            <details>
+              <summary className="cursor-pointer text-sm font-semibold text-text-muted hover:text-text">
+                {dict.catalog.district}{' '}
+                {params.district && (
+                  <span className="text-accent-deep">· {districtIn(dict, params.district)}</span>
+                )}
+              </summary>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {DISTRICTS.map((district) => (
+                  <FilterChip
+                    key={district}
+                    href={filterHref(params, 'district', district)}
+                    active={params.district === district}
+                  >
+                    {districtIn(dict, district)}
+                  </FilterChip>
+                ))}
+              </div>
+            </details>
+
+            {/* Характеристики: комната, материал, стиль, цвет. Свёрнуты, чтобы
+                не пугать длиной, но открытый фильтр показывает выбранное. */}
+            {CHOICE_KEYS.map((key) => {
+              const group = CHOICE_GROUPS[key]
+              const picked = group.options.find((o) => o.key === params[key])
+              return (
+                <details key={key} open={Boolean(picked)}>
+                  <summary className="cursor-pointer text-sm font-semibold text-text-muted hover:text-text">
+                    {group[lang]}{' '}
+                    {picked && <span className="text-accent-deep">· {picked[lang]}</span>}
+                  </summary>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {group.options.map((option) => (
+                      <FilterChip
+                        key={option.key}
+                        href={filterHref(params, key, option.key)}
+                        active={params[key] === option.key}
+                      >
+                        {option[lang]}
+                      </FilterChip>
+                    ))}
+                  </div>
+                </details>
+              )
+            })}
+
+            {/* Цена и сортировка — одной строкой, отправляется кнопкой */}
+            <form action="/catalog" className="flex flex-wrap items-end gap-2">
+              {Object.entries(params)
+                .filter(([k, v]) => v && !['price_min', 'price_max', 'sort'].includes(k))
+                .map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-semibold text-text-muted">
+                  {lang === 'uz' ? 'Narx, so‘m' : 'Цена, сум'}
+                </span>
+                <span className="flex gap-2">
+                  <input name="price_min" inputMode="numeric" defaultValue={params.price_min ?? ''} placeholder={lang === 'uz' ? 'dan' : 'от'} className="w-28 rounded-[var(--radius)] border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-accent" />
+                  <input name="price_max" inputMode="numeric" defaultValue={params.price_max ?? ''} placeholder={lang === 'uz' ? 'gacha' : 'до'} className="w-32 rounded-[var(--radius)] border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-accent" />
+                </span>
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-sm font-semibold text-text-muted">
+                  {lang === 'uz' ? 'Saralash' : 'Сортировка'}
+                </span>
+                <select name="sort" defaultValue={params.sort ?? 'new'} className="rounded-[var(--radius)] border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-accent">
+                  {(Object.keys(SORTS) as SortKey[]).map((k) => (
+                    <option key={k} value={k}>{SORTS[k][lang]}</option>
+                  ))}
+                </select>
+              </label>
+              <button type="submit" className="press rounded-[var(--radius)] border border-line bg-paper px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-accent hover:text-accent">
+                {lang === 'uz' ? 'Qo‘llash' : 'Применить'}
+              </button>
+            </form>
             </div>
           </details>
-
-          {/* Характеристики: комната, материал, стиль, цвет. Свёрнуты, чтобы
-              не пугать длиной, но открытый фильтр показывает выбранное. */}
-          {CHOICE_KEYS.map((key) => {
-            const group = CHOICE_GROUPS[key]
-            const picked = group.options.find((o) => o.key === params[key])
-            return (
-              <details key={key} open={Boolean(picked)}>
-                <summary className="cursor-pointer text-xs font-semibold uppercase tracking-widest text-text-muted hover:text-text">
-                  {group[lang]}{' '}
-                  {picked && <span className="text-gold-deep">· {picked[lang]}</span>}
-                </summary>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {group.options.map((option) => (
-                    <FilterChip
-                      key={option.key}
-                      href={filterHref(params, key, option.key)}
-                      active={params[key] === option.key}
-                    >
-                      {option[lang]}
-                    </FilterChip>
-                  ))}
-                </div>
-              </details>
-            )
-          })}
-
-          {/* Цена и сортировка — одной строкой, отправляется кнопкой */}
-          <form action="/catalog" className="flex flex-wrap items-end gap-2">
-            {Object.entries(params)
-              .filter(([k, v]) => v && !['price_min', 'price_max', 'sort'].includes(k))
-              .map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
-            <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
-                {lang === 'uz' ? 'Narx, so‘m' : 'Цена, сум'}
-              </span>
-              <span className="flex gap-2">
-                <input name="price_min" inputMode="numeric" defaultValue={params.price_min ?? ''} placeholder={lang === 'uz' ? 'dan' : 'от'} className="w-28 rounded-[var(--radius)] border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-gold" />
-                <input name="price_max" inputMode="numeric" defaultValue={params.price_max ?? ''} placeholder={lang === 'uz' ? 'gacha' : 'до'} className="w-32 rounded-[var(--radius)] border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-gold" />
-              </span>
-            </label>
-            <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
-                {lang === 'uz' ? 'Saralash' : 'Сортировка'}
-              </span>
-              <select name="sort" defaultValue={params.sort ?? 'new'} className="rounded-[var(--radius)] border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-gold">
-                {(Object.keys(SORTS) as SortKey[]).map((k) => (
-                  <option key={k} value={k}>{SORTS[k][lang]}</option>
-                ))}
-              </select>
-            </label>
-            <button type="submit" className="press rounded-[var(--radius)] border border-line bg-paper px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-gold hover:text-gold">
-              {lang === 'uz' ? 'Qo‘llash' : 'Применить'}
-            </button>
-          </form>
         </div>
 
         {/* Результаты */}
-        <div className="mt-12">
+        <div className="mt-8">
           {products.length > 0 ? (
             <>
-              <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 {products.map((product) => (
                   <ProductCard
                 key={product.id}
@@ -393,7 +410,7 @@ export default async function CatalogPage({
               <p className="mt-5 text-text-muted">{dict.catalog.empty}</p>
               <Link
                 href="/catalog"
-                className="mt-3 inline-block font-semibold text-gold hover:underline"
+                className="mt-3 inline-block font-semibold text-accent hover:underline"
               >
                 {dict.catalog.reset}
               </Link>

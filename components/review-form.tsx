@@ -61,7 +61,7 @@ export function ReviewForm({
         maxLength={1000}
         defaultValue={initial?.text ?? ''}
         placeholder={dict.reviews.placeholder}
-        className="mt-4 w-full resize-none rounded-2xl bg-cream px-4 py-3 text-text outline-none transition-shadow placeholder:text-text-muted focus:shadow-[0_0_0_2px_var(--gold)]"
+        className="mt-4 w-full resize-none rounded-2xl bg-cream px-4 py-3 text-text outline-none transition-shadow placeholder:text-text-muted focus:shadow-[0_0_0_2px_var(--accent)]"
       />
 
       {state.error && <p className="mt-3 text-sm text-status-error">{state.error}</p>}
@@ -69,7 +69,7 @@ export function ReviewForm({
 
       <SubmitButton
         pendingLabel="…"
-        className="mt-4 rounded-full bg-gold px-6 py-2.5 font-semibold text-white hover:bg-gold-deep disabled:opacity-60"
+        className="mt-4 rounded-xl bg-accent px-6 py-2.5 font-semibold text-white hover:bg-accent-deep disabled:opacity-60"
       >
         {initial ? dict.reviews.update : dict.reviews.send}
       </SubmitButton>

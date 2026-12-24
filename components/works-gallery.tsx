@@ -108,7 +108,7 @@ export function WorksGallery({ works }: { works: Work[] }) {
             <button
               type="button"
               onClick={close}
-              className="press rounded-full bg-white/10 px-4 py-2 text-white transition-colors hover:bg-white/20"
+              className="press rounded-xl bg-white/10 px-4 py-2 text-white transition-colors hover:bg-white/20"
             >
               {dict.gallery.close}
             </button>
@@ -144,7 +144,7 @@ export function WorksGallery({ works }: { works: Work[] }) {
                     type="button"
                     onClick={() => move(-1)}
                     aria-label={dict.gallery.prev}
-                    className="press rounded-full bg-white/10 px-4 py-2 text-white transition-colors hover:bg-white/20"
+                    className="press rounded-xl bg-white/10 px-4 py-2 text-white transition-colors hover:bg-white/20"
                   >
                     ←
                   </button>
@@ -152,7 +152,7 @@ export function WorksGallery({ works }: { works: Work[] }) {
                     type="button"
                     onClick={() => move(1)}
                     aria-label={dict.gallery.next}
-                    className="press rounded-full bg-white/10 px-4 py-2 text-white transition-colors hover:bg-white/20"
+                    className="press rounded-xl bg-white/10 px-4 py-2 text-white transition-colors hover:bg-white/20"
                   >
                     →
                   </button>
@@ -162,7 +162,7 @@ export function WorksGallery({ works }: { works: Work[] }) {
               {current.productId > 0 && (
                 <Link
                   href={`/product/${current.productId}`}
-                  className="press rounded-full bg-gold px-5 py-2 font-semibold text-white transition-colors hover:bg-gold-deep"
+                  className="press rounded-xl bg-accent px-5 py-2 font-semibold text-white transition-colors hover:bg-accent-deep"
                 >
                   {dict.gallery.openWork}
                 </Link>

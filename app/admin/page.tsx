@@ -60,7 +60,7 @@ function Stat({
   return (
     <div
       className={`rounded-3xl p-5 transition-transform duration-200 hover:-translate-y-0.5 ${
-        highlight ? 'bg-gold text-white' : 'bg-paper text-text'
+        highlight ? 'bg-accent text-white' : 'bg-paper text-text'
       }`}
     >
       <div className={`text-sm ${highlight ? 'text-white/80' : 'text-text-muted'}`}>{label}</div>
@@ -87,8 +87,8 @@ function Funnel({
   tone: 'blue' | 'orange' | 'yellow' | 'green'
 }) {
   const tones = {
-    blue: 'bg-[#3f6fd8] text-white',
-    orange: 'bg-[#e07a3f] text-white',
+    blue: 'bg-accent text-white',
+    orange: 'bg-oak text-oak-ink',
     yellow: 'bg-[#e8c14a] text-[#3b2f10]',
     green: 'bg-[#4b9d63] text-white',
   }
@@ -227,7 +227,7 @@ export default async function AdminPage({
                 />
                 <span className="font-semibold text-text">Помощник для мастеров</span>
                 <span
-                  className={`rounded-full px-3 py-1 text-xs font-medium ${
+                  className={`rounded-xl px-3 py-1 text-xs font-medium ${
                     aiReady
                       ? 'bg-status-done/15 text-status-done'
                       : 'bg-status-error/15 text-status-error'
@@ -283,7 +283,7 @@ export default async function AdminPage({
                   <input type="hidden" name="id" value={promo.id} />
                   <SubmitButton
                     pendingLabel="Запускаем…"
-                    className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-white hover:bg-gold-deep"
+                    className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-deep"
                   >
                     Оплата получена — запустить
                   </SubmitButton>
@@ -302,9 +302,9 @@ export default async function AdminPage({
           <div className="flex flex-wrap gap-2">
             <Link
               href="/admin"
-              className={`press rounded-full px-4 py-2 text-sm transition-colors ${
+              className={`press rounded-xl px-4 py-2 text-sm transition-colors ${
                 !filter
-                  ? 'bg-gold font-semibold text-white'
+                  ? 'bg-accent font-semibold text-white'
                   : 'bg-sand text-text-muted hover:text-text'
               }`}
             >
@@ -314,9 +314,9 @@ export default async function AdminPage({
               <Link
                 key={value}
                 href={`/admin?status=${value}`}
-                className={`press rounded-full px-4 py-2 text-sm transition-colors ${
+                className={`press rounded-xl px-4 py-2 text-sm transition-colors ${
                   filter === value
-                    ? 'bg-gold font-semibold text-white'
+                    ? 'bg-accent font-semibold text-white'
                     : 'bg-sand text-text-muted hover:text-text'
                 }`}
               >
@@ -353,7 +353,7 @@ export default async function AdminPage({
                     <td className="px-4 py-4">
                       <Link
                         href={`/admin/company/${company.company_id}`}
-                        className="font-semibold text-text hover:text-gold"
+                        className="font-semibold text-text hover:text-accent"
                       >
                         {company.name}
                       </Link>
@@ -365,7 +365,7 @@ export default async function AdminPage({
                     </td>
                     <td className="px-4 py-4">
                       <span
-                        className={`rounded-full px-3 py-1 text-xs font-medium ${
+                        className={`rounded-xl px-3 py-1 text-xs font-medium ${
                           company.status === 'active'
                             ? 'bg-status-done/15 text-status-done'
                             : company.status === 'blocked'
@@ -382,7 +382,7 @@ export default async function AdminPage({
                     <td className="px-4 py-4 text-right text-text">
                       {company.orders_count}
                       {company.new_orders > 0 && (
-                        <span className="ml-1.5 rounded-full bg-[#3f6fd8] px-2 py-0.5 text-xs font-semibold text-white">
+                        <span className="ml-1.5 rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-white">
                           {company.new_orders}
                         </span>
                       )}
@@ -390,7 +390,7 @@ export default async function AdminPage({
                     <td className="px-4 py-4 text-right">
                       <Link
                         href={`/admin/company/${company.company_id}`}
-                        className="press rounded-full bg-sand px-4 py-2 text-xs text-text transition-colors hover:bg-gold hover:text-white"
+                        className="press rounded-xl bg-sand px-4 py-2 text-xs text-text transition-colors hover:bg-accent hover:text-white"
                       >
                         Открыть
                       </Link>

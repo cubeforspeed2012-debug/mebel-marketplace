@@ -49,7 +49,7 @@ export default function HelpPage() {
         </p>
         <Link
           href="/support"
-          className="press mt-4 block rounded-2xl bg-gold py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-gold-deep"
+          className="press mt-4 block rounded-2xl bg-accent py-3.5 text-center text-sm font-semibold text-white transition-colors hover:bg-accent-deep"
         >
           Написать в поддержку
         </Link>

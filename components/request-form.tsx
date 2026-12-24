@@ -36,7 +36,7 @@ export function RequestForm({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`press rounded-[var(--radius)] border border-line font-semibold transition-colors hover:border-gold hover:text-gold ${
+        className={`press rounded-[var(--radius)] border border-line font-semibold transition-colors hover:border-accent hover:text-accent ${
           compact ? 'w-full px-6 py-3 text-center' : 'px-7 py-3'
         }`}
       >
@@ -73,18 +73,18 @@ export function RequestForm({
 
       <div className="space-y-3">
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <span className="mb-1.5 block text-sm font-semibold text-text-muted">
             {dict.request.name}
           </span>
           <input
             name="name"
             required
-            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-gold"
+            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-accent"
           />
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <span className="mb-1.5 block text-sm font-semibold text-text-muted">
             {dict.request.phone}
           </span>
           <input
@@ -92,19 +92,19 @@ export function RequestForm({
             type="tel"
             required
             placeholder="+998 90 123-45-67"
-            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-gold"
+            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-accent"
           />
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <span className="mb-1.5 block text-sm font-semibold text-text-muted">
             {dict.request.comment}
           </span>
           <textarea
             name="message"
             rows={3}
             placeholder={dict.request.commentPlaceholder}
-            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-gold"
+            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-accent"
           />
         </label>
       </div>
@@ -114,7 +114,7 @@ export function RequestForm({
       <button
         type="submit"
         disabled={pending}
-        className="mt-5 w-full bg-gold px-6 py-3 font-semibold text-white transition-colors hover:bg-gold-deep disabled:opacity-60"
+        className="rounded-xl mt-5 w-full bg-accent px-6 py-3 font-semibold text-white transition-colors hover:bg-accent-deep disabled:opacity-60"
       >
         {pending ? dict.request.sending : dict.request.submit}
       </button>

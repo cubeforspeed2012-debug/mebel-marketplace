@@ -41,7 +41,7 @@ export default async function WelcomePage({
     >
       <div className="animate-page w-full max-w-md">
         <div className="mb-7 text-center">
-          <div className="text-[0.6875rem] font-semibold uppercase tracking-[0.35em] text-text-muted">
+          <div className="text-sm font-semibold text-text-muted">
             {dict.welcome.brand}
           </div>
           <h1 className="display mt-4 text-2xl text-text">{dict.welcome.title}</h1>

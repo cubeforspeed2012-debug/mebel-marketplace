@@ -16,7 +16,7 @@ export function NewOrderForm() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="bg-gold px-6 py-2.5 font-semibold text-white transition-colors hover:bg-gold-deep"
+        className="rounded-xl bg-accent px-6 py-2.5 font-semibold text-white transition-colors hover:bg-accent-deep"
       >
         Добавить заказ
       </button>
@@ -38,18 +38,18 @@ export function NewOrderForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <span className="mb-1.5 block text-sm font-semibold text-text-muted">
             Имя клиента
           </span>
           <input
             name="full_name"
             required
-            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-gold"
+            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-accent"
           />
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <span className="mb-1.5 block text-sm font-semibold text-text-muted">
             Телефон
           </span>
           <input
@@ -57,29 +57,29 @@ export function NewOrderForm() {
             type="tel"
             required
             placeholder="+998 90 123-45-67"
-            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-gold"
+            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-accent"
           />
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <span className="mb-1.5 block text-sm font-semibold text-text-muted">
             Что нужно
           </span>
           <input
             name="title"
             placeholder="Кухня на заказ"
-            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-gold"
+            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-accent"
           />
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <span className="mb-1.5 block text-sm font-semibold text-text-muted">
             Откуда пришёл
           </span>
           <select
             name="source"
             defaultValue="phone"
-            className="w-full rounded-3xl bg-paper px-4 py-2.5 outline-none focus:border-gold"
+            className="w-full rounded-3xl bg-paper px-4 py-2.5 outline-none focus:border-accent"
           >
             {Object.entries(ORDER_SOURCES).map(([value, label]) => (
               <option key={value} value={value}>
@@ -90,20 +90,20 @@ export function NewOrderForm() {
         </label>
 
         <label className="block sm:col-span-2">
-          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+          <span className="mb-1.5 block text-sm font-semibold text-text-muted">
             Заметка
           </span>
           <textarea
             name="comment"
             rows={2}
             placeholder="Размеры, пожелания, договорённости"
-            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-gold"
+            className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-accent"
           />
         </label>
       </div>
 
       <fieldset className="mt-4">
-        <legend className="mb-1.5 text-xs font-semibold uppercase tracking-widest text-text-muted">
+        <legend className="mb-1.5 text-sm font-semibold text-text-muted">
           Тип
         </legend>
         <div className="flex gap-2">
@@ -119,7 +119,7 @@ export function NewOrderForm() {
                 defaultChecked={value === 'custom'}
                 className="peer sr-only"
               />
-              <span className="block border border-line px-4 py-2 text-sm transition-colors peer-checked:border-gold peer-checked:bg-gold peer-checked:font-semibold peer-checked:text-white">
+              <span className="rounded-xl block border border-line px-4 py-2 text-sm transition-colors peer-checked:border-accent peer-checked:bg-accent peer-checked:font-semibold peer-checked:text-white">
                 {label}
               </span>
             </label>
@@ -128,12 +128,12 @@ export function NewOrderForm() {
       </fieldset>
 
       {state.error && <p className="mt-4 text-sm text-status-error">{state.error}</p>}
-      {state.message && <p className="mt-4 text-sm text-gold-deep">{state.message}</p>}
+      {state.message && <p className="mt-4 text-sm text-accent-deep">{state.message}</p>}
 
       <button
         type="submit"
         disabled={pending}
-        className="mt-5 bg-gold px-6 py-2.5 font-semibold text-white transition-colors hover:bg-gold-deep disabled:opacity-60"
+        className="rounded-xl mt-5 bg-accent px-6 py-2.5 font-semibold text-white transition-colors hover:bg-accent-deep disabled:opacity-60"
       >
         {pending ? 'Добавляем…' : 'Добавить'}
       </button>

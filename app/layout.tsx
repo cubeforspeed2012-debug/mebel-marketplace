@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
-import { Inter, Manrope } from 'next/font/google'
+import { Geologica, Golos_Text } from 'next/font/google'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { HeaderNav } from '@/components/header-nav'
@@ -18,15 +18,15 @@ import { SITE_URL } from '@/lib/constants'
 import { createClient, currentUser } from '@/lib/supabase/server'
 import './globals.css'
 
-const inter = Inter({
-  variable: '--font-inter',
+const golos = Golos_Text({
+  variable: '--font-golos',
   subsets: ['latin', 'cyrillic'],
 })
 
-const manrope = Manrope({
-  variable: '--font-manrope',
+const geologica = Geologica({
+  variable: '--font-geologica',
   subsets: ['latin', 'cyrillic'],
-  weight: ['600', '700', '800'],
+  weight: ['700', '800'],
 })
 
 // Тема светлая — иначе браузер с «тёмным режимом» перекрашивает сайт сам
@@ -83,8 +83,8 @@ function Header({
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-4">
-        <Link href="/" className="display text-lg text-text">
-          Mebel<span className="text-gold">.</span>
+        <Link href="/" className="display text-xl text-text">
+          Mebel<span className="text-oak-deep">.</span>
         </Link>
 
         <Suspense fallback={null}>
@@ -96,7 +96,7 @@ function Header({
           {signedIn ? (
             <Link
               href="/catalog"
-              className="press rounded-full bg-sand px-4 py-2 text-sm text-text transition-colors hover:bg-gold-soft md:hidden"
+              className="press rounded-xl bg-sand px-4 py-2 text-sm text-text transition-colors hover:bg-accent-soft md:hidden"
             >
               {dict.nav.catalog}
             </Link>
@@ -104,13 +104,13 @@ function Header({
             <>
               <Link
                 href="/auth"
-                className="hidden rounded-full px-4 py-2 text-sm text-text-muted transition-colors hover:text-text sm:block"
+                className="hidden rounded-xl px-4 py-2 text-sm text-text-muted transition-colors hover:text-text sm:block"
               >
                 {dict.nav.signIn}
               </Link>
               <Link
                 href="/dashboard"
-                className="press hidden whitespace-nowrap rounded-[var(--radius)] bg-gold px-3 py-2 text-[0.8125rem] font-semibold text-white transition-colors duration-200 hover:bg-gold-deep sm:block sm:px-4 sm:text-sm"
+                className="press hidden whitespace-nowrap rounded-[var(--radius)] bg-accent px-3 py-2 text-[0.8125rem] font-semibold text-white transition-colors duration-200 hover:bg-accent-deep sm:block sm:px-4 sm:text-sm"
               >
                 {dict.nav.postFurniture}
               </Link>
@@ -126,12 +126,12 @@ function Header({
 
 function Footer({ dict }: { dict: Dict }) {
   return (
-    <footer className="border-t border-line bg-ink-deep text-text-muted">
+    <footer data-theme="dark" className="border-t-4 border-oak bg-ink-deep text-text-muted">
       <div className="mx-auto max-w-6xl px-4 py-14">
         <div className="grid gap-10 sm:grid-cols-[2fr_1fr_1fr]">
           <div>
             <div className="display mb-3 text-lg text-text">
-              Mebel<span className="text-gold">.</span>
+              Mebel<span className="text-oak-deep">.</span>
             </div>
             <p className="max-w-xs text-sm leading-relaxed">
               {dict.footer.about}
@@ -292,10 +292,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang={locale}
       data-theme={theme}
-      className={`${inter.variable} ${manrope.variable} h-full antialiased`}
+      className={`${golos.variable} ${geologica.variable} h-full antialiased`}
     >
       {/* Отступ снизу — под нижнее меню: оно висит поверх и иначе закрыло бы подвал */}
-      <body className="flex min-h-full flex-col font-sans pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+      <body className="flex min-h-full flex-col font-sans pb-[calc(4rem+env(safe-area-inset-bottom))]">
         <LocaleProvider dict={dict}>
           <Suspense fallback={null}>
             <RouteProgress />

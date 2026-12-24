@@ -87,7 +87,7 @@ export default async function TgAnalytics({
                 {lead.clients?.phone && (
                   <a
                     href={telHref(lead.clients.phone)}
-                    className="press shrink-0 rounded-full bg-gold px-4 py-2 text-xs font-semibold text-white"
+                    className="press shrink-0 rounded-xl bg-accent px-4 py-2 text-xs font-semibold text-white"
                   >
                     {formatPhone(lead.clients.phone)}
                   </a>
@@ -106,7 +106,7 @@ export default async function TgAnalytics({
       */}
       <TgOpenOutside
         path="/dashboard"
-        className="press mt-5 block rounded-full border border-line bg-paper px-6 py-3 text-center text-sm font-semibold text-text"
+        className="press mt-5 block rounded-xl border border-line bg-paper px-6 py-3 text-center text-sm font-semibold text-text"
       >
         Полный кабинет — откроется в браузере
       </TgOpenOutside>
@@ -116,7 +116,7 @@ export default async function TgAnalytics({
 
 function Tile({ label, value, accent = false }: { label: string; value: number; accent?: boolean }) {
   return (
-    <div className={`rounded-2xl p-4 ${accent ? 'bg-gold text-white' : 'bg-paper text-text'}`}>
+    <div className={`rounded-2xl p-4 ${accent ? 'bg-accent text-white' : 'bg-paper text-text'}`}>
       <div className={`text-xs ${accent ? 'text-white/80' : 'text-text-muted'}`}>{label}</div>
       <div className="display mt-1 text-2xl">{value}</div>
     </div>

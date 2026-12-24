@@ -64,7 +64,7 @@ export default async function ProfileCompanyPage() {
       {company?.status === 'active' && (
         <Link
           href={`/company/${company.slug ?? company.id}`}
-          className="mb-4 inline-block text-sm text-gold hover:underline"
+          className="mb-4 inline-block text-sm text-accent hover:underline"
         >
           Посмотреть, как видят покупатели →
         </Link>

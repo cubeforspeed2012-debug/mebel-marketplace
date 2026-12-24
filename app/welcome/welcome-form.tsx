@@ -21,10 +21,10 @@ export function WelcomeForm({
   return (
     <form
       action={action}
-      className="rounded-[28px] border border-line bg-paper p-7 shadow-[0_18px_50px_rgba(0,0,0,0.45)] sm:p-9"
+      className="rounded-3xl border border-line bg-paper p-7 shadow-[0_24px_60px_rgba(8,12,50,0.35)] sm:p-9"
     >
       <label className="block">
-        <span className="mb-2 block text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-text-muted">
+        <span className="mb-2 block text-sm font-semibold text-text-muted">
           {dict.welcome.name}
         </span>
         <input
@@ -33,7 +33,7 @@ export function WelcomeForm({
           required
           maxLength={60}
           autoFocus
-          className="w-full rounded-2xl border border-line bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_var(--gold)]"
+          className="w-full rounded-2xl border border-line bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_var(--accent)]"
         />
         <span className="mt-1.5 block text-xs text-text-muted">
           {dict.welcome.nameHint}
@@ -41,7 +41,7 @@ export function WelcomeForm({
       </label>
 
       <label className="mt-5 block">
-        <span className="mb-2 block text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-text-muted">
+        <span className="mb-2 block text-sm font-semibold text-text-muted">
           {dict.welcome.phone}
         </span>
         <input
@@ -49,7 +49,7 @@ export function WelcomeForm({
           type="tel"
           required
           inputMode="tel"
-          className="w-full rounded-2xl border border-line bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_var(--gold)]"
+          className="w-full rounded-2xl border border-line bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_var(--accent)]"
         />
         <span className="mt-1.5 block text-xs text-text-muted">
           {role === 'seller' ? dict.welcome.phoneHintSeller : dict.welcome.phoneHintBuyer}
@@ -58,7 +58,7 @@ export function WelcomeForm({
 
       {/* Через Google не понять, мастер человек или покупатель — спрашиваем прямо */}
       <div className="mt-6">
-        <span className="mb-2 block text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-text-muted">
+        <span className="mb-2 block text-sm font-semibold text-text-muted">
           {dict.welcome.role}
         </span>
         <input type="hidden" name="role" value={role} />
@@ -75,7 +75,7 @@ export function WelcomeForm({
               onClick={() => setRole(value)}
               className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-300 ${
                 role === value
-                  ? 'bg-gold text-white shadow-[0_6px_16px_rgba(138,112,83,0.4)]'
+                  ? 'bg-accent text-white'
                   : 'text-text-muted hover:text-text'
               }`}
             >
@@ -96,14 +96,14 @@ export function WelcomeForm({
           type="checkbox"
           name="terms"
           required
-          className="mt-0.5 size-5 shrink-0 accent-[var(--gold)]"
+          className="mt-0.5 size-5 shrink-0 accent-[var(--accent)]"
         />
         <span className="text-sm leading-relaxed text-text-muted">
           {dict.auth.terms}{' '}
           <Link
             href="/terms"
             target="_blank"
-            className="font-semibold text-gold underline hover:text-gold-deep"
+            className="font-semibold text-accent underline hover:text-accent-deep"
           >
             {dict.auth.termsLink}
           </Link>{' '}
@@ -111,7 +111,7 @@ export function WelcomeForm({
           <Link
             href="/privacy"
             target="_blank"
-            className="font-semibold text-gold underline hover:text-gold-deep"
+            className="font-semibold text-accent underline hover:text-accent-deep"
           >
             {dict.auth.privacyLink}
           </Link>
@@ -127,7 +127,7 @@ export function WelcomeForm({
       <button
         type="submit"
         disabled={pending}
-        className="press mt-7 w-full rounded-2xl bg-gold py-4 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_22px_rgba(138,112,83,0.45)] transition-opacity duration-200 hover:bg-gold-deep disabled:opacity-60"
+        className="press mt-7 w-full rounded-2xl bg-accent py-4 text-sm font-semibold text-white transition-opacity duration-200 hover:bg-accent-deep disabled:opacity-60"
       >
         {pending ? dict.welcome.saving : dict.welcome.submit}
       </button>

@@ -37,7 +37,7 @@ export function ShareButton({ title }: { title: string }) {
     <button
       type="button"
       onClick={share}
-      className="press inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-text-muted transition-colors hover:border-gold hover:text-text"
+      className="press inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2 text-sm text-text-muted transition-colors hover:border-accent hover:text-text"
     >
       <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={1.8}
            strokeLinecap="round" strokeLinejoin="round" aria-hidden>

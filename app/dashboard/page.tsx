@@ -29,7 +29,7 @@ function Tile({
   hint?: string
   accent?: boolean
 }) {
-  const skin = `lift block rounded-3xl p-5 ${accent ? 'bg-gold text-white' : 'bg-paper text-text'}`
+  const skin = `lift block rounded-3xl p-5 ${accent ? 'bg-accent text-white' : 'bg-paper text-text'}`
   const muted = accent ? 'text-white/80' : 'text-text-muted'
 
   const body = (
@@ -67,7 +67,7 @@ export default async function DashboardPage() {
         </p>
         <Link
           href="/profile/company"
-          className="press mt-6 inline-block rounded-full bg-gold px-7 py-3 font-semibold text-white transition-colors hover:bg-gold-deep"
+          className="press mt-6 inline-block rounded-xl bg-accent px-7 py-3 font-semibold text-white transition-colors hover:bg-accent-deep"
         >
           Заполнить профиль
         </Link>
@@ -140,7 +140,7 @@ export default async function DashboardPage() {
       <section className="rounded-3xl bg-paper p-5 sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
           <h2 className="display text-lg text-text">Последние заявки</h2>
-          <Link href="/dashboard/orders" className="text-sm font-semibold text-gold hover:underline">
+          <Link href="/dashboard/orders" className="text-sm font-semibold text-accent hover:underline">
             Все заказы →
           </Link>
         </div>
@@ -168,7 +168,7 @@ export default async function DashboardPage() {
                 {order.clients?.phone && (
                   <a
                     href={telHref(order.clients.phone)}
-                    className="press rounded-full bg-gold px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-deep"
+                    className="press rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-deep"
                   >
                     {formatPhone(order.clients.phone)}
                   </a>

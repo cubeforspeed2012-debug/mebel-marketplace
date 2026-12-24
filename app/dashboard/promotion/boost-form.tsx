@@ -13,7 +13,7 @@ export function BoostForm({ products }: { products: { id: number; title: string 
   return (
     <form action={action} className="rounded-3xl bg-paper p-6">
       <fieldset>
-        <legend className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-muted">
+        <legend className="mb-3 text-sm font-semibold text-text-muted">
           Тариф
         </legend>
         <div className="grid gap-3 sm:grid-cols-3">
@@ -26,9 +26,9 @@ export function BoostForm({ products }: { products: { id: number; title: string 
                 defaultChecked={index === 0}
                 className="peer sr-only"
               />
-              <span className="block border border-line p-4 transition-colors peer-checked:border-gold peer-checked:bg-gold/10">
+              <span className="rounded-xl block border border-line p-4 transition-colors peer-checked:border-accent peer-checked:bg-accent/10">
                 <span className="block font-semibold">{plan.label}</span>
-                <span className="display mt-2 block text-lg text-gold-deep">
+                <span className="display mt-2 block text-lg text-accent-deep">
                   {formatPrice(plan.amount)}
                 </span>
               </span>
@@ -38,12 +38,12 @@ export function BoostForm({ products }: { products: { id: number; title: string 
       </fieldset>
 
       <label className="mt-6 block">
-        <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+        <span className="mb-1.5 block text-sm font-semibold text-text-muted">
           Что поднимаем
         </span>
         <select
           name="product_id"
-          className="w-full rounded-3xl bg-paper px-4 py-2.5 outline-none focus:border-gold sm:max-w-md"
+          className="w-full rounded-3xl bg-paper px-4 py-2.5 outline-none focus:border-accent sm:max-w-md"
         >
           <option value="">Всю мастерскую</option>
           {products.map((product) => (
@@ -55,18 +55,18 @@ export function BoostForm({ products }: { products: { id: number; title: string 
       </label>
 
       {state.error && (
-        <p className="mt-5 border border-[#b91c1c]/40 bg-[#b91c1c]/15 px-3 py-2 text-sm text-status-error">
+        <p className="rounded-xl mt-5 border border-[#b91c1c]/40 bg-[#b91c1c]/15 px-3 py-2 text-sm text-status-error">
           {state.error}
         </p>
       )}
       {state.message && (
-        <p className="mt-5 border border-line bg-cream px-3 py-2 text-sm">{state.message}</p>
+        <p className="rounded-xl mt-5 border border-line bg-cream px-3 py-2 text-sm">{state.message}</p>
       )}
 
       <button
         type="submit"
         disabled={pending}
-        className="mt-6 bg-gold px-7 py-3 font-semibold text-white transition-colors hover:bg-gold-deep disabled:opacity-60"
+        className="rounded-xl mt-6 bg-accent px-7 py-3 font-semibold text-white transition-colors hover:bg-accent-deep disabled:opacity-60"
       >
         {pending ? 'Отправляем…' : 'Заказать продвижение'}
       </button>

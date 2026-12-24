@@ -51,7 +51,7 @@ export function RouteProgress() {
       aria-hidden
       className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 overflow-hidden"
     >
-      <div className="route-bar h-full bg-gold" />
+      <div className="route-bar h-full bg-accent" />
     </div>
   )
 }

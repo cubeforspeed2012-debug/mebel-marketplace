@@ -17,7 +17,7 @@ export default async function NewProductPage() {
 
   return (
     <div>
-      <h2 className="display gold-rule mb-7 text-xl">Новая мебель</h2>
+      <h2 className="display mb-7 text-xl">Новая мебель</h2>
       <ProductForm categories={(data ?? []) as Category[]} />
     </div>
   )

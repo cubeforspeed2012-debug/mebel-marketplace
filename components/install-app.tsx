@@ -96,13 +96,13 @@ export function InstallApp() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-4">
-      <div className="animate-fade rounded-[var(--radius)] border border-gold/40 bg-paper p-4 sm:p-5">
+      <div className="animate-fade rounded-[var(--radius)] border border-accent/40 bg-paper p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/icon-192.png"
             alt=""
-            className="size-12 shrink-0 rounded-[14px] border border-line"
+            className="size-12 shrink-0 rounded-2xl border border-line"
           />
 
           <div className="min-w-0 flex-1">
@@ -115,7 +115,7 @@ export function InstallApp() {
               <button
                 type="button"
                 onClick={install}
-                className="press flex-1 rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-deep sm:flex-none"
+                className="press flex-1 rounded-xl bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-deep sm:flex-none"
               >
                 {dict.install.button}
               </button>
@@ -123,7 +123,7 @@ export function InstallApp() {
               <button
                 type="button"
                 onClick={() => setShowSteps((value) => !value)}
-                className="press flex-1 rounded-full bg-gold px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-deep sm:flex-none"
+                className="press flex-1 rounded-xl bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-deep sm:flex-none"
               >
                 {dict.install.iosButton}
               </button>
@@ -132,7 +132,7 @@ export function InstallApp() {
             <button
               type="button"
               onClick={dismiss}
-              className="rounded-full px-4 py-2.5 text-sm text-text-muted transition-colors hover:text-text"
+              className="rounded-xl px-4 py-2.5 text-sm text-text-muted transition-colors hover:text-text"
             >
               {dict.install.later}
             </button>
@@ -145,7 +145,7 @@ export function InstallApp() {
             <ol className="mt-3 space-y-2">
               {dict.install.iosSteps.map((step, index) => (
                 <li key={step} className="flex gap-3 text-sm leading-relaxed text-text-muted">
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-gold-soft text-xs font-semibold text-gold">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent">
                     {index + 1}
                   </span>
                   {step}

@@ -27,14 +27,14 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-text-muted">
+      <span className="mb-2 block text-sm font-semibold text-text-muted">
         {label}
       </span>
       {type === 'password' ? (
         <PasswordInput
           name={name}
           autoComplete={autoComplete ?? 'current-password'}
-          className="w-full rounded-2xl border border-line bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 placeholder:text-text-muted focus:shadow-[0_0_0_2px_var(--gold)]"
+          className="w-full rounded-2xl border border-line bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 placeholder:text-text-muted focus:shadow-[0_0_0_2px_var(--accent)]"
         />
       ) : (
         <input
@@ -43,7 +43,7 @@ function Field({
           required
           placeholder={placeholder}
           autoComplete={autoComplete ?? (name === 'email' ? 'email' : 'on')}
-          className="w-full rounded-2xl border border-line bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 placeholder:text-text-muted focus:shadow-[0_0_0_2px_var(--gold)]"
+          className="w-full rounded-2xl border border-line bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 placeholder:text-text-muted focus:shadow-[0_0_0_2px_var(--accent)]"
         />
       )}
       {hint && <span className="mt-1.5 block text-xs text-text-muted">{hint}</span>}
@@ -74,8 +74,8 @@ export function AuthForm({
     <div
       className={
         compact
-          ? 'rounded-[28px] border border-line bg-paper p-6'
-          : 'rounded-[28px] border border-line bg-paper p-7 shadow-[0_18px_50px_rgba(0,0,0,0.45)] sm:p-9'
+          ? 'rounded-3xl border border-line bg-paper p-6'
+          : 'rounded-3xl border border-line bg-paper p-7 shadow-[0_24px_60px_rgba(8,12,50,0.35)] sm:p-9'
       }
     >
       {/* Переключатель: утопленная дорожка, приподнятая активная половина */}
@@ -92,7 +92,7 @@ export function AuthForm({
             onClick={() => setMode(value)}
             className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-300 ${
               mode === value
-                ? 'bg-gold text-white shadow-[0_6px_16px_rgba(138,112,83,0.4)]'
+                ? 'bg-accent text-white'
                 : 'text-text-muted hover:text-text'
             }`}
           >
@@ -116,7 +116,7 @@ export function AuthForm({
           <button
             type="submit"
             disabled={pending}
-            className="press w-full rounded-2xl bg-gold py-4 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_22px_rgba(138,112,83,0.45)] hover:bg-gold-deep transition-opacity duration-200 disabled:opacity-60"
+            className="press w-full rounded-2xl bg-accent py-4 text-sm font-semibold text-white hover:bg-accent-deep transition-opacity duration-200 disabled:opacity-60"
           >
             {pending ? dict.auth.signingIn : dict.auth.doSignIn}
           </button>
@@ -124,7 +124,7 @@ export function AuthForm({
           {/* Эти ссылки уводят на страницы большого сайта — внутри Telegram прячем */}
           {!compact && (
             <div className="flex items-center justify-between text-sm">
-              <Link href="/auth/code" className="text-gold hover:underline">
+              <Link href="/auth/code" className="text-accent hover:underline">
                 {dict.auth.codeLogin}
               </Link>
               <Link href="/auth/reset" className="text-text-muted hover:text-text">
@@ -168,14 +168,14 @@ export function AuthForm({
               type="checkbox"
               name="terms"
               required
-              className="mt-0.5 size-5 shrink-0 accent-[var(--gold)]"
+              className="mt-0.5 size-5 shrink-0 accent-[var(--accent)]"
             />
             <span className="text-sm leading-relaxed text-text-muted">
               {dict.auth.terms}{' '}
               <Link
                 href="/terms"
                 target="_blank"
-                className="font-semibold text-gold underline hover:text-gold-deep"
+                className="font-semibold text-accent underline hover:text-accent-deep"
               >
                 {dict.auth.termsLink}
               </Link>{' '}
@@ -183,7 +183,7 @@ export function AuthForm({
               <Link
                 href="/privacy"
                 target="_blank"
-                className="font-semibold text-gold underline hover:text-gold-deep"
+                className="font-semibold text-accent underline hover:text-accent-deep"
               >
                 {dict.auth.privacyLink}
               </Link>
@@ -204,7 +204,7 @@ export function AuthForm({
           <button
             type="submit"
             disabled={pending}
-            className="press w-full rounded-2xl bg-gold py-4 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_22px_rgba(138,112,83,0.45)] hover:bg-gold-deep transition-opacity duration-200 disabled:opacity-60"
+            className="press w-full rounded-2xl bg-accent py-4 text-sm font-semibold text-white hover:bg-accent-deep transition-opacity duration-200 disabled:opacity-60"
           >
             {pending ? dict.auth.creating : dict.auth.createAccount}
           </button>

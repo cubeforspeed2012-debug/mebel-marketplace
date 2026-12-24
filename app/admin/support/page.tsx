@@ -85,7 +85,7 @@ function TicketCard({ ticket }: { ticket: Ticket }) {
         {ticket.contact && (
           <a
             href={/@/.test(ticket.contact) ? `mailto:${ticket.contact}` : `tel:${ticket.contact.replace(/[^\d+]/g, '')}`}
-            className="press rounded-full bg-sand px-4 py-2 text-sm text-text hover:bg-gold hover:text-white"
+            className="press rounded-xl bg-sand px-4 py-2 text-sm text-text hover:bg-accent hover:text-white"
           >
             Ответить
           </a>
@@ -97,7 +97,7 @@ function TicketCard({ ticket }: { ticket: Ticket }) {
           <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             <div
               className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-sm ${
-                m.role === 'user' ? 'bg-gold/15 text-text' : 'bg-sand text-text-muted'
+                m.role === 'user' ? 'bg-accent/15 text-text' : 'bg-sand text-text-muted'
               }`}
             >
               {m.text}
@@ -112,9 +112,9 @@ function TicketCard({ ticket }: { ticket: Ticket }) {
           <input
             name="note"
             placeholder="Что ответили (для себя)"
-            className="min-w-0 flex-1 rounded-full bg-sand px-4 py-2 text-sm text-text outline-none focus:ring-2 focus:ring-gold"
+            className="min-w-0 flex-1 rounded-xl bg-sand px-4 py-2 text-sm text-text outline-none focus:ring-2 focus:ring-accent"
           />
-          <SubmitButton pendingLabel="Закрываем…" className="rounded-full bg-sand px-5 py-2 text-sm text-text hover:bg-gold hover:text-white">
+          <SubmitButton pendingLabel="Закрываем…" className="rounded-xl bg-sand px-5 py-2 text-sm text-text hover:bg-accent hover:text-white">
             Закрыть
           </SubmitButton>
         </form>

@@ -82,7 +82,7 @@ export default async function ProfilePage() {
     <div className="mx-auto max-w-2xl px-4 py-6 pb-10">
       {/* Кто вы */}
       <div className="flex items-center gap-4 rounded-3xl bg-paper p-5">
-        <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-gold text-xl font-semibold text-white">
+        <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-accent text-xl font-semibold text-white">
           {(profile?.full_name ?? user.email ?? 'М').charAt(0).toUpperCase()}
         </span>
         <div className="min-w-0">
@@ -151,7 +151,7 @@ export default async function ProfilePage() {
       <form action={signOut} className="mt-6">
         <button
           type="submit"
-          className="press w-full rounded-full bg-gold py-4 font-semibold text-white transition-colors hover:bg-gold-deep"
+          className="press w-full rounded-xl bg-accent py-4 font-semibold text-white transition-colors hover:bg-accent-deep"
         >
           Выйти
         </button>

@@ -21,7 +21,7 @@ export function TgSignIn() {
   const [state, action, pending] = useActionState(signIn, EMPTY)
 
   return (
-    <div className="rounded-[28px] border border-line bg-paper p-6">
+    <div className="rounded-3xl border border-line bg-paper p-6">
       <OAuthButtons next="/tg" solo />
 
       <div className="my-5 flex items-center gap-3 text-[0.6875rem] uppercase tracking-[0.14em] text-text-muted">
@@ -34,7 +34,7 @@ export function TgSignIn() {
         <input type="hidden" name="next" value="/tg" />
 
         <label className="block">
-          <span className="mb-2 block text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-text-muted">
+          <span className="mb-2 block text-sm font-semibold text-text-muted">
             Почта
           </span>
           <input
@@ -42,15 +42,15 @@ export function TgSignIn() {
             type="email"
             required
             autoComplete="email"
-            className="w-full rounded-2xl border border-line bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_var(--gold)]"
+            className="w-full rounded-2xl border border-line bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_var(--accent)]"
           />
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-text-muted">
+          <span className="mb-2 block text-sm font-semibold text-text-muted">
             Пароль
           </span>
-          <PasswordInput className="w-full rounded-2xl border border-line bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_var(--gold)]" />
+          <PasswordInput className="w-full rounded-2xl border border-line bg-cream px-5 py-3.5 text-text outline-none transition-shadow duration-200 focus:shadow-[0_0_0_2px_var(--accent)]" />
         </label>
 
         {state.error && (
@@ -62,7 +62,7 @@ export function TgSignIn() {
         <button
           type="submit"
           disabled={pending}
-          className="press w-full rounded-2xl bg-gold py-4 text-sm font-semibold uppercase tracking-[0.18em] text-white shadow-[0_8px_22px_rgba(138,112,83,0.45)] transition-opacity duration-200 hover:bg-gold-deep disabled:opacity-60"
+          className="press w-full rounded-2xl bg-accent py-4 text-sm font-semibold text-white transition-opacity duration-200 hover:bg-accent-deep disabled:opacity-60"
         >
           {pending ? 'Входим…' : 'Войти'}
         </button>
@@ -71,7 +71,7 @@ export function TgSignIn() {
       <div className="mt-6 rounded-2xl bg-cream px-4 py-3 text-center text-sm leading-relaxed text-text-muted">
         Ещё нет мастерской?
         <br />
-        <TgOpenOutside path="/auth" className="font-semibold text-gold underline">
+        <TgOpenOutside path="/auth" className="font-semibold text-accent underline">
           Зарегистрируйтесь на сайте
         </TgOpenOutside>
         <br />

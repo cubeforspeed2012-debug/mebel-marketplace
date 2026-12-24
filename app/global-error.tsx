@@ -16,8 +16,8 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#f7f4ef',
-          color: '#241f1a',
+          background: '#eef1f7',
+          color: '#10163a',
           fontFamily: 'system-ui, -apple-system, sans-serif',
           textAlign: 'center',
           padding: '24px',
@@ -25,9 +25,9 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
       >
         <div>
           <div style={{ fontSize: '24px', fontWeight: 700, marginBottom: '12px' }}>
-            Mebel<span style={{ color: '#9c5a22' }}>.</span>
+            Mebel<span style={{ color: '#d39c57' }}>.</span>
           </div>
-          <p style={{ color: '#7b7268', lineHeight: 1.6, maxWidth: '380px', margin: '0 auto 24px' }}>
+          <p style={{ color: '#57607f', lineHeight: 1.6, maxWidth: '380px', margin: '0 auto 24px' }}>
             Сайт не смог загрузиться. Попробуйте обновить страницу — обычно
             это помогает.
           </p>
@@ -35,10 +35,10 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
             type="button"
             onClick={reset}
             style={{
-              background: '#9c5a22',
+              background: '#2238c4',
               color: '#fff',
               border: 0,
-              borderRadius: '999px',
+              borderRadius: '8px',
               padding: '12px 28px',
               fontSize: '15px',
               fontWeight: 600,

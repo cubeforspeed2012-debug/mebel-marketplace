@@ -44,7 +44,7 @@ export function FavoriteButton({
       }}
       className={`press flex items-center justify-center rounded-full backdrop-blur transition-colors duration-200 ${
         big ? 'size-11' : 'size-9'
-      } ${optimistic ? 'bg-gold text-white' : 'bg-paper/85 text-text-muted hover:text-gold'}`}
+      } ${optimistic ? 'bg-accent text-white' : 'bg-paper/85 text-text-muted hover:text-accent'}`}
     >
       <svg
         viewBox="0 0 24 24"

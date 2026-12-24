@@ -87,7 +87,7 @@ export function AdminRail({ pending = 0 }: { pending?: number }) {
       <Link
         href="/"
         aria-label="На сайт"
-        className="mb-4 flex size-10 items-center justify-center rounded-xl bg-gold text-sm font-bold text-white"
+        className="mb-4 flex size-10 items-center justify-center rounded-xl bg-accent text-sm font-bold text-white"
       >
         M
       </Link>
@@ -100,14 +100,14 @@ export function AdminRail({ pending = 0 }: { pending?: number }) {
           aria-label={item.label}
           className={`press relative flex size-11 items-center justify-center rounded-2xl transition-colors duration-200 ${
             isActive(item.href)
-              ? 'bg-gold text-white'
+              ? 'bg-accent text-white'
               : 'text-text-muted hover:bg-sand hover:text-text'
           }`}
         >
           <Icon>{item.icon}</Icon>
 
           {item.href === '/admin/approvals' && pending > 0 && (
-            <span className="absolute -right-0.5 -top-0.5 flex min-w-5 items-center justify-center rounded-full bg-gold px-1 text-[0.625rem] font-semibold text-white">
+            <span className="absolute -right-0.5 -top-0.5 flex min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[0.625rem] font-semibold text-white">
               {pending}
             </span>
           )}

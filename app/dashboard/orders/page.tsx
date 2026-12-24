@@ -28,14 +28,14 @@ export default async function OrdersPage({
   if (!company) {
     return (
       <div>
-        <h2 className="display gold-rule text-xl">Заказы</h2>
+        <h2 className="display text-xl">Заказы</h2>
         <div className="mt-7 rounded-3xl rounded-3xl border border-dashed border-line bg-paper p-10 text-center">
           <p className="text-text-muted">
             Заявки приходят на страницу мастерской. Сначала создайте её.
           </p>
           <Link
             href="/profile"
-            className="mt-5 inline-block bg-gold px-6 py-3 font-semibold text-white transition-colors hover:bg-gold-deep"
+            className="rounded-xl mt-5 inline-block bg-accent px-6 py-3 font-semibold text-white transition-colors hover:bg-accent-deep"
           >
             Заполнить профиль
           </Link>
@@ -63,7 +63,7 @@ export default async function OrdersPage({
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="display gold-rule text-xl">Заказы</h2>
+        <h2 className="display text-xl">Заказы</h2>
         <NewOrderForm />
       </div>
 
@@ -78,8 +78,8 @@ export default async function OrdersPage({
       <div className="mt-7 flex flex-wrap gap-2">
         <Link
           href="/dashboard/orders"
-          className={`press rounded-full px-4 py-2 text-sm transition-colors ${
-            !filter ? 'bg-gold font-semibold text-white' : 'bg-paper text-text-muted hover:text-text'
+          className={`press rounded-xl px-4 py-2 text-sm transition-colors ${
+            !filter ? 'bg-accent font-semibold text-white' : 'bg-paper text-text-muted hover:text-text'
           }`}
         >
           Все
@@ -88,9 +88,9 @@ export default async function OrdersPage({
           <Link
             key={value}
             href={`/dashboard/orders?status=${value}`}
-            className={`press rounded-full px-4 py-2 text-sm transition-colors ${
+            className={`press rounded-xl px-4 py-2 text-sm transition-colors ${
               filter === value
-                ? 'bg-gold font-semibold text-white'
+                ? 'bg-accent font-semibold text-white'
                 : 'bg-paper text-text-muted hover:text-text'
             }`}
           >
@@ -117,14 +117,14 @@ export default async function OrdersPage({
           <details key={order.id} className="rounded-3xl bg-paper">
             <summary className="flex cursor-pointer flex-wrap items-center gap-3 p-4">
               <span
-                className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${
+                className={`shrink-0 rounded-xl px-3 py-1 text-xs font-semibold ${
                   STATUS_STYLES[order.status as OrderStatus] ?? ''
                 }`}
               >
                 {ORDER_STATUSES[order.status as OrderStatus] ?? order.status}
               </span>
 
-              <span className="min-w-0 flex-1">
+              <span className="order-last min-w-0 basis-full sm:order-none sm:flex-1 sm:basis-0">
                 <span className="block truncate font-semibold">
                   {order.clients?.full_name ?? 'Без имени'}
                   {order.clients?.phone && (
@@ -143,7 +143,7 @@ export default async function OrdersPage({
               {order.clients?.phone && (
                 <a
                   href={telHref(order.clients.phone)}
-                  className="bg-gold px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-deep"
+                  className="ml-auto rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-deep"
                 >
                   Позвонить
                 </a>
@@ -153,7 +153,7 @@ export default async function OrdersPage({
             <div className="space-y-5 border-t border-line p-4">
               {order.comment && (
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-widest text-text-muted">
+                  <div className="text-sm font-semibold text-text-muted">
                     Что просят
                   </div>
                   <p className="mt-1 whitespace-pre-line leading-relaxed">{order.comment}</p>
@@ -162,7 +162,7 @@ export default async function OrdersPage({
 
               {/* Этап воронки */}
               <div>
-                <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-muted">
+                <div className="mb-2 text-sm font-semibold text-text-muted">
                   Этап
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -173,10 +173,10 @@ export default async function OrdersPage({
                       <button
                         type="submit"
                         disabled={order.status === value}
-                        className={`border px-3 py-1.5 text-sm transition-colors ${
+                        className={`rounded-xl border px-3 py-1.5 text-sm transition-colors ${
                           order.status === value
-                            ? 'border-gold bg-gold font-semibold text-white'
-                            : 'border-line hover:border-gold'
+                            ? 'border-accent bg-accent font-semibold text-white'
+                            : 'border-line hover:border-accent'
                         }`}
                       >
                         {label}
@@ -191,14 +191,14 @@ export default async function OrdersPage({
                 <input type="hidden" name="id" value={order.id} />
 
                 <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+                  <span className="mb-1.5 block text-sm font-semibold text-text-muted">
                     Сумма заказа, сум
                   </span>
                   <input
                     name="total_price"
                     inputMode="numeric"
                     defaultValue={order.total_price ?? ''}
-                    className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-gold"
+                    className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-accent"
                   />
                   {order.total_price ? (
                     <span className="mt-1 block text-xs text-text-muted">
@@ -208,33 +208,33 @@ export default async function OrdersPage({
                 </label>
 
                 <label className="block">
-                  <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+                  <span className="mb-1.5 block text-sm font-semibold text-text-muted">
                     Дата замера
                   </span>
                   <input
                     name="measurement_visit_date"
                     type="date"
                     defaultValue={order.measurement_visit_date ?? ''}
-                    className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-gold"
+                    className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-accent"
                   />
                 </label>
 
                 <label className="block sm:col-span-2">
-                  <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+                  <span className="mb-1.5 block text-sm font-semibold text-text-muted">
                     Заметка
                   </span>
                   <textarea
                     name="comment"
                     rows={3}
                     defaultValue={order.comment ?? ''}
-                    className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-gold"
+                    className="w-full rounded-[var(--radius)] border border-line px-4 py-2.5 outline-none focus:border-accent"
                   />
                 </label>
 
                 <div className="flex gap-3 sm:col-span-2">
                   <button
                     type="submit"
-                    className="border border-line px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-sand"
+                    className="rounded-xl border border-line px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-sand"
                   >
                     Сохранить
                   </button>

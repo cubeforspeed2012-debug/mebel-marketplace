@@ -96,7 +96,7 @@ export function OAuthButtons({
         type="button"
         onClick={signInWithGoogle}
         disabled={busy}
-        className={`flex w-full items-center justify-center gap-3 border border-line px-5 font-medium transition-colors hover:border-gold disabled:opacity-60 ${
+        className={`flex w-full items-center justify-center gap-3 border border-line px-5 font-medium transition-colors hover:border-accent disabled:opacity-60 ${
           solo ? 'rounded-2xl py-3.5' : 'py-2.5'
         }`}
       >

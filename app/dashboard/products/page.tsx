@@ -20,14 +20,14 @@ export default async function ProductsPage({
   if (!company) {
     return (
       <div>
-        <h2 className="display gold-rule text-xl">Мои работы</h2>
+        <h2 className="display text-xl">Мои работы</h2>
         <div className="mt-7 rounded-3xl rounded-3xl border border-dashed border-line bg-paper p-10 text-center">
           <p className="text-text-muted">
             Сначала заполните профиль мастерской — без него мебель некуда прикрепить.
           </p>
           <Link
             href="/profile"
-            className="press mt-5 inline-block rounded-full bg-gold px-6 py-3 font-semibold text-white transition-colors hover:bg-gold-deep"
+            className="press mt-5 inline-block rounded-xl bg-accent px-6 py-3 font-semibold text-white transition-colors hover:bg-accent-deep"
           >
             Заполнить профиль
           </Link>
@@ -58,10 +58,10 @@ export default async function ProductsPage({
       <Portfolio photos={portfolio} />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="display gold-rule text-xl">Мебель в каталоге</h2>
+        <h2 className="display text-xl">Мебель в каталоге</h2>
         <Link
           href="/dashboard/products/new"
-          className="press rounded-full bg-gold px-6 py-2.5 font-semibold text-white transition-colors hover:bg-gold-deep"
+          className="press rounded-xl bg-accent px-6 py-2.5 font-semibold text-white transition-colors hover:bg-accent-deep"
         >
           Добавить мебель
         </Link>
@@ -133,9 +133,9 @@ export default async function ProductsPage({
                 пересоздавать её снова и снова.
               */}
               <span
-                className={`px-3 py-1 text-xs font-semibold uppercase tracking-widest ${
+                className={`rounded-xl px-3 py-1 text-sm font-semibold ${
                   product.status === 'active'
-                    ? 'bg-gold text-white'
+                    ? 'bg-accent text-white'
                     : product.status === 'pending'
                       ? 'bg-status-process/20 text-status-process'
                       : 'border border-line text-text-muted'
@@ -155,7 +155,7 @@ export default async function ProductsPage({
               <div className="flex gap-2">
                 <Link
                   href={`/dashboard/products/${product.id}`}
-                  className="border border-line px-4 py-2 text-sm transition-colors hover:bg-sand"
+                  className="rounded-xl border border-line px-4 py-2 text-sm transition-colors hover:bg-sand"
                 >
                   Изменить
                 </Link>
@@ -173,7 +173,7 @@ export default async function ProductsPage({
                     />
                     <button
                       type="submit"
-                      className="border border-line px-4 py-2 text-sm transition-colors hover:bg-sand"
+                      className="rounded-xl border border-line px-4 py-2 text-sm transition-colors hover:bg-sand"
                     >
                       {product.status === 'active' ? 'Спрятать' : 'Показать'}
                     </button>
@@ -184,7 +184,7 @@ export default async function ProductsPage({
                   <input type="hidden" name="id" value={product.id} />
                   <button
                     type="submit"
-                    className="border border-line px-4 py-2 text-sm text-text-muted transition-colors hover:border-[#b91c1c] hover:text-status-error"
+                    className="rounded-xl border border-line px-4 py-2 text-sm text-text-muted transition-colors hover:border-[#b91c1c] hover:text-status-error"
                   >
                     Удалить
                   </button>

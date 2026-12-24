@@ -78,7 +78,7 @@ export default async function AdminCompanyPage({
         </Link>
         <Link
           href="/admin/users"
-          className="press rounded-full bg-sand px-4 py-2 text-xs text-text transition-colors hover:bg-gold hover:text-white"
+          className="press rounded-xl bg-sand px-4 py-2 text-xs text-text transition-colors hover:bg-accent hover:text-white"
         >
           Аккаунт владельца
         </Link>
@@ -91,7 +91,7 @@ export default async function AdminCompanyPage({
             // eslint-disable-next-line @next/next/no-img-element
             <img src={company.logo_url} alt="" className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full items-center justify-center text-2xl font-semibold text-gold">
+            <div className="flex h-full items-center justify-center text-2xl font-semibold text-accent">
               {company.name.charAt(0)}
             </div>
           )}
@@ -108,7 +108,7 @@ export default async function AdminCompanyPage({
 
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
             {company.phone_public && (
-              <a href={telHref(company.phone_public)} className="text-gold hover:underline">
+              <a href={telHref(company.phone_public)} className="text-accent hover:underline">
                 {formatPhone(company.phone_public)}
               </a>
             )}
@@ -118,7 +118,7 @@ export default async function AdminCompanyPage({
                 href={`https://instagram.com/${company.instagram}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gold hover:underline"
+                className="text-accent hover:underline"
               >
                 Instagram
               </a>
@@ -132,7 +132,7 @@ export default async function AdminCompanyPage({
 
         <div className="flex flex-col items-end gap-3">
           <span
-            className={`rounded-full px-3 py-1 text-xs font-medium ${
+            className={`rounded-xl px-3 py-1 text-xs font-medium ${
               company.status === 'active'
                 ? 'bg-status-done/15 text-status-done'
                 : company.status === 'blocked'
@@ -150,7 +150,7 @@ export default async function AdminCompanyPage({
           {company.status === 'active' && (
             <Link
               href={`/company/${company.slug ?? company.company_id}`}
-              className="text-sm text-gold hover:underline"
+              className="text-sm text-accent hover:underline"
             >
               Открыть страницу →
             </Link>
@@ -198,7 +198,7 @@ export default async function AdminCompanyPage({
                   </span>
                   <span className="h-2 flex-1 overflow-hidden rounded-full bg-sand">
                     <span
-                      className="block h-full rounded-full bg-gold"
+                      className="block h-full rounded-full bg-accent"
                       style={{ width: `${share}%` }}
                       aria-hidden
                     />
@@ -213,7 +213,7 @@ export default async function AdminCompanyPage({
             {company.revenue_done > 0 && (
               <div className="mt-5 border-t border-line pt-4 text-sm text-text-muted">
                 Сумма завершённых заказов:{' '}
-                <strong className="text-gold">{formatPrice(company.revenue_done)}</strong>
+                <strong className="text-accent">{formatPrice(company.revenue_done)}</strong>
               </div>
             )}
           </div>
@@ -237,7 +237,7 @@ export default async function AdminCompanyPage({
               <input type="hidden" name="status" value="active" />
               <SubmitButton
                 pendingLabel="Одобряем…"
-                className="rounded-full bg-gold px-6 py-2.5 font-semibold text-white hover:bg-gold-deep"
+                className="rounded-xl bg-accent px-6 py-2.5 font-semibold text-white hover:bg-accent-deep"
               >
                 Одобрить и показать в каталоге
               </SubmitButton>
@@ -251,11 +251,11 @@ export default async function AdminCompanyPage({
               <input
                 name="note"
                 placeholder="Причина блокировки"
-                className="rounded-full bg-sand px-4 py-2.5 text-sm text-text outline-none placeholder:text-text-muted focus:ring-2 focus:ring-gold"
+                className="rounded-xl bg-sand px-4 py-2.5 text-sm text-text outline-none placeholder:text-text-muted focus:ring-2 focus:ring-accent"
               />
               <SubmitButton
                 pendingLabel="Блокируем…"
-                className="rounded-full bg-sand px-6 py-2.5 text-sm text-text-muted hover:bg-status-error hover:text-white"
+                className="rounded-xl bg-sand px-6 py-2.5 text-sm text-text-muted hover:bg-status-error hover:text-white"
               >
                 Заблокировать
               </SubmitButton>
@@ -268,7 +268,7 @@ export default async function AdminCompanyPage({
               <input type="hidden" name="status" value="pending" />
               <SubmitButton
                 pendingLabel="Снимаем…"
-                className="rounded-full bg-sand px-6 py-2.5 text-sm text-text hover:bg-gold hover:text-white"
+                className="rounded-xl bg-sand px-6 py-2.5 text-sm text-text hover:bg-accent hover:text-white"
               >
                 Снять блокировку — вернуть на проверку
               </SubmitButton>

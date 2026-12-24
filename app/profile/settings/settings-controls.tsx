@@ -17,14 +17,14 @@ function Segmented({
   busy?: boolean
 }) {
   return (
-    <div className={`flex gap-1 rounded-full bg-cream p-1 ${busy ? 'opacity-60' : ''}`}>
+    <div className={`flex gap-1 rounded-xl bg-cream p-1 ${busy ? 'opacity-60' : ''}`}>
       {options.map((option) => (
         <button
           key={option.value}
           type="button"
           onClick={() => onChange(option.value)}
-          className={`press flex-1 rounded-full px-4 py-2 text-sm transition-colors duration-200 ${
-            value === option.value ? 'bg-gold font-semibold text-white' : 'text-text-muted'
+          className={`press flex-1 rounded-xl px-4 py-2 text-sm transition-colors duration-200 ${
+            value === option.value ? 'bg-accent font-semibold text-white' : 'text-text-muted'
           }`}
         >
           {option.label}

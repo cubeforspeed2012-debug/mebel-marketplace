@@ -76,7 +76,7 @@ export function SupportChat({ signedInContact }: { signedInContact: string | nul
   }
 
   return (
-    <div className="rounded-[28px] border border-line bg-paper">
+    <div className="rounded-3xl border border-line bg-paper">
       {/* Переписка */}
       <div className="max-h-[60vh] space-y-3 overflow-y-auto p-4 sm:p-5">
         {messages.map((m, i) => (
@@ -84,7 +84,7 @@ export function SupportChat({ signedInContact }: { signedInContact: string | nul
             <div
               className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                 m.role === 'user'
-                  ? 'rounded-br-md bg-gold text-white'
+                  ? 'rounded-br-md bg-accent text-white'
                   : 'rounded-bl-md border border-line bg-cream text-text'
               }`}
             >
@@ -118,7 +118,7 @@ export function SupportChat({ signedInContact }: { signedInContact: string | nul
               key={q}
               type="button"
               onClick={() => send(q)}
-              className="press rounded-full border border-line bg-cream px-3.5 py-2 text-xs text-text transition-colors hover:border-gold"
+              className="press rounded-xl border border-line bg-cream px-3.5 py-2 text-xs text-text transition-colors hover:border-accent"
             >
               {q}
             </button>
@@ -141,13 +141,13 @@ export function SupportChat({ signedInContact }: { signedInContact: string | nul
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
                   placeholder="+998 90 123-45-67 или почта"
-                  className="min-w-0 flex-1 rounded-2xl border border-line bg-cream px-4 py-2.5 text-sm text-text outline-none focus:shadow-[0_0_0_2px_var(--gold)]"
+                  className="min-w-0 flex-1 rounded-2xl border border-line bg-cream px-4 py-2.5 text-sm text-text outline-none focus:shadow-[0_0_0_2px_var(--accent)]"
                 />
                 <button
                   type="button"
                   disabled={sending || !contact.trim()}
                   onClick={submitTicket}
-                  className="press rounded-2xl bg-gold px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+                  className="press rounded-2xl bg-accent px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
                 >
                   {sending ? 'Отправляем…' : 'Отправить'}
                 </button>
@@ -157,7 +157,7 @@ export function SupportChat({ signedInContact }: { signedInContact: string | nul
             <button
               type="button"
               onClick={() => setAskingContact(true)}
-              className="press w-full rounded-2xl border border-line px-4 py-2.5 text-sm font-semibold text-text transition-colors hover:border-gold hover:text-gold"
+              className="press w-full rounded-2xl border border-line px-4 py-2.5 text-sm font-semibold text-text transition-colors hover:border-accent hover:text-accent"
             >
               Помощник не помог — позвать администратора
             </button>
@@ -179,12 +179,12 @@ export function SupportChat({ signedInContact }: { signedInContact: string | nul
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Напишите вопрос…"
             maxLength={1200}
-            className="min-w-0 flex-1 rounded-2xl border border-line bg-cream px-4 py-3 text-sm text-text outline-none focus:shadow-[0_0_0_2px_var(--gold)]"
+            className="min-w-0 flex-1 rounded-2xl border border-line bg-cream px-4 py-3 text-sm text-text outline-none focus:shadow-[0_0_0_2px_var(--accent)]"
           />
           <button
             type="submit"
             disabled={pending || !draft.trim()}
-            className="press rounded-2xl bg-gold px-5 py-3 text-sm font-semibold text-white disabled:opacity-60"
+            className="press rounded-2xl bg-accent px-5 py-3 text-sm font-semibold text-white disabled:opacity-60"
           >
             Отправить
           </button>

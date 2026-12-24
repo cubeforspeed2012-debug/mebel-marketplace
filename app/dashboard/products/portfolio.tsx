@@ -68,7 +68,7 @@ export function Portfolio({ photos }: { photos: PortfolioPhoto[] }) {
 
           <SubmitButton
             pendingLabel="Загружаем…"
-            className="mt-4 rounded-full bg-gold px-7 py-3 font-semibold text-white hover:bg-gold-deep"
+            className="mt-4 rounded-xl bg-accent px-7 py-3 font-semibold text-white hover:bg-accent-deep"
           >
             Загрузить в портфолио
           </SubmitButton>

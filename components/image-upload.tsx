@@ -34,7 +34,7 @@ export function ImageUpload({
 
   return (
     <div>
-      <span className="mb-2 block text-xs font-semibold uppercase tracking-widest text-text-muted">
+      <span className="mb-2 block text-sm font-semibold text-text-muted">
         {label}
       </span>
 
@@ -55,7 +55,7 @@ export function ImageUpload({
         </div>
 
         <div className="flex flex-col items-start gap-2">
-          <label className="press inline-flex cursor-pointer items-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-deep">
+          <label className="press inline-flex cursor-pointer items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-deep">
             {shown ? 'Заменить фото' : 'Загрузить фото'}
             <input
               type="file"
