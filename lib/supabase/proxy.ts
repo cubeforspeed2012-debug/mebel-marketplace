@@ -69,12 +69,34 @@ export async function updateSession(request: NextRequest) {
   // тарифе он от такого напора замолкает. Сессию продлит настоящий переход.
   if (request.headers.get('next-router-prefetch') === '1') return response
 
+  /*
+   * Гость без куки входа: продлевать нечего, проверять некого. Отвечаем сразу,
+   * не спрашивая Supabase. Это большая часть посещений — гости и Google, —
+   * и на каждом из них раньше уходило время на разбор сессии. На бесплатном
+   * тарифе Cloudflare даёт на запрос считанные миллисекунды, и лишняя работа
+   * выливалась в ошибку 1102 вместо страницы.
+   */
+  const path = request.nextUrl.pathname
+  const hasAuthCookie = request.cookies
+    .getAll()
+    .some((c) => c.name.startsWith('sb-') && c.name.includes('auth-token') && !c.name.includes('code-verifier'))
+
+  if (!hasAuthCookie) {
+    if (PROTECTED.some((prefix) => path.startsWith(prefix))) {
+      const redirectUrl = request.nextUrl.clone()
+      redirectUrl.pathname = '/auth'
+      redirectUrl.search = ''
+      redirectUrl.searchParams.set('next', path)
+      return NextResponse.redirect(redirectUrl)
+    }
+    return response
+  }
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
   // Ключей нет — не роняем весь сайт. Каталог покажется, кабинет попросит войти.
   if (!url || !key) {
-    const path = request.nextUrl.pathname
     if (PROTECTED.some((prefix) => path.startsWith(prefix))) {
       const redirectUrl = request.nextUrl.clone()
       redirectUrl.pathname = '/auth'
@@ -106,7 +128,6 @@ export async function updateSession(request: NextRequest) {
   const { data, error } = await supabase.auth.getUser()
   const user = data.user
 
-  const path = request.nextUrl.pathname
   const needsAuth = PROTECTED.some((prefix) => path.startsWith(prefix))
 
   if (needsAuth && !user) {
@@ -116,11 +137,7 @@ export async function updateSession(request: NextRequest) {
     // 401 и 403 — другое дело: тут токен правда недействителен.
     const status = (error as { status?: number } | null)?.status
     const tokenRejected = status === 401 || status === 403
-    const hasSessionCookie = request.cookies
-      .getAll()
-      .some((c) => c.name.startsWith('sb-') && c.name.includes('auth-token') && !c.name.includes('code-verifier'))
-
-    if (!(error && hasSessionCookie && !tokenRejected)) {
+    if (!(error && !tokenRejected)) {
       const url = request.nextUrl.clone()
       url.pathname = '/auth'
       url.searchParams.set('next', path)
