@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { safePath } from '@/lib/safe-path'
-import { createClient } from '@/lib/supabase/server'
+import { clearSession, createClient } from '@/lib/supabase/server'
 
 /**
  * Сюда возвращает вход через Google и ссылки из писем.
@@ -39,6 +39,7 @@ export async function GET(request: NextRequest) {
 
           if (justCreated) {
             await supabase.auth.signOut()
+            await clearSession()
             return NextResponse.redirect(`${origin}/tg?error=no-account`)
           }
 

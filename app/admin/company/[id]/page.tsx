@@ -74,7 +74,7 @@ export default async function AdminCompanyPage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/admin" className="text-sm text-text-muted hover:text-text">
-          ← Все мастерские
+          Все мастерские
         </Link>
         <Link
           href="/admin/users"
@@ -234,6 +234,7 @@ export default async function AdminCompanyPage({
           {company.status !== 'active' && (
             <form action={setCompanyStatus}>
               <input type="hidden" name="id" value={company.company_id} />
+              <input type="hidden" name="back" value={`/admin/company/${company.company_id}`} />
               <input type="hidden" name="status" value="active" />
               <SubmitButton
                 pendingLabel="Одобряем…"
@@ -247,6 +248,7 @@ export default async function AdminCompanyPage({
           {company.status === 'active' && (
             <form action={setCompanyStatus} className="flex flex-wrap items-center gap-2">
               <input type="hidden" name="id" value={company.company_id} />
+              <input type="hidden" name="back" value={`/admin/company/${company.company_id}`} />
               <input type="hidden" name="status" value="blocked" />
               <input
                 name="note"
@@ -265,6 +267,7 @@ export default async function AdminCompanyPage({
           {company.status === 'blocked' && (
             <form action={setCompanyStatus}>
               <input type="hidden" name="id" value={company.company_id} />
+              <input type="hidden" name="back" value={`/admin/company/${company.company_id}`} />
               <input type="hidden" name="status" value="pending" />
               <SubmitButton
                 pendingLabel="Снимаем…"

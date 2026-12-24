@@ -39,9 +39,9 @@ const SECTIONS = [
     href: '/admin/support',
     label: 'Поддержка',
     icon: (
-      <svg viewBox="0 0 24 24" className="size-5" fill="none" strokeWidth={1.8} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <>
         <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5v-7Z" />
-      </svg>
+      </>
     ),
   },
   {
@@ -75,8 +75,11 @@ function Icon({ children }: { children: React.ReactNode }) {
   )
 }
 
+/** Сколько дел ждёт в разделе: адрес раздела → число */
+type Waiting = Record<string, number>
+
 /** Узкая лента слева — на компьютере она всегда на виду. */
-export function AdminRail({ pending = 0 }: { pending?: number }) {
+export function AdminRail({ waiting }: { waiting: Waiting }) {
   const isActive = useActiveSection()
 
   return (
@@ -106,9 +109,44 @@ export function AdminRail({ pending = 0 }: { pending?: number }) {
         >
           <Icon>{item.icon}</Icon>
 
-          {item.href === '/admin/approvals' && pending > 0 && (
+          {waiting[item.href] > 0 && (
             <span className="absolute -right-0.5 -top-0.5 flex min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[0.625rem] font-semibold text-white">
-              {pending}
+              {waiting[item.href]}
+            </span>
+          )}
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
+/**
+ * Полоса разделов на телефоне. Ленты слева там нет, а в нижнем меню место
+ * только на пять кнопок — до «Поддержки» с телефона было не добраться.
+ */
+export function AdminTabs({ waiting }: { waiting: Waiting }) {
+  const isActive = useActiveSection()
+
+  return (
+    <nav
+      aria-label="Разделы управления"
+      className="-mx-4 mb-6 flex gap-3.5 overflow-x-auto border-b border-line px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:hidden"
+    >
+      {SECTIONS.filter((item) => item.href.startsWith('/admin')).map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          className={`-mb-px flex min-h-11 shrink-0 items-center gap-1.5 border-b-[3px] text-sm ${
+            isActive(item.href)
+              ? 'border-accent font-semibold text-text'
+              : 'border-transparent text-text-muted'
+          }`}
+        >
+          {item.label}
+          {waiting[item.href] > 0 && (
+            <span className="rounded-full bg-accent px-1.5 text-xs font-semibold text-white">
+              {waiting[item.href]}
             </span>
           )}
         </Link>

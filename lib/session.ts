@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import { redirect } from 'next/navigation'
 import { createClient, getCurrentUser } from '@/lib/supabase/server'
 import type { Company } from '@/lib/types'
@@ -21,22 +22,23 @@ export async function requireUser(signInPath: string) {
   redirect(signInPath)
 }
 
-/** Пользователь кабинета вместе с его мастерской (если уже создана). */
-export async function getSellerContext() {
+/**
+ * Пользователь кабинета вместе с его мастерской (если уже создана).
+ * cache(): и рамка кабинета, и сама страница спрашивают одно и то же —
+ * пусть в базу уходит один вопрос, а не два.
+ */
+export const getSellerContext = cache(async () => {
   const supabase = await createClient()
   const user = await requireUser('/auth')
 
-  const { data: company } = await supabase
-    .from('companies')
-    .select('*')
-    .eq('owner_user_id', user.id)
-    .maybeSingle()
-
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('id, role, full_name, phone, onboarded')
-    .eq('id', user.id)
-    .maybeSingle()
+  const [{ data: company }, { data: profile }] = await Promise.all([
+    supabase.from('companies').select('*').eq('owner_user_id', user.id).maybeSingle(),
+    supabase
+      .from('profiles')
+      .select('id, role, full_name, phone, onboarded')
+      .eq('id', user.id)
+      .maybeSingle(),
+  ])
 
   // Вошёл через Google и ещё не представился — сначала знакомство
   if (profile && !profile.onboarded) redirect('/welcome?next=/dashboard')
@@ -47,10 +49,10 @@ export async function getSellerContext() {
     profile,
     company: (company as Company | null) ?? null,
   }
-}
+})
 
 /** Кабинет площадки: пускаем только администратора. */
-export async function requireAdmin() {
+export const requireAdmin = cache(async () => {
   const supabase = await createClient()
   const user = await requireUser('/auth?next=/admin')
 
@@ -63,4 +65,4 @@ export async function requireAdmin() {
   if (profile?.role !== 'admin') redirect('/dashboard')
 
   return { supabase, user, profile }
-}
+})

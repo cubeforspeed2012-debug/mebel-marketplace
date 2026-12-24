@@ -20,6 +20,10 @@ export async function createClient() {
           return cookieStore.getAll()
         },
         setAll(cookiesToSet) {
+          // Supabase просит стереть вход и тогда, когда просто был занят.
+          // Решает это proxy.ts, он видит причину, а «Выйти» стирает куки
+          // само, через clearSession().
+          if (cookiesToSet.every((c) => !c.value && !c.name.includes('code-verifier'))) return
           try {
             cookiesToSet.forEach(({ name, value, options }) =>
               cookieStore.set(name, value, { ...AUTH_COOKIE_OPTIONS, ...options }),
@@ -31,6 +35,14 @@ export async function createClient() {
       },
     },
   )
+}
+
+/** Стирает вход в этом браузере. Работает, даже если Supabase не отвечает. */
+export async function clearSession() {
+  const store = await cookies()
+  for (const cookie of store.getAll()) {
+    if (cookie.name.startsWith('sb-')) store.set(cookie.name, '', { path: '/', maxAge: 0 })
+  }
 }
 
 /**
@@ -51,24 +63,27 @@ export async function createClient() {
  * сервер сейчас занят.
  */
 export const getCurrentUser = cache(async () => {
+  const store = await cookies()
+  const hasSessionCookie = store
+    .getAll()
+    .some((c) => c.name.startsWith('sb-') && c.name.includes('auth-token') && !c.name.includes('code-verifier'))
+
+  // Гость: спрашивать не о ком, и время процессора на это не тратим
+  if (!hasSessionCookie) return { user: null, authUnavailable: false }
+
   const supabase = await createClient()
   const { data, error } = await supabase.auth.getUser()
 
   if (data.user) return { user: data.user, authUnavailable: false }
 
   // Куки входа лежат в браузере, а ответа нет — значит дело не в человеке.
-  const store = await cookies()
-  const hasSessionCookie = store
-    .getAll()
-    .some((c) => c.name.startsWith('sb-') && c.name.includes('auth-token') && !c.name.includes('code-verifier'))
-
   // 401/403 — токен правда недействителен, это честный выход.
   const status = (error as { status?: number } | null)?.status
   const tokenRejected = status === 401 || status === 403
 
   return {
     user: null,
-    authUnavailable: Boolean(error) && hasSessionCookie && !tokenRejected,
+    authUnavailable: Boolean(error) && !tokenRejected,
   }
 })
 

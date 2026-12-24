@@ -205,9 +205,9 @@ export default async function ApprovalsPage() {
         ) : (
           <div className="mt-4 space-y-4">
             {pendingProducts.map((product) => {
-              const photo = (product.product_images ?? [])
+              const [photo, ...more] = (product.product_images ?? [])
                 .slice()
-                .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))[0]
+                .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
 
               return (
                 <div key={product.id} className="rounded-3xl bg-paper p-5">
@@ -239,6 +239,23 @@ export default async function ApprovalsPage() {
                         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-muted">
                           {product.description.slice(0, 400)}
                         </p>
+                      )}
+
+                      {/* Все снимки: чужое фото чаще прячут вторым или третьим */}
+                      {more.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {more.map((image) => (
+                            <a key={image.url} href={image.url} target="_blank" rel="noopener noreferrer">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={image.url}
+                                alt="Ещё снимок работы"
+                                loading="lazy"
+                                className="size-16 rounded-xl object-cover"
+                              />
+                            </a>
+                          ))}
+                        </div>
                       )}
 
                       {/* Что сказала автопроверка — чтобы не перечитывать всё заново */}

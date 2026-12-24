@@ -4,7 +4,17 @@ import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { SITE_URL } from '@/lib/constants'
 import { escapeHtml, notifyTelegram } from '@/lib/telegram'
+import { safePath } from '@/lib/safe-path'
 import { requireAdmin } from '@/lib/session'
+
+/**
+ * База отказала — возвращаемся туда же и говорим об этом. Раньше отказ
+ * молча терялся: кнопка нажималась, а мастерская оставалась в очереди.
+ */
+function fail(formData: FormData, fallback: string): never {
+  const back = safePath(formData.get('back'), fallback)
+  redirect(`${back}?error=${encodeURIComponent('Не сохранилось. Обновите страницу и попробуйте ещё раз.')}`)
+}
 
 /** Одобрить, заблокировать или вернуть мастерскую на проверку. */
 export async function setCompanyStatus(formData: FormData) {
@@ -22,10 +32,13 @@ export async function setCompanyStatus(formData: FormData) {
     .eq('id', id)
     .maybeSingle()
 
-  await supabase
+  // select() возвращает изменённые строки: пусто — значит, база не пустила
+  const { data: saved, error } = await supabase
     .from('companies')
     .update({ status, moderation_note: note, updated_at: new Date().toISOString() })
     .eq('id', id)
+    .select('id')
+  if (error || !saved?.length) fail(formData, '/admin/approvals')
 
   /*
    * Мастер ждёт решения и проверять сайт каждый час не будет. Пишем ему
@@ -64,6 +77,7 @@ export async function setCompanyStatus(formData: FormData) {
   }
 
   revalidatePath('/admin')
+  revalidatePath('/admin/approvals')
   revalidatePath(`/admin/company/${id}`)
   revalidatePath('/catalog')
   revalidatePath('/companies')
@@ -90,7 +104,7 @@ export async function confirmPromotion(formData: FormData) {
   const startsAt = new Date()
   const endsAt = new Date(startsAt.getTime() + promo.hours * 60 * 60 * 1000)
 
-  await supabase
+  const { data: saved, error } = await supabase
     .from('promotions')
     .update({
       status: 'active',
@@ -98,6 +112,8 @@ export async function confirmPromotion(formData: FormData) {
       ends_at: endsAt.toISOString(),
     })
     .eq('id', id)
+    .select('id')
+  if (error || !saved?.length) fail(formData, '/admin')
 
   // Поднимаем в каталоге: либо конкретный товар, либо всю мастерскую
   if (promo.product_id) {
@@ -164,7 +180,7 @@ export async function setProductStatus(formData: FormData) {
 
   if (!id || !['active', 'hidden', 'pending'].includes(status)) return
 
-  await supabase
+  const { data: saved, error } = await supabase
     .from('products')
     .update({
       status,
@@ -175,6 +191,8 @@ export async function setProductStatus(formData: FormData) {
       updated_at: new Date().toISOString(),
     })
     .eq('id', id)
+    .select('id')
+  if (error || !saved?.length) fail(formData, '/admin/approvals')
 
   revalidatePath('/admin/approvals')
   revalidatePath('/catalog')
@@ -188,10 +206,12 @@ export async function closeSupportTicket(formData: FormData) {
   const note = String(formData.get('note') ?? '').trim() || null
   if (!id) return
 
-  await supabase
+  const { data: saved, error } = await supabase
     .from('support_tickets')
     .update({ status: 'done', admin_note: note, updated_at: new Date().toISOString() })
     .eq('id', id)
+    .select('id')
+  if (error || !saved?.length) fail(formData, '/admin/support')
 
   revalidatePath('/admin/support')
 }

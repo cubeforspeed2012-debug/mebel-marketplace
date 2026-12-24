@@ -1,3 +1,4 @@
+import { after } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { visitorTag } from '@/lib/visitor'
 
@@ -14,10 +15,10 @@ import { visitorTag } from '@/lib/visitor'
 export async function bumpViews(kind: 'site' | 'company' | 'product', id?: number) {
   try {
     const supabase = await createClient()
-    await supabase.rpc('bump_views', {
-      p_kind: kind,
-      p_id: id ?? null,
-      p_visitor: await visitorTag(),
+    const visitor = await visitorTag()
+    // Считаем уже после ответа: человеку незачем ждать нашу статистику
+    after(async () => {
+      await supabase.rpc('bump_views', { p_kind: kind, p_id: id ?? null, p_visitor: visitor })
     })
   } catch {
     // Счётчик недоступен — не беда, страница важнее.

@@ -1,0 +1,10 @@
+# Имена этих файлов меняются с каждой сборкой, поэтому телефон может держать
+# их у себя год. Раньше он на каждый переход переспрашивал про каждый файл.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Картинки оформления: имя не меняется, поэтому срок короче
+/textures/*
+  Cache-Control: public, max-age=604800
+/furniture/*
+  Cache-Control: public, max-age=604800

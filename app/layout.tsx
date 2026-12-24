@@ -13,7 +13,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 import { TabBar } from '@/components/tab-bar'
 import type { Dict } from '@/lib/i18n'
 import { getLocale } from '@/lib/locale'
-import { getDict } from '@/lib/i18n'
+import { clientDict, getDict } from '@/lib/i18n'
 import { SITE_URL } from '@/lib/constants'
 import { createClient, currentUser } from '@/lib/supabase/server'
 import './globals.css'
@@ -296,7 +296,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       {/* Отступ снизу — под нижнее меню: оно висит поверх и иначе закрыло бы подвал */}
       <body className="flex min-h-full flex-col font-sans pb-[calc(4rem+env(safe-area-inset-bottom))]">
-        <LocaleProvider dict={dict}>
+        <LocaleProvider dict={clientDict(dict)}>
           <Suspense fallback={null}>
             <RouteProgress />
           </Suspense>

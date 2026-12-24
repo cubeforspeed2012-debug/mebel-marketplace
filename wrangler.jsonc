@@ -3,7 +3,8 @@
   // Имя обязано совпадать с проектом в панели Cloudflare,
   // иначе сборка развернёт сайт под другим именем.
   "name": "mebel-marketplace",
-  "main": ".open-next/worker.js",
+  // Наш вход: отдаёт гостям готовые страницы из памяти, остальное — сайту
+  "main": "worker.ts",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // Служебный адрес вида mebel-marketplace.<аккаунт>.workers.dev включён,
@@ -57,12 +58,15 @@
     "enabled": true
   },
 
+  // Номер выкладки: по нему память страниц обновляется после каждой
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+
   // Ограничители запросов с одного адреса — счётчики ведёт Cloudflare,
   // проверка живёт в lib/rate-limit.ts. Защита от скриптов, которые
   // открывают страницы тысячами раз и кладут базу. Период бывает только
   // 10 или 60 секунд. namespace_id — просто уникальный номер счётчика.
   "ratelimits": [
-    { "name": "RATE_PAGES", "namespace_id": "1001", "simple": { "limit": 100, "period": 10 } },
+    { "name": "RATE_PAGES", "namespace_id": "1001", "simple": { "limit": 300, "period": 10 } },
     { "name": "RATE_WRITES", "namespace_id": "1002", "simple": { "limit": 40, "period": 60 } }
   ]
 }

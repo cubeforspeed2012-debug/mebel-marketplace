@@ -1,10 +1,9 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { safePath } from '@/lib/safe-path'
-import { createClient } from '@/lib/supabase/server'
+import { clearSession, createClient } from '@/lib/supabase/server'
 
 export type AuthState = { error?: string; message?: string }
 
@@ -152,12 +151,7 @@ export async function signOut() {
     // ниже всё равно вычистим
   }
 
-  const store = await cookies()
-  for (const cookie of store.getAll()) {
-    if (cookie.name.startsWith('sb-')) {
-      store.set(cookie.name, '', { path: '/', maxAge: 0 })
-    }
-  }
+  await clearSession()
 
   revalidatePath('/', 'layout')
   redirect('/')

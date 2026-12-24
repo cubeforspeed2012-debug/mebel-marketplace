@@ -2,6 +2,7 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { SITE_URL } from '@/lib/constants'
 import { tooManyRequests } from '@/lib/rate-limit'
+import { PREFETCH_HEADER } from '@/lib/prefetch'
 import { AUTH_COOKIE_OPTIONS } from './cookies'
 
 
@@ -54,6 +55,26 @@ function toCanonicalHost(request: NextRequest): URL | null {
   return url
 }
 
+/** Ключ входа истекает в ближайшие две минуты (или уже истёк). */
+function sessionExpiresSoon(request: NextRequest): boolean {
+  const parts = request.cookies
+    .getAll()
+    .filter((c) => /^sb-.+-auth-token(\.\d+)?$/.test(c.name))
+    .sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
+  if (!parts.length) return false
+
+  try {
+    const raw = parts.map((c) => c.value).join('')
+    const json = raw.startsWith('base64-')
+      ? atob(raw.slice(7).replace(/-/g, '+').replace(/_/g, '/'))
+      : raw
+    const { expires_at: expiresAt } = JSON.parse(json) as { expires_at?: number }
+    return !expiresAt || expiresAt * 1000 - Date.now() < 120_000
+  } catch {
+    return true
+  }
+}
+
 /** Страницы, куда пускаем только после входа. */
 const PROTECTED = ['/dashboard', '/admin', '/account']
 
@@ -77,7 +98,16 @@ export async function updateSession(request: NextRequest) {
   // страниц. Продлевать сессию на каждой такой заготовке незачем — это
   // десятки лишних вопросов к Supabase на один переход, и на бесплатном
   // тарифе он от такого напора замолкает. Сессию продлит настоящий переход.
-  if (request.headers.get('next-router-prefetch') === '1') return response
+  //
+  // Но если ключ входа вот-вот кончится, заготовку не делаем вовсе. Страница
+  // сама попросила бы у Supabase новый ключ, а сохранить его в браузер отсюда
+  // нельзя: старый уже погашен, новый потерян, и человека выкидывало бы.
+  // Пустой ответ браузер понимает как «заготовки нет» и откроет раздел обычно.
+  //
+  // Метку ставит worker.ts: свою собственную Next прячет от этого места.
+  if (request.headers.has(PREFETCH_HEADER)) {
+    return sessionExpiresSoon(request) ? new NextResponse(null, { status: 204 }) : response
+  }
 
   /*
    * Гость без куки входа: продлевать нечего, проверять некого. Отвечаем сразу,
@@ -115,6 +145,14 @@ export async function updateSession(request: NextRequest) {
     return response
   }
 
+  /*
+   * Когда продлить вход не вышло, библиотека Supabase стирает куки — и делает
+   * это, даже если сервер просто ответил «слишком много запросов». Человек
+   * терял вход на ровном месте. Поэтому стирание сначала придерживаем
+   * и выполняем, только когда Supabase прямо сказал, что вход недействителен.
+   */
+  let erase: (() => void) | null = null
+
   const supabase = createServerClient(
     url,
     key,
@@ -125,11 +163,15 @@ export async function updateSession(request: NextRequest) {
           return request.cookies.getAll()
         },
         setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
-          response = NextResponse.next({ request })
-          cookiesToSet.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, { ...AUTH_COOKIE_OPTIONS, ...options }),
-          )
+          const apply = () => {
+            cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
+            response = NextResponse.next({ request })
+            cookiesToSet.forEach(({ name, value, options }) =>
+              response.cookies.set(name, value, { ...AUTH_COOKIE_OPTIONS, ...options }),
+            )
+          }
+          if (cookiesToSet.every(({ value }) => !value)) erase = apply
+          else apply()
         },
       },
     },
@@ -138,21 +180,24 @@ export async function updateSession(request: NextRequest) {
   const { data, error } = await supabase.auth.getUser()
   const user = data.user
 
+  const authStatus = (error as { status?: number } | null)?.status ?? 0
+  const authBusy = Boolean(error) && (authStatus === 0 || authStatus === 429 || authStatus >= 500)
+  if (!authBusy) (erase as (() => void) | null)?.()
+
   const needsAuth = PROTECTED.some((prefix) => path.startsWith(prefix))
 
-  if (needsAuth && !user) {
-    // Supabase молчит (занят, оборвалась сеть), а куки входа на месте —
-    // человек вошёл, просто ответа сейчас нет. Выгонять его на регистрацию
-    // нельзя: он решит, что аккаунт пропал, и уйдёт навсегда.
-    // 401 и 403 — другое дело: тут токен правда недействителен.
-    const status = (error as { status?: number } | null)?.status
-    const tokenRejected = status === 401 || status === 403
-    if (!(error && !tokenRejected)) {
-      const url = request.nextUrl.clone()
-      url.pathname = '/auth'
-      url.searchParams.set('next', path)
-      return NextResponse.redirect(url)
-    }
+  // Supabase молчит (занят, оборвалась сеть), а куки входа на месте —
+  // человек вошёл, просто ответа сейчас нет. Выгонять его на регистрацию
+  // нельзя: он решит, что аккаунт пропал, и уйдёт навсегда.
+  if (needsAuth && !user && !authBusy) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/auth'
+    url.search = ''
+    url.searchParams.set('next', path)
+    const redirect = NextResponse.redirect(url)
+    // Недействительный вход стираем и здесь, иначе он вернётся со следующей страницей
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie))
+    return redirect
   }
 
   return response

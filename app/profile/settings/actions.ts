@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { createClient } from '@/lib/supabase/server'
+import { clearSession, createClient } from '@/lib/supabase/server'
 
 /** Удаление своего аккаунта. Возврата нет — поэтому спрашиваем подтверждение в окне. */
 export async function deleteOwnAccount() {
@@ -20,6 +20,7 @@ export async function deleteOwnAccount() {
   }
 
   await supabase.auth.signOut()
+  await clearSession()
   revalidatePath('/', 'layout')
   redirect('/?deleted=1')
 }

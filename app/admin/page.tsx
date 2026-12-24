@@ -59,7 +59,7 @@ function Stat({
 }) {
   return (
     <div
-      className={`rounded-3xl p-5 transition-transform duration-200 hover:-translate-y-0.5 ${
+      className={`rounded-3xl p-4 sm:p-5 ${
         highlight ? 'bg-accent text-white' : 'bg-paper text-text'
       }`}
     >
@@ -112,7 +112,7 @@ export default async function AdminPage({
 
   const since = new Date(Date.now() - 13 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
 
-  const [overviewResult, companiesResult, promotionsResult, visitsResult] = await Promise.all([
+  const [overviewResult, companiesResult, promotionsResult, visitsResult, worksResult] = await Promise.all([
     supabase.rpc('admin_overview'),
     supabase.rpc('admin_company_stats'),
     supabase
@@ -122,12 +122,14 @@ export default async function AdminPage({
       .order('created_at', { ascending: false })
       .limit(50),
     supabase.from('site_visits').select('day, views').gte('day', since).order('day'),
+    supabase.from('products').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
   ])
 
   const overview = (overviewResult.data?.[0] ?? null) as Overview | null
   const allCompanies = (companiesResult.data ?? []) as CompanyStats[]
   const companies = filter ? allCompanies.filter((c) => c.status === filter) : allCompanies
   const promotions = promotionsResult.data ?? []
+  const waiting = (overview?.companies_pending ?? 0) + (worksResult.count ?? 0)
 
   // Воронка по всей площадке — складываем счётчики мастерских
   const sum = (pick: (c: CompanyStats) => number) => allCompanies.reduce((t, c) => t + pick(c), 0)
@@ -156,12 +158,12 @@ export default async function AdminPage({
       <div>
         <h1 className="text-2xl font-semibold text-text sm:text-3xl">Привет, {name}</h1>
         <p className="mt-2 text-sm text-text-muted">
-          Вся площадка перед вами: посещения, мастерские и заявки.
+          Посещения, мастерские и заявки по всей площадке.
         </p>
       </div>
 
       {/* Сводка */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <Stat
           label="Просмотров сегодня"
           value={overview?.views_today ?? 0}
@@ -200,10 +202,10 @@ export default async function AdminPage({
               href="/admin/approvals"
               className="rounded-3xl bg-paper p-5 transition-colors hover:bg-sand"
             >
-              <div className="font-semibold text-text">Одобрение мастерских</div>
+              <div className="font-semibold text-text">Одобрение</div>
               <p className="mt-1.5 text-sm leading-relaxed text-text-muted">
-                {(overview?.companies_pending ?? 0) > 0
-                  ? `Ждут решения: ${overview?.companies_pending}`
+                {waiting > 0
+                  ? `Ждут решения: мастерских ${overview?.companies_pending ?? 0}, работ ${worksResult.count ?? 0}`
                   : 'Очередь разобрана'}
               </p>
             </Link>
@@ -245,7 +247,7 @@ export default async function AdminPage({
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-1">
           <Funnel label="Новые заявки" value={newOrders} caption="ждут звонка мастера" tone="blue" />
           <Funnel label="В работе" value={inWork} caption="замер, договор, производство" tone="orange" />
           <Link href="/admin/approvals" className="block">
@@ -268,7 +270,7 @@ export default async function AdminPage({
             {promotions.map((promo) => (
               <div
                 key={promo.id}
-                className="flex flex-wrap items-center gap-4 rounded-2xl bg-paper p-4"
+                className="flex flex-wrap items-center gap-4 rounded-2xl bg-sand p-4"
               >
                 <div className="min-w-0 flex-1">
                   <div className="font-semibold text-text">
@@ -332,7 +334,7 @@ export default async function AdminPage({
           </div>
         ) : (
           <div className="mt-5 overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-sm">
+            <table className="stack-table w-full lg:min-w-[760px] text-left text-sm">
               <thead className="text-xs text-text-muted">
                 <tr>
                   <th className="px-4 py-3 font-normal">Мастерская</th>
@@ -376,10 +378,10 @@ export default async function AdminPage({
                         {STATUS_LABEL[company.status]}
                       </span>
                     </td>
-                    <td className="px-4 py-4 text-right text-text">{company.views_count}</td>
-                    <td className="px-4 py-4 text-right text-text">{company.products_count}</td>
-                    <td className="px-4 py-4 text-right text-text">{company.clients_count}</td>
-                    <td className="px-4 py-4 text-right text-text">
+                    <td data-label="Просмотры" className="px-4 py-4 text-right text-text">{company.views_count}</td>
+                    <td data-label="Мебель" className="px-4 py-4 text-right text-text">{company.products_count}</td>
+                    <td data-label="Клиенты" className="px-4 py-4 text-right text-text">{company.clients_count}</td>
+                    <td data-label="Заявки" className="px-4 py-4 text-right text-text">
                       {company.orders_count}
                       {company.new_orders > 0 && (
                         <span className="ml-1.5 rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-white">

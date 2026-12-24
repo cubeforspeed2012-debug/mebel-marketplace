@@ -46,9 +46,9 @@ function shortDate(value: string | null) {
 export default async function AdminUsersPage({
   searchParams,
 }: {
-  searchParams: Promise<{ role?: string; ok?: string; error?: string }>
+  searchParams: Promise<{ role?: string }>
 }) {
-  const { role: filter, ok, error } = await searchParams
+  const { role: filter } = await searchParams
   const { supabase, user: me } = await requireAdmin()
 
   const { data } = await supabase.rpc('admin_users')
@@ -69,20 +69,6 @@ export default async function AdminUsersPage({
           Все, кто зарегистрирован на площадке. Отсюда можно закрыть вход или удалить аккаунт.
         </p>
       </div>
-
-      {ok === 'block' && (
-        <p className="rounded-2xl bg-[#4b9d63]/15 px-4 py-3 text-sm text-[#7fd39a]">
-          Готово, доступ изменён.
-        </p>
-      )}
-      {ok === 'delete' && (
-        <p className="rounded-2xl bg-[#4b9d63]/15 px-4 py-3 text-sm text-[#7fd39a]">
-          Аккаунт удалён вместе с его мастерской.
-        </p>
-      )}
-      {error && (
-        <p className="rounded-2xl bg-[#b91c1c]/15 px-4 py-3 text-sm text-[#f0908f]">{error}</p>
-      )}
 
       <section className="rounded-3xl bg-paper p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -116,7 +102,7 @@ export default async function AdminUsersPage({
           </div>
         ) : (
           <div className="mt-5 overflow-x-auto">
-            <table className="w-full min-w-[860px] text-left text-sm">
+            <table className="stack-table w-full lg:min-w-[860px] text-left text-sm">
               <thead className="text-xs text-text-muted">
                 <tr>
                   <th className="px-4 py-3 font-normal">Человек</th>
@@ -145,7 +131,7 @@ export default async function AdminUsersPage({
                             <div className="font-semibold text-text">
                               {user.full_name ?? 'Без имени'}
                               {blocked && (
-                                <span className="ml-2 rounded-full bg-[#b91c1c]/20 px-2 py-0.5 text-xs font-medium text-[#f0908f]">
+                                <span className="ml-2 rounded-full bg-status-error/15 px-2 py-0.5 text-xs font-medium text-status-error">
                                   Заблокирован
                                 </span>
                               )}
@@ -172,7 +158,7 @@ export default async function AdminUsersPage({
                         </span>
                       </td>
 
-                      <td className="px-4 py-4">
+                      <td className={`px-4 py-4 ${user.company_id ? '' : 'max-lg:hidden'}`}>
                         {user.company_id ? (
                           <Link
                             href={`/admin/company/${user.company_id}`}
@@ -188,8 +174,8 @@ export default async function AdminUsersPage({
                         )}
                       </td>
 
-                      <td className="px-4 py-4 text-text-muted">{shortDate(user.created_at)}</td>
-                      <td className="px-4 py-4 text-text-muted">
+                      <td data-label="Регистрация" className="px-4 py-4 text-text-muted">{shortDate(user.created_at)}</td>
+                      <td data-label="Последний вход" className="px-4 py-4 text-text-muted">
                         {shortDate(user.last_sign_in_at)}
                       </td>
 
@@ -199,6 +185,7 @@ export default async function AdminUsersPage({
                           name={user.full_name ?? user.email ?? 'аккаунт'}
                           blocked={blocked}
                           canManage={user.user_id !== me.id && user.role !== 'admin'}
+                          isMe={user.user_id === me.id}
                         />
                       </td>
                     </tr>
