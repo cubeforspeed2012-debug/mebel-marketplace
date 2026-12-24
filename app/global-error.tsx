@@ -16,8 +16,8 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: '#eef1f7',
-          color: '#10163a',
+          background: '#ebeae6',
+          color: '#1d1f25',
           fontFamily: 'system-ui, -apple-system, sans-serif',
           textAlign: 'center',
           padding: '24px',
@@ -35,7 +35,7 @@ export default function GlobalError({ reset }: { error: Error; reset: () => void
             type="button"
             onClick={reset}
             style={{
-              background: '#2238c4',
+              background: '#27418f',
               color: '#fff',
               border: 0,
               borderRadius: '8px',

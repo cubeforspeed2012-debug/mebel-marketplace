@@ -38,7 +38,7 @@ export default async function FavoritesPage() {
 
       {products.length === 0 ? (
         <div className="rounded-3xl bg-paper p-10 text-center">
-          <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-56" />
+          <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-full max-w-sm" />
           <p className="mt-5 text-text-muted">
             Здесь будет мебель, которую вы отметили сердечком.
           </p>
@@ -50,7 +50,7 @@ export default async function FavoritesPage() {
           </Link>
         </div>
       ) : (
-        <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} favorite />
           ))}

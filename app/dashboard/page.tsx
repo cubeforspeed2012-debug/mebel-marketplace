@@ -141,7 +141,7 @@ export default async function DashboardPage() {
         <div className="mb-4 flex items-center justify-between gap-3">
           <h2 className="display text-lg text-text">Последние заявки</h2>
           <Link href="/dashboard/orders" className="text-sm font-semibold text-accent hover:underline">
-            Все заказы →
+            Все заказы
           </Link>
         </div>
 

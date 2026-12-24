@@ -154,7 +154,7 @@ export default async function AdminPage({
     <div className="space-y-6">
       {/* Приветствие */}
       <div>
-        <h1 className="text-2xl font-semibold text-text sm:text-3xl">Привет, {name} 👋</h1>
+        <h1 className="text-2xl font-semibold text-text sm:text-3xl">Привет, {name}</h1>
         <p className="mt-2 text-sm text-text-muted">
           Вся площадка перед вами: посещения, мастерские и заявки.
         </p>

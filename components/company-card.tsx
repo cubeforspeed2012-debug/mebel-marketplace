@@ -12,7 +12,7 @@ export function CompanyCard({ company }: { company: Company }) {
   return (
     <Link
       href={`/company/${company.slug ?? company.id}`}
-      className="lift edged flex gap-4 overflow-hidden rounded-[var(--radius)] border border-line bg-paper p-5"
+      className="lift flex gap-4 overflow-hidden rounded-[var(--radius)] border border-line bg-paper p-5"
     >
       <div className="size-16 shrink-0 overflow-hidden rounded-[var(--radius)] bg-cream">
         {company.logo_url ? (
@@ -31,7 +31,7 @@ export function CompanyCard({ company }: { company: Company }) {
       </div>
 
       <div className="min-w-0 flex-1">
-        <h3 className="truncate font-semibold text-text">{company.name}</h3>
+        <h3 className="display truncate text-lg text-text">{company.name}</h3>
 
         <div className="eyebrow mt-1">
           {company.work_type && dict.workTypes[company.work_type]}

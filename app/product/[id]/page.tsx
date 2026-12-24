@@ -331,7 +331,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
                 href={`/company/${company.slug ?? company.id}`}
                 className="press mt-4 block rounded-xl bg-sand px-5 py-3 text-center text-sm font-semibold text-text transition-colors hover:bg-accent hover:text-white"
               >
-                {dict.product.portfolio} →
+                {dict.product.portfolio}
               </Link>
             </div>
           )}
@@ -354,10 +354,10 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
               href={`/company/${company.slug ?? company.id}`}
               className="text-sm font-semibold text-accent hover:underline"
             >
-              {dict.product.portfolio} →
+              {dict.product.portfolio}
             </Link>
           </div>
-          <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
             {others.map((item) => (
               <ProductCard key={item.id} product={item} favorite={favorites.has(item.id)} />
             ))}

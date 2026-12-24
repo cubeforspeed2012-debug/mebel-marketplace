@@ -140,14 +140,14 @@ export default async function CompaniesPage({
 
         <div className="mt-12">
           {companies.length > 0 ? (
-            <div className="stagger grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               {companies.map((company) => (
                 <CompanyCard key={company.id} company={company} />
               ))}
             </div>
           ) : (
             <div className="rounded-[var(--radius)] border border-dashed border-line bg-paper p-14 text-center">
-              <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-56" />
+              <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-full max-w-sm" />
               <p className="mt-5 text-text-muted">{dict.companies.empty}</p>
               <Link
                 href="/dashboard"

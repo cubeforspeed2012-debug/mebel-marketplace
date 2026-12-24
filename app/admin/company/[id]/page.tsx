@@ -152,7 +152,7 @@ export default async function AdminCompanyPage({
               href={`/company/${company.slug ?? company.company_id}`}
               className="text-sm text-accent hover:underline"
             >
-              Открыть страницу →
+              Открыть страницу
             </Link>
           )}
         </div>

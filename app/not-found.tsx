@@ -9,7 +9,7 @@ import { FurniturePicture } from '@/components/furniture-picture'
 export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-20 text-center">
-      <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-56" />
+      <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-full max-w-sm" />
 
       <h1 className="display mt-8 text-2xl text-text">Такой страницы нет</h1>
 

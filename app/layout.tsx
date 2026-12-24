@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
-import { Geologica, Golos_Text } from 'next/font/google'
+import { Bitter, Golos_Text } from 'next/font/google'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { HeaderNav } from '@/components/header-nav'
@@ -23,8 +23,8 @@ const golos = Golos_Text({
   subsets: ['latin', 'cyrillic'],
 })
 
-const geologica = Geologica({
-  variable: '--font-geologica',
+const bitter = Bitter({
+  variable: '--font-bitter',
   subsets: ['latin', 'cyrillic'],
   weight: ['700', '800'],
 })
@@ -32,7 +32,7 @@ const geologica = Geologica({
 // Тема светлая — иначе браузер с «тёмным режимом» перекрашивает сайт сам
 export const viewport = {
   colorScheme: 'light' as const,
-  themeColor: '#ffffff',
+  themeColor: '#f8f7f3',
 }
 
 export const metadata: Metadata = {
@@ -126,7 +126,7 @@ function Header({
 
 function Footer({ dict }: { dict: Dict }) {
   return (
-    <footer data-theme="dark" className="border-t-4 border-oak bg-ink-deep text-text-muted">
+    <footer data-theme="dark" className="cap bg-ink-deep text-text-muted">
       <div className="mx-auto max-w-6xl px-4 py-14">
         <div className="grid gap-10 sm:grid-cols-[2fr_1fr_1fr]">
           <div>
@@ -163,7 +163,7 @@ function Footer({ dict }: { dict: Dict }) {
               </li>
               <li>
                 <Link href="/support" className="transition-colors hover:text-text">
-                  Поддержка
+                  {dict.code === 'uz' ? 'Yordam' : 'Поддержка'}
                 </Link>
               </li>
               <li>
@@ -292,7 +292,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang={locale}
       data-theme={theme}
-      className={`${golos.variable} ${geologica.variable} h-full antialiased`}
+      className={`${golos.variable} ${bitter.variable} h-full antialiased`}
     >
       {/* Отступ снизу — под нижнее меню: оно висит поверх и иначе закрыло бы подвал */}
       <body className="flex min-h-full flex-col font-sans pb-[calc(4rem+env(safe-area-inset-bottom))]">

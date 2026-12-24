@@ -32,7 +32,7 @@ async function getHomeData() {
         .eq('status', 'active')
         .order('boosted_until', { ascending: false, nullsFirst: false })
         .order('created_at', { ascending: false })
-        .limit(12),
+        .limit(13),
     ])
 
     return {
@@ -85,18 +85,19 @@ export default async function HomePage() {
         </div>
 
         {products.length > 0 ? (
-          <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {products.map((product) => (
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
+            {products.map((product, index) => (
               <ProductCard
                 key={product.id}
                 product={product}
                 favorite={favorites.has(product.id)}
+                large={index === 0}
               />
             ))}
           </div>
         ) : (
           <div className="rounded-3xl border border-dashed border-line bg-paper p-12 text-center">
-            <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-56" />
+            <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-full max-w-sm" />
             <p className="mt-5 text-text-muted">{dict.home.empty}</p>
             <Link
               href="/dashboard"
@@ -133,7 +134,7 @@ export default async function HomePage() {
               <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <Link
                   href="/auth?role=buyer"
-                  className="press rounded-xl bg-white px-6 py-3.5 font-semibold text-[#17289a]"
+                  className="press rounded-xl bg-[#fcfbf8] px-6 py-3.5 font-semibold text-[#1b2f6c]"
                 >
                   {dict.home.buyAction}
                 </Link>

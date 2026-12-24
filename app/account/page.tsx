@@ -124,7 +124,7 @@ export default async function AccountPage() {
                     href={`/company/${order.companies.slug ?? order.companies.id}`}
                     className="text-sm font-semibold text-accent-deep hover:underline"
                   >
-                    Мастер →
+                    Мастер
                   </Link>
                 )}
               </div>

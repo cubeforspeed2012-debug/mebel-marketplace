@@ -6,7 +6,7 @@ import type { Dict } from '@/lib/i18n'
  * Первый экран — шкаф, который делают наши мастера.
  *
  * Это меню: дверцы при заходе распахиваются и остаются открытыми, внутри
- * стоит мебель раздела. Два ящика внизу — готовая мебель и мебель на заказ,
+ * видна комната раздела. Два ящика внизу — готовая мебель и мебель на заказ,
  * открытая полка — поиск. Скрипта нет, четыре картинки весят меньше
  * одного фото с телефона.
  */
@@ -23,7 +23,7 @@ export function CabinetWall({
         {/* Большой глухой фасад: что это за место и поиск */}
         <div className="front flex flex-col justify-between px-4 pb-4 pt-7 sm:px-8 sm:pt-10 lg:justify-center lg:py-8">
           <div>
-            <h1 className="display text-[2.125rem] leading-[1.02] text-text sm:text-5xl lg:text-[2.125rem] xl:text-[3rem]">
+            <h1 className="display text-[2.125rem] leading-[1.06] text-text sm:text-5xl lg:text-[2.125rem] xl:text-[3rem]">
               {dict.home.titleTop} <span className="block">{dict.home.titleAccent}</span>
             </h1>
             <p className="mt-4 hidden max-w-md leading-relaxed text-text-muted sm:block">
@@ -31,7 +31,7 @@ export function CabinetWall({
             </p>
           </div>
 
-          <form action="/catalog" className="oak-inside mt-6 flex gap-1.5 rounded-[4px] p-2.5 sm:gap-2 sm:p-3.5 lg:mt-10">
+          <form action="/catalog" className="oak-inside mt-6 flex gap-1.5 p-2.5 sm:gap-2 sm:p-3.5 lg:mt-10">
             <input
               type="search"
               name="q"
@@ -60,12 +60,14 @@ export function CabinetWall({
                 href={`/catalog?category=${category.slug}`}
                 className="niche flex flex-col"
               >
-                <span className="niche-room oak-inside relative block h-36 sm:h-52" aria-hidden>
-                  <FurniturePicture
-                    slug={category.slug}
-                    priority
-                    className={`niche-item absolute bottom-[5%] h-[92%] w-[76%] object-contain object-bottom ${right ? 'left-[3%]' : 'right-[3%]'}`}
-                  />
+                <span className="niche-room relative block h-36 sm:h-60" aria-hidden>
+                  <span className="niche-view">
+                    <FurniturePicture
+                      slug={category.slug}
+                      priority
+                      className={`niche-item h-full w-full object-cover ${right ? 'object-[35%_45%]' : 'object-[45%_42%]'}`}
+                    />
+                  </span>
                   <span
                     className={`front door ${right ? 'door-right' : ''}`}
                     style={{ animationDelay: delay }}

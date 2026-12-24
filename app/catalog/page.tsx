@@ -196,7 +196,7 @@ function FilterChip({
   return (
     <Link
       href={href}
-      className={`press rounded-[var(--radius)] border px-4 py-2 text-sm transition-colors duration-200 ${
+      className={`press relative overflow-hidden rounded-[var(--radius)] border px-4 py-2 text-sm transition-colors duration-200 ${
         active
           ? 'border-accent bg-accent font-semibold text-white'
           : 'border-line bg-paper text-text-muted hover:border-accent hover:text-accent'
@@ -277,8 +277,13 @@ export default async function CatalogPage({
                   href={filterHref(params, 'category', category.slug)}
                   active={params.category === category.slug}
                 >
-                  <span className="-mx-2 flex h-full items-center gap-2.5 leading-tight">
-                    <FurniturePicture slug={category.slug} priority className="h-9 w-12 shrink-0 object-contain" />
+                  <span className="flex h-full min-h-10 items-center pl-14 leading-tight">
+                    <FurniturePicture
+                      slug={category.slug}
+                      priority
+                      sizes="72px"
+                      className="absolute inset-y-0 left-0 h-full w-16 object-cover"
+                    />
                     {category.name}
                   </span>
                 </FilterChip>
@@ -394,7 +399,7 @@ export default async function CatalogPage({
         <div className="mt-8">
           {products.length > 0 ? (
             <>
-              <div className="stagger grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 {products.map((product) => (
                   <ProductCard
                 key={product.id}
@@ -406,7 +411,7 @@ export default async function CatalogPage({
             </>
           ) : (
             <div className="rounded-[var(--radius)] border border-dashed border-line bg-paper p-14 text-center">
-              <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-56" />
+              <FurniturePicture slug="bedroom-living" className="mx-auto h-auto w-full max-w-sm" />
               <p className="mt-5 text-text-muted">{dict.catalog.empty}</p>
               <Link
                 href="/catalog"
