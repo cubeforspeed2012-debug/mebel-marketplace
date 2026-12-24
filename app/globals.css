@@ -499,7 +499,7 @@ select {
    и движение не дёргается, пока страница загружается */
 .intro { display: none; }
 [data-intro] .intro {
-  --m: min(30vw, 21vh, 190px); /* ширина половины буквы */
+  --u: calc(min(44vw, 30vh, 300px) / 120); /* буква «М» — 120 таких долей */
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -532,24 +532,45 @@ select {
   background: linear-gradient(90deg, rgb(4 7 22 / 0.42), transparent 75%);
 }
 .intro-door-right::after { transform: scaleX(-1); }
+/* Точка отсчёта надписи — середина «М», она стоит на стыке дверец.
+   Рисуем крупно и уменьшаем: наоборот на айфоне выходило бы мутно */
+.intro-sign {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  z-index: 1; /* над тенью дверцы: надпись остаётся белой */
+  width: 0;
+  height: 0;
+  transform: translateX(calc(var(--u) * -69.7)) scale(0.5);
+}
+.intro-door-right .intro-sign { left: 0; }
 .intro-half {
   position: absolute;
-  right: 0;
-  top: 50%;
-  width: var(--m);
-  margin-top: calc(var(--m) * -0.8);
+  left: calc(var(--u) * -60);
+  top: calc(var(--u) * -50);
+  width: calc(var(--u) * 60);
   fill: #fcfbf8;
   overflow: visible;
   filter: drop-shadow(0 2px 2px rgb(5 9 28 / 0.45));
 }
-.intro-door-right .intro-half { right: auto; left: 0; scale: -1 1; }
+.intro-flip { position: absolute; scale: -1 1; }
+/* Окошко за «М». Оно едет вправо, а слово внутри почти стоит на месте, поэтому
+   буквы открываются по порядку: Me, Meb, Mebel. Край окошка мягкий */
+.intro-ebel {
+  position: absolute;
+  left: calc(var(--u) * 54);
+  top: calc(var(--u) * -63);
+  width: calc(var(--u) * 335);
+  overflow: hidden; /* левее «М» слово не показываем: иначе оно видно в прорезях буквы */
+}
+.intro-window { overflow: hidden; mask-image: linear-gradient(90deg, #000 86%, transparent); }
+.intro-ebel svg { display: block; width: calc(var(--u) * 285); fill: #fcfbf8; filter: drop-shadow(0 2px 2px rgb(5 9 28 / 0.45)); }
 .intro-wedge {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(var(--m) * 0.85);
-  height: calc(var(--m) * 0.7333);
-  margin: calc(var(--m) * -0.95) 0 0 calc(var(--m) * -0.425);
+  left: calc(var(--u) * -25.5);
+  top: calc(var(--u) * -59);
+  width: calc(var(--u) * 51);
+  height: calc(var(--u) * 44);
   filter: drop-shadow(0 3px 3px rgb(5 9 28 / 0.5));
 }
 .intro-wedge span {
@@ -559,27 +580,33 @@ select {
   background: linear-gradient(rgb(255 236 200 / 0.28), transparent 12%), url(/textures/oak.webp) 40px 20px / 420px, #d7a468;
 }
 
-[data-intro="play"] .intro-half { animation: intro-board 0.42s cubic-bezier(0.3, 0, 0.15, 1) backwards, intro-spread 0.3s 0.6s ease-out, intro-spread 0.34s 0.84s ease-out; }
-[data-intro="play"] .intro-wedge { animation: intro-wedge 0.62s 0.32s both; }
+[data-intro="play"] .intro-half { animation: intro-board 0.4s cubic-bezier(0.3, 0, 0.15, 1) backwards, intro-spread 0.3s 0.54s ease-out; }
+[data-intro="play"] .intro-wedge { animation: intro-wedge 0.5s 0.24s both; }
+[data-intro="play"] .intro-sign { animation: intro-word 0.62s 0.72s cubic-bezier(0.5, 0, 0.15, 1) backwards; }
+[data-intro="play"] .intro-window { animation: intro-window 0.72s 0.82s cubic-bezier(0.45, 0, 0.2, 1) backwards; }
+[data-intro="play"] .intro-ebel svg { animation: intro-ebel 0.72s 0.82s cubic-bezier(0.45, 0, 0.2, 1) backwards; }
 /* Дверцы разделов на главной ждут, пока откроются большие */
 [data-intro="play"] .door { animation-play-state: paused; }
 
-[data-intro="open"] .intro-wedge { animation: intro-wedge-out 0.3s cubic-bezier(0.5, 0, 0.9, 0.5) forwards; }
-[data-intro="open"] .intro-door { animation: intro-open 0.72s 0.16s cubic-bezier(0.55, 0, 0.2, 1) forwards; }
+[data-intro="open"] .intro-door { animation: intro-open 0.75s cubic-bezier(0.55, 0, 0.2, 1) forwards; }
 [data-intro="open"] .intro-door-right { animation-name: intro-open-right; }
-[data-intro="open"] .intro::before { opacity: 0; transition: opacity 0.4s 0.2s; }
+[data-intro="open"] .intro::before { opacity: 0; transition: opacity 0.4s 0.05s; }
 [data-intro="open"] .intro { pointer-events: none; }
 
 /* Доска приезжает со своей стороны (правая отражена, поэтому кадры общие) */
 @keyframes intro-board { from { transform: translateX(calc(-50vw - 20px)); } }
 /* Клин вошёл — доски на волос разошлись и сели обратно */
 @keyframes intro-spread { 30% { transform: translateX(-2.5px); } }
-/* Падает, застревает на полпути, второй удар добивает */
+/* Падает на место и чуть отскакивает */
 @keyframes intro-wedge {
-  0% { transform: translateY(-70vh); animation-timing-function: cubic-bezier(0.6, 0, 1, 0.8); }
-  46%, 74% { transform: translateY(-22%); animation-timing-function: cubic-bezier(0.7, 0, 1, 1); }
-  84%, 100% { transform: none; }
+  0% { transform: translateY(-80vh); animation-timing-function: cubic-bezier(0.6, 0, 1, 0.8); }
+  60% { transform: none; animation-timing-function: cubic-bezier(0, 0, 0.4, 1); }
+  78% { transform: translateY(-9%); animation-timing-function: cubic-bezier(0.6, 0, 1, 1); }
+  100% { transform: none; }
 }
-@keyframes intro-wedge-out { to { transform: translateY(-75vh); } }
+/* «М» стоит крупно по центру, потом отходит влево и уступает место слову */
+@keyframes intro-word { from { transform: none; } }
+@keyframes intro-window { from { transform: translateX(calc(var(--u) * -335)); } }
+@keyframes intro-ebel { from { transform: translateX(calc(var(--u) * 290)); } }
 @keyframes intro-open { to { transform: rotateY(-100deg); } }
 @keyframes intro-open-right { to { transform: rotateY(100deg); } }
