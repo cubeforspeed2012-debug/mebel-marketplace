@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
+import { safePath } from '@/lib/safe-path'
 import { createClient } from '@/lib/supabase/server'
 
 export type AuthState = { error?: string; message?: string }
@@ -29,7 +30,7 @@ function readableError(message: string): string {
 export async function signIn(_prev: AuthState, formData: FormData): Promise<AuthState> {
   const email = String(formData.get('email') ?? '').trim()
   const password = String(formData.get('password') ?? '')
-  const next = String(formData.get('next') ?? '/dashboard')
+  const next = safePath(formData.get('next'))
 
   if (!email || !password) return { error: 'Заполните почту и пароль' }
 

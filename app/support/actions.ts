@@ -1,7 +1,7 @@
 'use server'
 
 import { askGroq } from '@/lib/groq'
-import { notifyTelegram } from '@/lib/telegram'
+import { escapeHtml, notifyTelegram } from '@/lib/telegram'
 import { createClient } from '@/lib/supabase/server'
 
 export type ChatMessage = { role: 'user' | 'assistant'; text: string }
@@ -94,9 +94,9 @@ export async function callAdmin(
       adminChat,
       [
         `<b>Обращение в поддержку #${id}</b>`,
-        contact ? `Связь: ${contact}` : 'Связь: не указана',
+        contact ? `Связь: ${escapeHtml(contact.trim().slice(0, 200))}` : 'Связь: не указана',
         '',
-        lastUser.slice(0, 500),
+        escapeHtml(lastUser.slice(0, 500)),
       ].join('\n'),
     )
   }

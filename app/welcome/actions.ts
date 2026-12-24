@@ -33,13 +33,20 @@ export async function completeProfile(
 
   let failure: string | null = null
 
+  // redirect бросает своё исключение: внутри try его поймал бы наш же catch,
+  // и вместо входа человек увидел бы «сервер не отвечает»
+  let signedOut = false
+
   try {
     const supabase = await createClient()
     const {
       data: { user },
     } = await supabase.auth.getUser()
 
-    if (!user) redirect('/auth')
+    if (!user) {
+      signedOut = true
+      throw new Error('signed out')
+    }
 
     // Роль администратора не трогаем: он и так universal, ему кабинеты доступны все.
     const { data: current } = await supabase
@@ -68,6 +75,7 @@ export async function completeProfile(
     failure = 'Сервер не отвечает. Попробуйте ещё раз через минуту'
   }
 
+  if (signedOut) redirect('/auth')
   if (failure) return { error: failure }
 
   revalidatePath('/', 'layout')

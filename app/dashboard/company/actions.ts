@@ -2,7 +2,8 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { normalizePhone } from '@/lib/constants'
+import { normalizePhone, WORK_TYPES } from '@/lib/constants'
+import { checkPhoto } from '@/lib/upload'
 import { createClient } from '@/lib/supabase/server'
 
 export type FormState = { error?: string; message?: string }
@@ -39,6 +40,8 @@ export async function saveCompany(_prev: FormState, formData: FormData): Promise
   if (name.length < 2) return { error: 'Укажите название мастерской' }
   if (!phone) return { error: 'Укажите телефон — без него клиенты не смогут позвонить' }
 
+  const workType = String(formData.get('work_type') ?? 'both')
+
   const fields = {
     name,
     // Номер приводим к +998… — иначе кнопка «Позвонить» не наберёт
@@ -46,7 +49,7 @@ export async function saveCompany(_prev: FormState, formData: FormData): Promise
     description: String(formData.get('description') ?? '').trim() || null,
     district: String(formData.get('district') ?? '') || null,
     address: String(formData.get('address') ?? '').trim() || null,
-    work_type: String(formData.get('work_type') ?? 'both'),
+    work_type: workType in WORK_TYPES ? workType : 'both',
     instagram: String(formData.get('instagram') ?? '').trim().replace('@', '') || null,
     telegram: String(formData.get('telegram') ?? '').trim().replace('@', '') || null,
     logo_url: String(formData.get('logo_url') ?? '').trim() || null,
@@ -59,19 +62,17 @@ export async function saveCompany(_prev: FormState, formData: FormData): Promise
    */
   const logo = formData.get('logo_file')
   if (logo instanceof File && logo.size > 0) {
-    if (logo.size > 5 * 1024 * 1024) {
-      return { error: 'Логотип больше 5 МБ — уменьшите и попробуйте снова' }
-    }
+    const photo = checkPhoto(logo)
+    if ('error' in photo) return { error: photo.error }
 
-    const ext = logo.name.split('.').pop()?.toLowerCase() || 'jpg'
-    const path = `${user.id}/${crypto.randomUUID()}.${ext}`
+    const path = `${user.id}/${crypto.randomUUID()}.${photo.ext}`
 
     const { error: uploadError } = await supabase.storage
       .from('company-media')
       .upload(path, logo, {
         cacheControl: '3600',
         upsert: false,
-        contentType: logo.type || 'image/jpeg',
+        contentType: photo.contentType,
       })
 
     if (uploadError) {
@@ -96,24 +97,24 @@ export async function saveCompany(_prev: FormState, formData: FormData): Promise
     return { message: 'Профиль сохранён' }
   }
 
-  // Новая мастерская: подбираем свободный адрес страницы
+  /*
+   * Новая мастерская: подбираем свободный адрес страницы. Спросить базу
+   * «занят ли» недостаточно — чужие мастерские на проверке нам не видны,
+   * и человек получал ошибку «duplicate key». Поэтому просто пробуем
+   * записать, а на занятом адресе берём следующий.
+   */
   const base = slugify(name) || `master-${Date.now()}`
-  let slug = base
-  for (let attempt = 1; attempt < 20; attempt++) {
-    const { data: taken } = await supabase
+
+  for (let attempt = 1; ; attempt++) {
+    const slug = attempt === 1 ? base : attempt < 10 ? `${base}-${attempt}` : `${base}-${Date.now()}`
+    const { error } = await supabase
       .from('companies')
-      .select('id')
-      .eq('slug', slug)
-      .maybeSingle()
-    if (!taken) break
-    slug = `${base}-${attempt + 1}`
+      .insert({ ...fields, slug, owner_user_id: user.id, status: 'pending' })
+
+    if (!error) break
+    const slugTaken = error.code === '23505' && /slug/i.test(error.message)
+    if (!slugTaken || attempt >= 10) return { error: 'Не удалось создать мастерскую. Попробуйте ещё раз' }
   }
-
-  const { error } = await supabase
-    .from('companies')
-    .insert({ ...fields, slug, owner_user_id: user.id, status: 'pending' })
-
-  if (error) return { error: error.message }
 
   // Роль в профиле — продавец: он теперь ведёт мастерскую.
   // Администратора не трогаем: иначе владелец площадки, заведя свою

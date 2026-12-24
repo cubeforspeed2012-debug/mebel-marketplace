@@ -27,9 +27,22 @@ type SearchParams = {
 
 const CHOICE_KEYS = Object.keys(CHOICE_GROUPS) as ChoiceKey[]
 
+/*
+ * В базе «чёрный», а человек пишет «черный» — и наоборот. На месте «е» и «ё»
+ * ставим «любая буква», тогда находится и так и так.
+ */
+const pattern = (word: string) => word.replace(/[её]/g, '_')
+
 const toNumber = (raw?: string) => {
   const n = Number(String(raw ?? '').replace(/\D/g, ''))
   return Number.isFinite(n) && n > 0 ? n : null
+}
+
+/* ?q=а&q=б приходит списком, а дальше все ждут строку — берём первое. */
+function single(params: SearchParams): SearchParams {
+  return Object.fromEntries(
+    Object.entries(params).map(([key, value]) => [key, Array.isArray(value) ? value[0] : value]),
+  )
 }
 
 export async function generateMetadata({
@@ -37,7 +50,7 @@ export async function generateMetadata({
 }: {
   searchParams: Promise<SearchParams>
 }) {
-  const { category, type } = await searchParams
+  const { category, type } = single(await searchParams)
   const categoryName = FALLBACK_CATEGORIES.find((c) => c.slug === category)?.name
   const typeName = type === 'custom_order' ? 'на заказ' : type === 'ready_made' ? 'готовая' : ''
   const title = [categoryName ?? 'Мебель', typeName, 'в Ташкенте'].filter(Boolean).join(' ')
@@ -124,12 +137,12 @@ async function getCatalog(params: SearchParams) {
        * кухни, пусть и не лофт.
        */
       let strict = build()
-      for (const w of words) strict = strict.ilike('search_text', `%${w}%`)
+      for (const w of words) strict = strict.ilike('search_text', `%${pattern(w)}%`)
       const { data: exact } = await strict.limit(200)
       let rows = (exact ?? []) as unknown as Row[]
 
       if (!rows.length) {
-        const any = words.map((w) => `search_text.ilike.*${w}*`).join(',')
+        const any = words.map((w) => `search_text.ilike.*${pattern(w)}*`).join(',')
         const { data: loose } = await build().or(any).limit(200)
         rows = (loose ?? []) as unknown as Row[]
       }
@@ -199,7 +212,7 @@ export default async function CatalogPage({
 }: {
   searchParams: Promise<SearchParams>
 }) {
-  const params = await searchParams
+  const params = single(await searchParams)
   const dict = await getDictionary()
   const lang = dict.code === 'uz' ? 'uz' : 'ru'
   const { categories, products } = await getCatalog(params)

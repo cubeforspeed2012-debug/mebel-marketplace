@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { safePath } from '@/lib/safe-path'
 import { createClient } from '@/lib/supabase/server'
 
 /**
@@ -10,7 +11,7 @@ import { createClient } from '@/lib/supabase/server'
  */
 export async function toggleFavorite(formData: FormData) {
   const productId = Number(formData.get('product_id'))
-  const next = String(formData.get('next') ?? '/catalog')
+  const next = safePath(formData.get('next'), '/catalog')
   if (!productId) return
 
   const supabase = await createClient()

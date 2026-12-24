@@ -89,11 +89,12 @@ export async function askGroq(
 
   let lastError = 'Помощник не ответил. Попробуйте ещё раз'
 
-  // Если Groq отключил все знакомые модели — спрашиваем у него живой список
-  const discovered = await discoverModel(key)
-  const models = discovered ? [...MODELS, discovered] : MODELS
+  // Живой список спрашиваем, только когда все знакомые модели отказали:
+  // раньше этот лишний запрос уходил перед каждым ответом
+  for (const known of [...MODELS, null]) {
+    const model = known ?? (await discoverModel(key))
+    if (!model) break
 
-  for (const model of models) {
     try {
       const response = await fetch(ENDPOINT, {
         method: 'POST',
@@ -109,9 +110,11 @@ export async function askGroq(
           ...(json ? { response_format: { type: 'json_object' } } : {}),
           // Моделям, которые «думают вслух», велим прятать размышления,
           // иначе они лезут в ответ вместо текста
-          ...(/gpt-oss|qwen|deepseek|reason/i.test(model)
-            ? { reasoning_format: 'hidden', reasoning_effort: 'low' }
-            : {}),
+          ...(/gpt-oss/i.test(model)
+            ? { include_reasoning: false, reasoning_effort: 'low' }
+            : /qwen|deepseek|reason/i.test(model)
+              ? { reasoning_format: 'hidden' }
+              : {}),
           messages: [
             { role: 'system', content: system },
             { role: 'user', content: user },
@@ -150,12 +153,7 @@ export async function askGroq(
       }
 
       // Модель отключили или переименовали — пробуем следующую из списка
-      const detail = await response.text()
       lastError = `Помощник не ответил (${response.status}). Попробуйте ещё раз`
-
-      if (response.status === 404 || /model/i.test(detail)) continue
-
-      return { error: lastError }
     } catch {
       lastError = 'Помощник не отвечает. Попробуйте ещё раз через минуту'
     }

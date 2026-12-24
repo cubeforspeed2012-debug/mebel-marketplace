@@ -1,6 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { checkPhoto } from '@/lib/upload'
 import { getSellerContext } from '@/lib/session'
 
 export type PortfolioState = { error?: string; message?: string }
@@ -36,19 +37,17 @@ export async function addPortfolioPhotos(
   const rows: { company_id: number; url: string; sort_order: number }[] = []
 
   for (const [index, file] of files.slice(0, room).entries()) {
-    if (file.size > 5 * 1024 * 1024) {
-      return { error: `Фото «${file.name}» больше 5 МБ — выберите полегче` }
-    }
+    const photo = checkPhoto(file)
+    if ('error' in photo) return { error: photo.error }
 
-    const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg'
-    const path = `${user.id}/portfolio/${crypto.randomUUID()}.${ext}`
+    const path = `${user.id}/portfolio/${crypto.randomUUID()}.${photo.ext}`
 
     const { error: uploadError } = await supabase.storage
       .from('company-media')
       .upload(path, file, {
         cacheControl: '3600',
         upsert: false,
-        contentType: file.type || 'image/jpeg',
+        contentType: photo.contentType,
       })
 
     if (uploadError) {

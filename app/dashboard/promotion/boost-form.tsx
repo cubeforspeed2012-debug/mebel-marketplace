@@ -1,8 +1,9 @@
 'use client'
 
 import { useActionState } from 'react'
+import { BOOST_PLANS } from '@/lib/boost'
 import { formatPrice } from '@/lib/constants'
-import { BOOST_PLANS, requestBoost, type FormState } from './actions'
+import { requestBoost, type FormState } from './actions'
 
 const EMPTY: FormState = {}
 

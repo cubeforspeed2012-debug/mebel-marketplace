@@ -21,12 +21,19 @@ export async function saveProfile(
   const phone = phoneRaw ? normalizePhone(phoneRaw) : null
   if (phoneRaw && !phone) return { error: 'Телефон в формате +998 90 123 45 67' }
 
+  // redirect бросает своё исключение: внутри try его поймал бы наш же catch,
+  // и вместо входа человек увидел бы «сервер не отвечает»
+  let signedOut = false
+
   try {
     const supabase = await createClient()
     const {
       data: { user },
     } = await supabase.auth.getUser()
-    if (!user) redirect('/auth')
+    if (!user) {
+      signedOut = true
+      throw new Error('signed out')
+    }
 
     const { error } = await supabase
       .from('profiles')
@@ -35,6 +42,7 @@ export async function saveProfile(
 
     if (error) return { error: 'Не удалось сохранить. Попробуйте ещё раз' }
   } catch {
+    if (signedOut) redirect('/auth')
     return { error: 'Сервер не отвечает. Попробуйте ещё раз через минуту' }
   }
 

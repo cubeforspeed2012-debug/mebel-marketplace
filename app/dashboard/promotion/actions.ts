@@ -1,18 +1,10 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { BOOST_PLANS, type BoostPlan } from '@/lib/boost'
 import { createClient } from '@/lib/supabase/server'
 
 export type FormState = { error?: string; message?: string }
-
-/** Тарифы продвижения. Цены в сумах — меняются здесь, в одном месте. */
-export const BOOST_PLANS = {
-  '5h': { hours: 5, amount: 15000, label: 'Поднятие на 5 часов' },
-  '24h': { hours: 24, amount: 45000, label: 'Топ на сутки' },
-  '7d': { hours: 168, amount: 200000, label: 'Топ на неделю' },
-} as const
-
-export type BoostPlan = keyof typeof BOOST_PLANS
 
 /**
  * Заявка на продвижение. Пока оплата подключается вручную:

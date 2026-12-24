@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation'
 import { getDictionary } from '@/lib/locale'
+import { safePath } from '@/lib/safe-path'
 import { currentUser } from '@/lib/supabase/server'
 import { AuthForm } from './auth-form'
 
@@ -13,9 +14,11 @@ export default async function AuthPage({
 }: {
   searchParams: Promise<{ next?: string; role?: string; error?: string }>
 }) {
-  const { next, role: roleParam, error } = await searchParams
+  const { next: nextParam, role: roleParam, error } = await searchParams
   const dict = await getDictionary()
   const role = roleParam === 'buyer' ? 'buyer' : 'seller'
+
+  const next = safePath(nextParam, role === 'buyer' ? '/account' : '/dashboard')
 
   // Уже вошёл — сразу в кабинет. Если база недоступна, показываем форму.
   let signedIn = false
@@ -26,7 +29,7 @@ export default async function AuthPage({
     signedIn = false
   }
 
-  if (signedIn) redirect(next ?? '/dashboard')
+  if (signedIn) redirect(next)
 
   const heading = role === 'buyer' ? dict.auth.buyerTitle : dict.auth.sellerTitle
   const subtitle = role === 'buyer' ? dict.auth.buyerSubtitle : dict.auth.sellerSubtitle
@@ -50,7 +53,7 @@ export default async function AuthPage({
           </p>
         )}
 
-        <AuthForm next={next ?? (role === 'buyer' ? '/account' : '/dashboard')} role={role} />
+        <AuthForm next={next} role={role} />
 
         <p className="mt-7 text-center text-sm text-text-muted">
           {role === 'buyer' ? (
