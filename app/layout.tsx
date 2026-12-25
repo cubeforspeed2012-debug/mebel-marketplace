@@ -251,6 +251,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   let role: 'guest' | 'buyer' | 'seller' | 'admin' = 'guest'
   let newOrders = 0
   let pending = 0
+  let openTickets = 0
   try {
     const supabase = await createClient()
     const user = await currentUser()
@@ -292,7 +293,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       // Работы считаем вместе с мастерскими: их добавляют постоянно,
       // и очередь из непроверенных работ важнее разобрать вовремя.
       if (isAdmin) {
-        const [companiesPending, productsPending] = await Promise.all([
+        const [companiesPending, productsPending, ticketsOpen] = await Promise.all([
           supabase
             .from('companies')
             .select('id', { count: 'exact', head: true })
@@ -301,8 +302,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             .from('products')
             .select('id', { count: 'exact', head: true })
             .eq('status', 'pending'),
+          supabase
+            .from('support_tickets')
+            .select('id', { count: 'exact', head: true })
+            .eq('status', 'open'),
         ])
         pending = (companiesPending.count ?? 0) + (productsPending.count ?? 0)
+        openTickets = ticketsOpen.count ?? 0
       }
     }
   } catch {
@@ -312,6 +318,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     role = 'guest'
     newOrders = 0
     pending = 0
+    openTickets = 0
   }
 
   const news = await newsRequest
@@ -352,6 +359,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               role={role === 'seller' && !isSeller ? 'buyer' : role}
               newOrders={newOrders}
               pending={pending}
+              openTickets={openTickets}
             />
           </Suspense>
         </LocaleProvider>

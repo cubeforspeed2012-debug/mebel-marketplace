@@ -1,4 +1,5 @@
-import { currentUser } from '@/lib/supabase/server'
+import Link from 'next/link'
+import { createClient, currentUser } from '@/lib/supabase/server'
 import { SupportChat } from './support-chat'
 
 export const metadata = { title: 'Поддержка' }
@@ -10,6 +11,14 @@ export const metadata = { title: 'Поддержка' }
 export default async function SupportPage() {
   const user = await currentUser()
 
+  // Администратор попадает сюда, когда ищет чужие вопросы: показываем дорогу
+  let isAdmin = false
+  if (user) {
+    const supabase = await createClient()
+    const { data } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle()
+    isAdmin = data?.role === 'admin'
+  }
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-6 pb-10">
       <h1 className="display text-2xl text-text">Поддержка</h1>
@@ -17,6 +26,15 @@ export default async function SupportPage() {
         Помощник знает, как устроен сайт, и отвечает сразу. Не справится — позовёте
         администратора, и он ответит прямо здесь. Переписку он видит целиком.
       </p>
+
+      {isAdmin && (
+        <Link
+          href="/admin/support"
+          className="press mt-5 block rounded-2xl bg-accent px-5 py-3.5 text-center font-semibold text-white hover:bg-accent-deep"
+        >
+          Открыть переписку людей
+        </Link>
+      )}
 
       <div className="mt-5">
         <SupportChat signedInContact={user?.email ?? null} />

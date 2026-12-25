@@ -134,6 +134,7 @@ export default async function ProfilePage() {
       {role === 'admin' && (
         <SettingsGroup title="Площадка">
           <SettingsRow href="/admin" icon={<IconPanel />} label="Панель управления" />
+          <SettingsRow href="/admin/support" icon={<IconRequests />} label="Переписка с людьми" />
         </SettingsGroup>
       )}
 

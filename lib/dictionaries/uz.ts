@@ -30,7 +30,7 @@ export const uz: typeof ru = {
     orders: 'Buyurtmalar',
     portfolio: 'Ishlarim',
     approvals: 'Tasdiqlash',
-    accounts: 'Akkauntlar',
+    support: 'Yordam',
     signIn: 'Kirish',
     about: 'Platforma haqida',
     postFurniture: 'Mebel joylashtirish',

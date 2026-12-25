@@ -31,7 +31,7 @@ export const ru = {
     orders: 'Заказы',
     portfolio: 'Мои работы',
     approvals: 'Одобрение',
-    accounts: 'Аккаунты',
+    support: 'Поддержка',
     signIn: 'Войти',
     about: 'О площадке',
     postFurniture: 'Разместить мебель',

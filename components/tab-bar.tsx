@@ -76,7 +76,7 @@ type TabKey =
   | 'orders'
   | 'portfolio'
   | 'approvals'
-  | 'accounts'
+  | 'support'
   | 'favorites'
 
 type Tab = Omit<TabItem, 'label'> & { key: TabKey; match: (path: string) => boolean }
@@ -115,6 +115,16 @@ function IconCheck(active: boolean) {
     <svg viewBox="0 0 24 24" className="size-[21px]" fill="none" strokeWidth={active ? 2.6 : 2}
          stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M4 12.5 9.5 18 20 6.5" />
+    </svg>
+  )
+}
+
+function IconChat(active: boolean) {
+  return (
+    <svg viewBox="0 0 24 24" className="size-[21px]" fill="none" strokeWidth={active ? 2.4 : 1.8}
+         stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M4 5.5h16v11h-9L6.5 20v-3.5H4v-11Z" />
+      <path d="M8 9.5h8M8 12.5h5" />
     </svg>
   )
 }
@@ -166,9 +176,10 @@ const SETS: Record<'guest' | 'buyer' | 'seller' | 'admin', Tab[]> = {
     PROFILE,
   ],
   admin: [
-    { href: '/admin', key: 'overview', icon: IconPanel, match: (p) => p === '/admin' || p.startsWith('/admin/company') },
+    { href: '/admin', key: 'overview', icon: IconPanel, match: (p) => p === '/admin' || p.startsWith('/admin/company') || p.startsWith('/admin/users') || p.startsWith('/admin/news') },
     { href: '/admin/approvals', key: 'approvals', icon: IconCheck, match: (p) => p.startsWith('/admin/approvals') },
-    { href: '/admin/users', key: 'accounts', icon: IconMasters, match: (p) => p.startsWith('/admin/users') },
+    // «Аккаунты» остались вкладкой в самой панели: туда заходят редко, а люди ждут ответа каждый день
+    { href: '/admin/support', key: 'support', icon: IconChat, match: (p) => p.startsWith('/admin/support') },
     CATALOG,
     { ...PROFILE, match: (p) => p.startsWith('/profile') || p.startsWith('/account') || p.startsWith('/dashboard') },
   ],
@@ -183,12 +194,15 @@ export function TabBar({
   role = 'guest',
   newOrders = 0,
   pending = 0,
+  openTickets = 0,
 }: {
   role?: 'guest' | 'buyer' | 'seller' | 'admin'
   /** Новые заказы мастера */
   newOrders?: number
   /** Мастерские, ждущие решения администратора */
   pending?: number
+  /** Люди, ждущие ответа администратора */
+  openTickets?: number
 }) {
   const dict = useDict()
   const pathname = usePathname()
@@ -203,7 +217,7 @@ export function TabBar({
   const activeIndex = tabs.findIndex((tab) => tab.match(pathname))
 
   // Цифры на значках — чтобы не заходить в раздел просто «посмотреть, нет ли нового»
-  const badges: Partial<Record<TabKey, number>> = { orders: newOrders, approvals: pending }
+  const badges: Partial<Record<TabKey, number>> = { orders: newOrders, approvals: pending, support: openTickets }
 
   // Приподнятый «+» помещается только когда кнопок четыре: иначе он
   // встанет прямо поверх средней, и по ней нельзя будет попасть
