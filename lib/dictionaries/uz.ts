@@ -44,6 +44,7 @@ export const uz: typeof ru = {
     read: "O'qish",
     close: 'Yopish',
     forMasters: 'Ustalar uchun',
+    supportReply: 'Administrator sizga javob berdi',
   },
 
   footer: {
@@ -297,6 +298,7 @@ export const uz: typeof ru = {
           "Google orqali kirganda: elektron pochta va Google akkauntidagi ism. Google paroli bizga tushmaydi. Ismni tasdiqlashingizni yoki o'zingiznikiga almashtirishingizni so'raymiz — uni maydondagi boshqa odamlar ko'radi.",
           "Ustada qo'shimcha: ustaxona nomi, tuman, ish turi, mijozlar uchun telefon, tavsif, ijtimoiy tarmoq havolalari, ish suratlari va narxlar. Bularning barchasini usta o'zi joylashtiradi va nimani ko'rsatishni o'zi hal qiladi.",
           "Usta kabinetida uning mijozlari va arizalari saqlanadi: ism, telefon va buyurtma mazmuni. Bu ma'lumotni usta o'zi kiritadi, ular unga ish uchun kerak.",
+          "Yordam xizmati bilan yozishma: xabarlaringiz, yordamchi javoblari va qoldirgan kontaktingiz. Uni maydon administratori o'qiydi, savollarga esa Groq sun'iy intellekt xizmati javob beradi, shuning uchun chatga parol va karta raqamini yozmang.",
           "Shaxssiz tashrif statistikasi: usta yoki mahsulot sahifasi necha marta ochilgani. Ismlarsiz va aniq odamga bog'lamasdan.",
         ],
       },

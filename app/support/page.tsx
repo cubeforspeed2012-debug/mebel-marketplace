@@ -15,7 +15,7 @@ export default async function SupportPage() {
       <h1 className="display text-2xl text-text">Поддержка</h1>
       <p className="mt-2 text-sm leading-relaxed text-text-muted">
         Помощник знает, как устроен сайт, и отвечает сразу. Не справится — позовёте
-        администратора, и он увидит всю переписку.
+        администратора, и он ответит прямо здесь. Переписку он видит целиком.
       </p>
 
       <div className="mt-5">

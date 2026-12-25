@@ -1,67 +1,71 @@
-import { closeSupportTicket } from '@/app/admin/actions'
-import { SubmitButton } from '@/components/submit-button'
+import Link from 'next/link'
 import { requireAdmin } from '@/lib/session'
+import { cleanMessages, messageTime, type SupportStatus } from '@/lib/support'
 
 export const metadata = { title: 'Поддержка' }
 
-type Ticket = {
+type Row = {
   id: number
+  user_id: string | null
   contact: string | null
-  page: string | null
-  status: 'open' | 'done'
-  admin_note: string | null
+  status: SupportStatus
   created_at: string
-  transcript: { role: 'user' | 'assistant'; text: string }[]
+  updated_at: string | null
+  transcript: unknown
 }
 
+const COLUMNS = 'id, user_id, contact, status, created_at, updated_at, transcript'
+const SPEAKER = { user: '', assistant: 'Помощник: ', admin: 'Вы: ' }
+
 /**
- * Обращения, с которыми помощник не справился. Переписка целиком —
- * администратор читает и отвечает человеку по контакту, не переспрашивая.
+ * Все разговоры с поддержкой, и те, где справился помощник.
+ * Сверху — кто ждёт ответа. Нажал на строку — открылась переписка.
  */
 export default async function AdminSupportPage() {
   const { supabase } = await requireAdmin()
 
-  const { data } = await supabase
-    .from('support_tickets')
-    .select('id, contact, page, status, admin_note, created_at, transcript')
-    .order('status', { ascending: false }) // open раньше done
-    .order('created_at', { ascending: false })
-    .limit(100)
+  // Ждущих берём отдельно: их не должны вытеснить сотни бесед с помощником
+  const [{ data: waiting }, { data: others }] = await Promise.all([
+    supabase.from('support_tickets').select(COLUMNS).eq('status', 'open').order('updated_at').limit(100),
+    supabase
+      .from('support_tickets')
+      .select(COLUMNS)
+      .neq('status', 'open')
+      .order('updated_at', { ascending: false })
+      .limit(100),
+  ])
+  const open = (waiting ?? []) as Row[]
+  const rest = (others ?? []) as Row[]
 
-  const tickets = (data ?? []) as Ticket[]
-  const open = tickets.filter((t) => t.status === 'open')
-  const done = tickets.filter((t) => t.status === 'done')
+  const ids = [...new Set([...open, ...rest].flatMap((t) => (t.user_id ? [t.user_id] : [])))]
+  const { data: people } = ids.length
+    ? await supabase.from('profiles').select('id, full_name').in('id', ids)
+    : { data: [] }
+  const names = new Map((people ?? []).map((p) => [p.id as string, p.full_name as string | null]))
+
+  const by = (status: SupportStatus) => rest.filter((t) => t.status === status)
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       <div>
-        <h1 className="text-2xl font-semibold text-text">Обращения в поддержку</h1>
-        <p className="mt-2 text-sm text-text-muted">
-          Помощник на ИИ ответил, но человеку этого не хватило. Прочитайте переписку и ответьте по контакту.
+        <h1 className="text-2xl font-semibold text-text">Поддержка</h1>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-text-muted">
+          Здесь все разговоры людей с помощником. Откройте любой и ответьте: человек увидит ваш ответ
+          в чате на сайте, а помощник в этом разговоре замолчит.
         </p>
       </div>
 
-      {open.length === 0 ? (
-        <div className="rounded-3xl bg-paper p-12 text-center">
-          <div className="text-lg font-semibold text-text">Открытых обращений нет</div>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          {open.map((t) => (
-            <TicketCard key={t.id} ticket={t} />
-          ))}
-        </div>
-      )}
+      <Group title="Ждут вашего ответа" rows={open} names={names} empty="Никто не ждёт." />
+      <Group title="Вы ответили" rows={by('answered')} names={names} />
+      <Group title="Говорили с помощником" rows={by('ai')} names={names} />
 
-      {done.length > 0 && (
-        <details className="rounded-3xl bg-paper p-5">
-          <summary className="cursor-pointer text-sm font-semibold text-text-muted">
-            Закрытые: {done.length}
+      {by('done').length > 0 && (
+        <details>
+          <summary className="cursor-pointer py-1 text-sm font-semibold text-text-muted">
+            Закрытые: {by('done').length}
           </summary>
-          <div className="mt-4 space-y-4">
-            {done.map((t) => (
-              <TicketCard key={t.id} ticket={t} />
-            ))}
+          <div className="mt-3">
+            <Group rows={by('done')} names={names} />
           </div>
         </details>
       )}
@@ -69,59 +73,52 @@ export default async function AdminSupportPage() {
   )
 }
 
-function TicketCard({ ticket }: { ticket: Ticket }) {
+function Group({
+  title,
+  rows,
+  names,
+  empty,
+}: {
+  title?: string
+  rows: Row[]
+  names: Map<string, string | null>
+  empty?: string
+}) {
+  if (rows.length === 0 && !empty) return null
   return (
-    <div className="rounded-3xl bg-paper p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <div className="font-semibold text-text">
-            #{ticket.id} · {ticket.contact || 'контакт не указан'}
-          </div>
-          <div className="mt-1 text-xs text-text-muted">
-            {new Date(ticket.created_at).toLocaleString('ru-RU')}
-            {ticket.page && ` · со страницы ${ticket.page}`}
-          </div>
+    <section>
+      {title && <h2 className="mb-3 font-semibold text-text">{title}</h2>}
+      {rows.length === 0 ? (
+        <p className="text-sm text-text-muted">{empty}</p>
+      ) : (
+        <div className="divide-y divide-line overflow-hidden rounded-3xl bg-paper">
+          {rows.map((t) => {
+            const last = cleanMessages(t.transcript).at(-1)
+            const who = (t.user_id && names.get(t.user_id)) || t.contact || 'Гость'
+            return (
+              <Link
+                key={t.id}
+                href={`/admin/support/${t.id}`}
+                prefetch={false}
+                className="block px-5 py-4 transition-colors hover:bg-sand"
+              >
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="truncate font-semibold text-text">{who}</span>
+                  <span className="shrink-0 text-xs text-text-muted">
+                    {messageTime(t.updated_at ?? t.created_at)}
+                  </span>
+                </div>
+                {last && (
+                  <p className="mt-1 truncate text-sm text-text-muted">
+                    {SPEAKER[last.role]}
+                    {last.text}
+                  </p>
+                )}
+              </Link>
+            )
+          })}
         </div>
-        {ticket.contact && (
-          <a
-            href={/@/.test(ticket.contact) ? `mailto:${ticket.contact}` : `tel:${ticket.contact.replace(/[^\d+]/g, '')}`}
-            className="press rounded-xl bg-sand px-4 py-2 text-sm text-text hover:bg-accent hover:text-white"
-          >
-            Ответить
-          </a>
-        )}
-      </div>
-
-      <div className="mt-4 space-y-2">
-        {ticket.transcript.map((m, i) => (
-          <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            <div
-              className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-sm ${
-                m.role === 'user' ? 'bg-accent/15 text-text' : 'bg-sand text-text-muted'
-              }`}
-            >
-              {m.text}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {ticket.status === 'open' && (
-        <form action={closeSupportTicket} className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
-          <input type="hidden" name="id" value={ticket.id} />
-          <input
-            name="note"
-            placeholder="Что ответили (для себя)"
-            className="min-w-0 flex-1 rounded-xl bg-sand px-4 py-2 text-sm text-text outline-none focus:ring-2 focus:ring-accent"
-          />
-          <SubmitButton pendingLabel="Закрываем…" className="rounded-xl bg-sand px-5 py-2 text-sm text-text hover:bg-accent hover:text-white">
-            Закрыть
-          </SubmitButton>
-        </form>
       )}
-      {ticket.admin_note && (
-        <p className="mt-3 text-xs text-text-muted">Ответ: {ticket.admin_note}</p>
-      )}
-    </div>
+    </section>
   )
 }

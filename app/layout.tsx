@@ -14,6 +14,7 @@ import { TabBar } from '@/components/tab-bar'
 import { Intro } from '@/components/intro'
 import { Logo } from '@/components/logo'
 import { NewsBar } from '@/components/news-bar'
+import { SupportBar } from '@/components/support-bar'
 import type { Dict } from '@/lib/i18n'
 import { getLocale } from '@/lib/locale'
 import { clientDict, getDict } from '@/lib/i18n'
@@ -332,6 +333,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </Suspense>
           <HideOnTg>
             <Header dict={dict} signedIn={signedIn} theme={theme} />
+            <SupportBar />
             {news && <NewsBar id={news.id} title={news.title} />}
             {/* Предложение поставить на домашний экран — там, где его видно сразу */}
             <InstallApp />

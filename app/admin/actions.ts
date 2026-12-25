@@ -199,19 +199,55 @@ export async function setProductStatus(formData: FormData) {
   revalidatePath('/dashboard/products')
 }
 
-/** Обращение разобрано: отметить закрытым и записать, что ответили. */
+/** Ответ администратора: человек увидит его в чате на сайте. */
+export async function replySupport(id: number, text: string): Promise<{ error?: string }> {
+  const { supabase } = await requireAdmin()
+  const clean = String(text ?? '').trim().slice(0, 4000)
+  if (!Number(id) || !clean) return { error: 'Напишите ответ' }
+
+  const { data, error } = await supabase.rpc('support_admin_reply', { p_id: Number(id), p_text: clean })
+  if (error) {
+    if (error.code === 'PGRST202') {
+      return { error: 'Чат ещё не включён в базе. Запустите в Supabase файл 0033_support_chat.sql.' }
+    }
+    return { error: 'Ответ не отправился. Попробуйте ещё раз.' }
+  }
+
+  // У мастера может быть подключён бот — тогда ответ придёт и туда
+  const userId = (data as { user_id?: string } | null)?.user_id
+  if (userId) {
+    const { data: company } = await supabase
+      .from('companies')
+      .select('telegram_chat_id')
+      .eq('owner_user_id', userId)
+      .not('telegram_chat_id', 'is', null)
+      .limit(1)
+    const chat = company?.[0]?.telegram_chat_id
+    if (chat) {
+      await notifyTelegram(
+        chat,
+        `<b>Ответ поддержки Mebel</b>\n\n${escapeHtml(clean.slice(0, 3000))}\n\n<a href="${SITE_URL}/support">Открыть переписку</a>`,
+      )
+    }
+  }
+
+  revalidatePath('/admin/support', 'layout')
+  return {}
+}
+
+/** Вопрос решён: разговор уходит в закрытые. */
 export async function closeSupportTicket(formData: FormData) {
   const { supabase } = await requireAdmin()
   const id = Number(formData.get('id'))
-  const note = String(formData.get('note') ?? '').trim() || null
   if (!id) return
 
   const { data: saved, error } = await supabase
     .from('support_tickets')
-    .update({ status: 'done', admin_note: note, updated_at: new Date().toISOString() })
+    .update({ status: 'done', updated_at: new Date().toISOString() })
     .eq('id', id)
     .select('id')
-  if (error || !saved?.length) fail(formData, '/admin/support')
+  if (error || !saved?.length) fail(formData, `/admin/support/${id}`)
 
-  revalidatePath('/admin/support')
+  revalidatePath('/admin/support', 'layout')
+  redirect('/admin/support?ok=support-done')
 }

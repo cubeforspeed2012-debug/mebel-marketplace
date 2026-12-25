@@ -2,11 +2,12 @@
 
 import { askGroq } from '@/lib/groq'
 import { escapeHtml, notifyTelegram } from '@/lib/telegram'
+import { SITE_URL } from '@/lib/constants'
 import { createClient } from '@/lib/supabase/server'
+import { isKey, toView, type SupportMessage, type SupportView } from '@/lib/support'
 
-export type ChatMessage = { role: 'user' | 'assistant'; text: string }
-export type SupportReply = { text?: string; error?: string }
-export type TicketState = { ok?: boolean; error?: string }
+/** view — разговор из базы. Без него — просто ответ помощника, который нигде не записан. */
+export type SendResult = { view?: SupportView; text?: string; error?: string }
 
 /**
  * Что помощник знает о сайте. Это не «будь вежливым ассистентом», а
@@ -39,8 +40,10 @@ const SYSTEM = `Ты — поддержка сайта Mebel (top-mebel.uz), п�
 - Если человек описывает ошибку, поломку, потерю денег, обман, или просит удалить аккаунт — коротко ответь и посоветуй нажать «Позвать администратора».
 - Никогда не проси пароль, код из СМС, номер карты.`
 
+const SPEAKER = { user: 'Пользователь', assistant: 'Поддержка', admin: 'Администратор' }
+
 /** Один ответ помощника на всю переписку. */
-export async function askSupport(history: ChatMessage[]): Promise<SupportReply> {
+async function askSupport(history: SupportMessage[]): Promise<{ text?: string; error?: string }> {
   // Держим разговор в рамках: помощник бесплатный, но лимит запросов общий
   const trimmed = history.slice(-12).map((m) => ({
     role: m.role,
@@ -53,7 +56,7 @@ export async function askSupport(history: ChatMessage[]): Promise<SupportReply> 
 
   // Groq принимает одну пару system/user — складываем переписку в одно письмо
   const conversation = trimmed
-    .map((m) => (m.role === 'user' ? `Пользователь: ${m.text}` : `Поддержка: ${m.text}`))
+    .map((m) => `${SPEAKER[m.role] ?? SPEAKER.user}: ${m.text}`)
     .join('\n\n')
 
   const result = await askGroq(SYSTEM, `${conversation}\n\nПоддержка:`)
@@ -62,44 +65,105 @@ export async function askSupport(history: ChatMessage[]): Promise<SupportReply> 
   return { text: (result.text ?? '').replace(/^Поддержка:\s*/i, '').trim() }
 }
 
+/** Сообщает администратору в Telegram, если он указал свой чат. */
+async function tellAdmin(id: number, title: string, contact: string, text: string) {
+  const adminChat = process.env.ADMIN_TELEGRAM_CHAT_ID
+  if (!adminChat) return
+  await notifyTelegram(
+    adminChat,
+    [
+      `<b>${title} #${id}</b>`,
+      contact ? `Связь: ${escapeHtml(contact)}` : '',
+      escapeHtml(text.slice(0, 500)),
+      `<a href="${SITE_URL}/admin/support/${id}">Ответить</a>`,
+    ]
+      .filter(Boolean)
+      .join('\n\n'),
+  )
+}
+
+/** Отказ, который написали мы сами (в самой базе), а не поломка. */
+const ownError = (error: { code?: string; message: string }) =>
+  error.code === 'P0001' ? error.message : null
+
 /**
- * Помощник не справился — зовём человека. Переписка уходит целиком,
- * чтобы администратор не переспрашивал, а сразу видел, что случилось.
+ * Человек написал. Сообщение сначала ложится в базу, потом отвечает
+ * помощник. Если с человеком уже говорит администратор — помощник молчит.
+ */
+export async function sendSupport(
+  key: string | null,
+  text: string,
+  page: string,
+  history: SupportMessage[],
+): Promise<SendResult> {
+  const clean = String(text ?? '').trim().slice(0, 1200)
+  if (!clean) return { error: 'Напишите вопрос' }
+
+  const supabase = await createClient()
+  const { data, error } = await supabase.rpc('support_say', {
+    p_key: isKey(key) ? key : null,
+    p_text: clean,
+    p_page: String(page ?? '').slice(0, 200),
+  })
+  const view = error ? null : toView(data)
+
+  // Не записалось — помощник всё равно ответит: вопрос важнее архива
+  if (!view) {
+    const own = error && ownError(error)
+    if (own) return { error: own }
+    return askSupport([...(Array.isArray(history) ? history : []), { role: 'user', text: clean }])
+  }
+
+  if (view.status !== 'ai') {
+    if ((data as { reopened?: boolean }).reopened) {
+      await tellAdmin(view.id, 'Новое сообщение в разговоре', '', clean)
+    }
+    return { view }
+  }
+
+  const reply = await askSupport(view.messages)
+  if (!reply.text) return { view, error: reply.error }
+
+  const { data: saved } = await supabase.rpc('support_ai_reply', { p_key: view.key, p_text: reply.text })
+  return {
+    view: toView(saved) ?? { ...view, messages: [...view.messages, { role: 'assistant', text: reply.text }] },
+  }
+}
+
+/**
+ * Помощник не справился — зовём человека. Переписка уже в базе целиком,
+ * администратор не переспрашивает, а сразу видит, что случилось.
  */
 export async function callAdmin(
-  history: ChatMessage[],
+  key: string | null,
   contact: string,
   page: string,
-): Promise<TicketState> {
+  history: SupportMessage[],
+): Promise<{ view?: SupportView; ok?: boolean; error?: string }> {
   const supabase = await createClient()
-  const transcript = history.slice(-40).map((m) => ({
+  const reach = String(contact ?? '').trim().slice(0, 200)
+  const failed = 'Не получилось отправить. Попробуйте ещё раз'
+
+  if (isKey(key)) {
+    const { data, error } = await supabase.rpc('support_call_admin', { p_key: key, p_contact: reach })
+    const view = error ? null : toView(data)
+    if (!view) return { error: (error && ownError(error)) ?? failed }
+    const last = view.messages.findLast((m) => m.role === 'user')?.text ?? ''
+    await tellAdmin(view.id, 'Обращение в поддержку', reach, last)
+    return { view }
+  }
+
+  // Разговор не записан — отдаём то, что осталось в браузере
+  const transcript = (Array.isArray(history) ? history : []).slice(-40).map((m) => ({
     role: m.role,
     text: String(m.text ?? '').slice(0, 1200),
   }))
-
   const { data: id, error } = await supabase.rpc('create_support_ticket', {
-    p_contact: contact.trim().slice(0, 200),
-    p_page: page.slice(0, 200),
+    p_contact: reach,
+    p_page: String(page ?? '').slice(0, 200),
     p_transcript: transcript,
   })
-
-  if (error) return { error: 'Не получилось отправить. Попробуйте ещё раз' }
-
-  // Если у администратора настроен Telegram — сообщаем сразу.
-  // Не настроен — обращение всё равно лежит в админке.
-  const adminChat = process.env.ADMIN_TELEGRAM_CHAT_ID
-  if (adminChat) {
-    const lastUser = [...transcript].reverse().find((m) => m.role === 'user')?.text ?? ''
-    await notifyTelegram(
-      adminChat,
-      [
-        `<b>Обращение в поддержку #${id}</b>`,
-        contact ? `Связь: ${escapeHtml(contact.trim().slice(0, 200))}` : 'Связь: не указана',
-        '',
-        escapeHtml(lastUser.slice(0, 500)),
-      ].join('\n'),
-    )
-  }
-
+  if (error) return { error: failed }
+  await tellAdmin(id, 'Обращение в поддержку', reach, transcript.findLast((m) => m.role === 'user')?.text ?? '')
   return { ok: true }
 }
