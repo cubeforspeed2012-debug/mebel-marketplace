@@ -100,7 +100,7 @@ function Group({
                 key={t.id}
                 href={`/admin/support/${t.id}`}
                 prefetch={false}
-                className="block px-5 py-4 transition-colors hover:bg-sand"
+                className="group block px-5 py-4 transition-colors hover:bg-sand"
               >
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="truncate font-semibold text-text">{who}</span>
@@ -114,6 +114,10 @@ function Group({
                     {last.text}
                   </p>
                 )}
+                {/* Нажимается вся строка, но без кнопки этого никто не угадает */}
+                <span className="mt-3 inline-flex min-h-10 items-center rounded-xl bg-accent px-4 text-sm font-semibold text-white group-hover:bg-accent-deep">
+                  Посмотреть чат
+                </span>
               </Link>
             )
           })}
